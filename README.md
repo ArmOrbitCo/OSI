@@ -26,7 +26,9 @@ The standard defines the physical connections, electrical requirements, software
 
 **The objective is simple:** make spacecraft servicing interoperable by design.
 
-## Interface Architecture
+## Specification
+
+OSI is organized into four interoperable layers:
 
 | Interface Layer | Scope |
 |---|---|
@@ -35,47 +37,11 @@ The standard defines the physical connections, electrical requirements, software
 | Software | Commands, protocols, telemetry, and state reporting |
 | Verification | Test harnesses, simulations, and compliance testing |
 
-## Core Specifications
-
-### 01 — Mechanical Interface
-
-Defines the physical interaction between a servicing client and a compatible spacecraft.
-
-- Mechanical connector geometry
-- Alignment and engagement references
-- Structural interface requirements
-- Keep-out zones
-- Mechanical compatibility requirements
-
-### 02 — Electrical Interface
-
-Defines the electrical connections and power-related requirements.
-
-- Connector pin assignments
-- Electrical characteristics
-- Power interface definitions
-- Grounding and isolation
-- Electrical safety requirements
-
-### 03 — Software Interface
-
-Defines the communication and command structure used by servicing clients.
-
-- Command set and message definitions
-- Communication protocols
-- State and status reporting
-- Fault handling
-- Interface discovery and compatibility
-
-### 04 — Verification and Test Harness
-
-Defines how implementations are validated against the standard.
-
-- Interface compliance tests
-- Reference test harness
-- Protocol validation
-- Simulation interfaces
-- Conformance reporting
+- [Specification Overview](specification/README.md)
+- [Mechanical Interface](specification/mechanical/README.md)
+- [Electrical Interface](specification/electrical/README.md)
+- [Software Interface](specification/software/README.md)
+- [Verification and Test Harness](specification/verification/README.md)
 
 ## Architecture
 
@@ -123,10 +89,6 @@ osi/
 │   ├── electrical/
 │   ├── software/
 │   └── verification/
-├── interfaces/
-│   ├── connectors/
-│   ├── commands/
-│   └── messages/
 ├── reference/
 │   ├── cad/
 │   ├── schematics/
@@ -135,8 +97,8 @@ osi/
 │   ├── tests/
 │   ├── simulator/
 │   └── compliance/
-├── docs/
-├── LICENSES/
+├── CONTRIBUTING.md
+├── LICENSE
 └── README.md
 ```
 
@@ -154,27 +116,17 @@ OSI is under active development. Specifications and reference implementations wi
 
 ## Contributing
 
-OSI is intended to be developed as an open technical standard.
+OSI is intended to be developed as an open technical standard. Contributions from spacecraft manufacturers, orbital servicing providers, robotics developers, aerospace engineers, and research institutions are welcome.
 
-Contributions are welcome from:
-
-- Spacecraft manufacturers
-- Orbital servicing providers
-- Robotics developers
-- Aerospace engineers
-- Research institutions
-
-Technical proposals, specification reviews, reference implementations, and verification tools are welcome.
+See [CONTRIBUTING.md](CONTRIBUTING.md) for the contribution process and review expectations.
 
 ## Licensing
 
 | Component | License |
 |---|---|
-| Mechanical and Electrical Designs | CERN-OHL-P-2.0 |
-| Software and Test Harness | Apache-2.0 |
-| Documentation and Specifications | CC-BY-4.0 |
+| Specifications and Documentation | CC-BY-4.0 |
 
-See the individual license files for applicable terms.
+See [LICENSE](LICENSE) for the full license text.
 
 ---
 

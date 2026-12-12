@@ -1,0 +1,32 @@
+# Contributing to OSI
+
+OSI is developed as an open technical standard.
+
+## Contribution Types
+
+Contributions are welcome for:
+
+- Specification proposals and revisions
+- Mechanical, electrical, and software reference designs
+- Test procedures and simulation tools
+- Documentation corrections
+- Conformance examples
+
+## Review Process
+
+1. Open an issue describing the proposed change or identifying a defect.
+2. Discuss the technical scope and affected specification parts.
+3. Submit a pull request with a concise change description.
+4. Update the relevant specification and reference material together.
+5. Preserve backward compatibility or clearly document a breaking change.
+
+## Pull Requests
+
+- Keep changes focused and traceable to an issue or requirement.
+- Include rationale, assumptions, and affected interfaces.
+- Add or update tests for normative software or verification changes.
+- Do not introduce proprietary dependencies or confidential information.
+
+## License
+
+By contributing, you agree that your contribution is licensed under the repository's Creative Commons Attribution 4.0 International license.
