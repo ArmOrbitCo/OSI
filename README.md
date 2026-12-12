@@ -1,51 +1,42 @@
-Open Servicing Interface (OSI)
-
 <div align="center">
 
-<h3>An open standard for interoperable spacecraft servicing.</h3>
+OPEN SERVICING INTERFACE
+OSI
 
-<p>
-Defining how spacecraft are designed to be serviced, inspected,<br/>
-maintained, and operated cooperatively in orbit.
-</p>
+An open standard for interoperable spacecraft servicing.
 
-<p>
-<a href="#overview">Overview</a> ·
-<a href="#specification">Specification</a> ·
-<a href="#architecture">Architecture</a> ·
-<a href="#getting-started">Getting Started</a> ·
-<a href="#contributing">Contributing</a>
-</p>
+Defining how spacecraft are designed to be serviced, inspected, maintained, and operated cooperatively in orbit.
 
-<p>
-<img src="https://img.shields.io/badge/Status-Under%20Development-orange?style=flat-square" alt="Status"/>
-<img src="https://img.shields.io/badge/Domain-Space%20Servicing-34495e?style=flat-square" alt="Domain"/>
-<img src="https://img.shields.io/badge/Standard-Open-2ea44f?style=flat-square" alt="Open Standard"/>
-</p>
+<br/>
+
+!Status !Standard !Domain
 
 </div>
 
 Overview
 
-The Open Servicing Interface (OSI) is an open mechanical, electrical, and software interface standard designed to enable cooperative spacecraft servicing.
+The Open Servicing Interface (OSI) is an open mechanical, electrical, and software interface standard developed to enable cooperative spacecraft servicing.
 
-As orbital servicing capabilities evolve, interoperability between spacecraft, robotic systems, and servicing vehicles becomes increasingly important.
+OSI establishes a common interface between servicing clients and compatible spacecraft, reducing integration complexity and enabling interoperability across orbital servicing systems.
 
-OSI establishes a common interface through which servicing clients can interact with compatible spacecraft, reducing integration complexity and enabling a more accessible servicing ecosystem.
+The standard defines the physical connections, electrical requirements, software protocols, and verification procedures necessary to build compatible servicing infrastructure.
 
-Rather than requiring every servicing mission to develop proprietary interfaces, OSI provides a shared foundation for interoperability.
+The objective is simple: make spacecraft servicing interoperable by design.
 
-Design Principles
-Interoperability — Establish common interfaces across spacecraft and servicing systems.
-Modularity — Enable independent development of servicing clients and compatible spacecraft.
-Extensibility — Allow the standard to evolve alongside new servicing technologies.
-Verifiability — Provide testable requirements and reference implementations.
-Openness — Make the specification publicly accessible and available for adoption.
-Specification
+Interface Architecture
 
-OSI defines four primary interface domains.
+<div align="center">
 
-01. Mechanical Interface
+Interface Layer	Scope
+Mechanical	Connectors, geometry, alignment and keep-out zones
+Electrical	Pin assignments, power and electrical characteristics
+Software	Commands, protocols, telemetry and state reporting
+Verification	Test harnesses, simulations and compliance testing
+
+</div>
+
+Core Specifications
+01 — Mechanical Interface
 
 Defines the physical interaction between a servicing client and a compatible spacecraft.
 
@@ -54,16 +45,16 @@ Alignment and engagement references
 Structural interface requirements
 Keep-out zones
 Mechanical compatibility requirements
-02. Electrical Interface
+02 — Electrical Interface
 
 Defines the electrical connections and power-related requirements.
 
 Connector pin assignments
 Electrical characteristics
 Power interface definitions
-Grounding and isolation requirements
-Electrical safety constraints
-03. Software Interface
+Grounding and isolation
+Electrical safety requirements
+03 — Software Interface
 
 Defines the communication and command structure used by servicing clients.
 
@@ -72,9 +63,9 @@ Communication protocols
 State and status reporting
 Fault handling
 Interface discovery and compatibility
-04. Verification & Test Harness
+04 — Verification & Test Harness
 
-Defines how implementations can be tested against the standard.
+Defines how implementations are validated against the standard.
 
 Interface compliance tests
 Reference test harness
@@ -85,39 +76,40 @@ Architecture
 
 <div align="center">
 
-<pre>
-┌───────────────────────────────┐
-│ SERVICING CLIENT │
-│ │
-│ Robotic System / Servicer │
-└───────────────┬───────────────┘
-│
-│
-╔═══════════════╧═══════════════╗
-║ ║
-║ OPEN SERVICING INTERFACE ║
-║ ║
-║ ┌───────────────────────┐ ║
-║ │ Mechanical Layer │ ║
-║ ├───────────────────────┤ ║
-║ │ Electrical Layer │ ║
-║ ├───────────────────────┤ ║
-║ │ Software Layer │ ║
-║ ├───────────────────────┤ ║
-║ │ Verification Layer │ ║
-║ └───────────────────────┘ ║
-║ ║
-╚═══════════════╤═══════════════╝
-│
-│
-┌───────────────┴───────────────┐
-│ SERVICED SPACECRAFT │
-│ │
-│ OSI-Compatible Spacecraft │
-└───────────────────────────────┘
-</pre>
+text
+       ┌──────────────────────────┐
+       │     SERVICING CLIENT     │
+       │                          │
+       │   Robotic System         │
+       │   Servicing Vehicle      │
+       └────────────┬─────────────┘
+                    │
+                    ▼
+    ╔════════════════════════════════╗
+    ║                                ║
+    ║   OPEN SERVICING INTERFACE     ║
+    ║                                ║
+    ║   ┌────────────────────────┐   ║
+    ║   │   Mechanical Layer    │   ║
+    ║   ├────────────────────────┤   ║
+    ║   │    Electrical Layer   │   ║
+    ║   ├────────────────────────┤   ║
+    ║   │     Software Layer    │   ║
+    ║   ├────────────────────────┤   ║
+    ║   │   Verification Layer  │   ║
+    ║   └────────────────────────┘   ║
+    ║                                ║
+    ╚════════════════╤═══════════════╝
+                     │
+                     ▼
+       ┌──────────────────────────┐
+       │    SERVICED SPACECRAFT   │
+       │                          │
+       │   OSI-Compatible Vehicle │
+       └──────────────────────────┘
 
-Conceptual architecture — subject to specification development.
+
+Conceptual architecture. Subject to specification development.
 
 </div>
 
@@ -149,59 +141,49 @@ osi/
 ├── LICENSES/
 └── README.md
 
-Getting Started
+Development Status
 
-OSI is currently under development.
+<div align="center">
 
-The repository will progressively contain:
+Component	Status
+Mechanical Specification	Planned
+Electrical Specification	Planned
+Software Specification	Planned
+Reference Implementations	Planned
+Verification Framework	Planned
 
-Interface specifications and requirements.
-Mechanical and electrical reference designs.
-Software interface definitions.
-Reference implementations.
-Verification tools and compliance tests.
+</div>
 
-Implementers should treat published specifications as authoritative only where explicitly marked as released.
+OSI is under active development. Specifications and reference implementations will be published progressively.
 
 Contributing
 
 OSI is intended to be developed as an open technical standard.
 
-Contributions are welcome from spacecraft manufacturers, servicing providers, robotics developers, researchers, and other interested parties.
+Contributions are welcome from:
 
-Potential contributions include:
+Spacecraft manufacturers
+Orbital servicing providers
+Robotics developers
+Aerospace engineers
+Research institutions
 
-Interface proposals
-Technical reviews
-Reference implementations
-Test cases and verification tools
-Documentation improvements
-
-Please open an issue before proposing substantial changes to the specification.
+Technical proposals, specification reviews, reference implementations, and verification tools are welcome.
 
 Licensing
-
-OSI uses licenses appropriate to each technical domain:
-
 Component	License
 Mechanical & Electrical Designs	CERN-OHL-P-2.0
 Software & Test Harness	Apache-2.0
 Documentation & Specifications	CC-BY-4.0
 
-See the respective license files for details.
-
-About
+See the individual license files for applicable terms.
 
 <div align="center">
 
-ArmOrbitCo
-
-Developing open infrastructure for the future of orbital servicing.
+An ArmOrbitCo Initiative
 
 Open interfaces. Interoperable spacecraft. Sustainable orbital infrastructure.
 
-</div>
+Open Servicing Interface (OSI)
 
-<div align="center">
-<sub>Open Servicing Interface (OSI) · An ArmOrbitCo initiative</sub>
 </div>
