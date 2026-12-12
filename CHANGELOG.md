@@ -2,7 +2,7 @@
 
 All notable changes to the OSI specification and repository structure will be documented in this file.
 
-## Unreleased
+## [0.1.0] - 2026-12-12
 
 - Established the initial specification-first repository structure.
 - Added placeholders for mechanical, electrical, software, and verification specification parts.
