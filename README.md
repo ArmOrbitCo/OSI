@@ -107,11 +107,11 @@ osi/
 
 | Component | Status |
 |---|---|
-| Mechanical Specification | Planned |
-| Electrical Specification | Planned |
-| Software Specification | Planned |
+| Mechanical Specification | Draft |
+| Electrical Specification | Draft |
+| Software Specification | Draft |
 | Reference Implementations | Planned |
-| Verification Framework | Planned |
+| Verification Framework | Draft |
 
 OSI is under active development. Specifications and reference implementations will be published progressively.
 
