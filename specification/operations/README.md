@@ -2,7 +2,7 @@
 
 **Part:** OSI-OPS-1
 
-**Edition:** 0.3.0
+**Edition:** 0.4.0
 **Status:** Draft
 
 ## 1. Scope
@@ -60,7 +60,7 @@ The transition prohibition is part of `OSI-OPS-001`.
 ```yaml
 osi_operations:
   profile: "OSI-OPS-1"
-  osi_edition: "0.3.0"
+  osi_edition: "0.4.0"
   mission_id: "TBD"
   command_authority: "TBD"
   abort_authority: "TBD"

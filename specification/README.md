@@ -2,7 +2,7 @@
 
 **Specification:** Open Servicing Interface (OSI)
 
-**Edition:** 0.3.0
+**Edition:** 0.4.0
 **Status:** Draft
 
 ## 1. Scope
@@ -21,6 +21,7 @@ OSI does not prescribe a spacecraft design, mission profile, GNC algorithm, capt
 
 - RFC 2119, *Key words for use in RFCs to Indicate Requirement Levels*
 - RFC 8174, *Ambiguity of Uppercase vs Lowercase in RFC 2119 Key Words*
+- RFC 3339, *Date and Time on the Internet: Timestamps*
 
 OSI adopts RFC 2119/8174 requirement language as controlled in [Specification Control](control.md). Other sources listed in the reference register are informative unless invoked by a specific requirement and pinned to an exact edition.
 
@@ -58,13 +59,20 @@ Requirement `OSI-GEN-001` requires an implementation to declare its OSI edition 
 
 | Profile | Minimum Requirement |
 |---|---|
-| `OSI-MECH-1` | Mechanical Interface v0.3.0 |
-| `OSI-ELEC-1` | Electrical Interface v0.3.0 |
-| `OSI-OPS-1` | Servicing Operations Interface v0.3.0 |
-| `OSI-SW-1` | Software Interface v0.3.0 |
-| `OSI-VV-1` | Verification and Validation v0.3.0 |
+| `OSI-MECH-1` | Mechanical Interface v0.4.0 |
+| `OSI-ELEC-1` | Electrical Interface v0.4.0 |
+| `OSI-OPS-1` | Servicing Operations Interface v0.4.0 |
+| `OSI-ID-1` | Identity and Capability Discovery v0.4.0 |
+| `OSI-DATA-1` | Data and Telemetry Model v0.4.0 |
+| `OSI-TIME-1` | Time, Ordering, and Deadlines v0.4.0 |
+| `OSI-SEC-1` | Interface Security v0.4.0 |
+| `OSI-ENV-1` | Environmental and Materials Compatibility v0.4.0 |
+| `OSI-SW-1` | Software Interface v0.4.0 |
+| `OSI-VV-1` | Verification and Validation v0.4.0 |
 
 A profile declaration is not a guarantee of mission compatibility beyond the requirements it contains. Requirement `OSI-GEN-004` requires the parties to compare their controlled interface records and applicable revisions before integration or operation.
+
+The dependency rules in `OSI-GEN-018`–`OSI-GEN-022` define the required profile combinations. A profile revision MUST NOT be interpreted independently of its dependencies.
 
 ## 7. General Requirements
 
@@ -85,6 +93,11 @@ A profile declaration is not a guarantee of mission compatibility beyond the req
 - `OSI-GEN-015`: Published physical quantities SHALL use SI units or include an explicit conversion and uncertainty.
 - `OSI-GEN-016`: An implementation SHALL NOT infer unspecified interface values from examples or reference implementations.
 - `OSI-GEN-017`: An interface identifier SHALL NOT be reassigned to a different interface meaning within a controlled profile.
+- `OSI-GEN-018`: An implementation declaring `OSI-SW-1` SHALL also declare compatible revisions of `OSI-ID-1`, `OSI-DATA-1`, `OSI-TIME-1`, and `OSI-SEC-1`.
+- `OSI-GEN-019`: An implementation declaring `OSI-OPS-1` SHALL also declare compatible revisions of `OSI-ID-1`, `OSI-TIME-1`, and `OSI-SEC-1`.
+- `OSI-GEN-020`: Flight hardware declaring `OSI-MECH-1` or `OSI-ELEC-1` SHALL declare `OSI-ENV-1`, whose record SHALL identify each environmental domain as applicable or justified `NOT_APPLICABLE`.
+- `OSI-GEN-021`: A value shared by multiple profile records SHALL have the same value, unit, validity, and document revision in every record that references it.
+- `OSI-GEN-022`: An extension SHALL use an authority-scoped identifier and SHALL NOT redefine a mandatory OSI field, state, requirement, or operation.
 
 ## 8. Parts
 
@@ -94,6 +107,11 @@ A profile declaration is not a guarantee of mission compatibility beyond the req
 | [Electrical](electrical/README.md) | Draft | Electrical connections and power characteristics |
 | [Operations](operations/README.md) | Draft | Cross-interface mission phases and operational coordination |
 | [Software](software/README.md) | Draft | Commands, protocols, and state reporting |
+| [Identity and Discovery](identity/README.md) | Draft | Endpoint identity and capability negotiation |
+| [Data and Telemetry](data/README.md) | Draft | Typed measurements, events, and fault records |
+| [Time and Ordering](time/README.md) | Draft | Timestamps, sequencing, and command expiry |
+| [Security](security/README.md) | Draft | Trust, authentication, authorization, and audit |
+| [Environment](environment/README.md) | Draft | Environmental envelopes and materials compatibility |
 | [Verification and Validation](verification/README.md) | Draft | Verification evidence and conformance statements |
 
 ## 9. Document Conventions

@@ -1,6 +1,6 @@
 # Requirement Verification Matrix
 
-**Edition:** 0.3.0
+**Edition:** 0.4.0
 **Status:** Draft
 
 This is the controlled index for normative requirement identifiers and their primary verification methods. Requirement wording resides in the linked specification part. Verification codes are defined in [Specification Control](control.md).
@@ -26,10 +26,15 @@ This is the controlled index for normative requirement identifiers and their pri
 | `OSI-GEN-015` | [Core](README.md) | I |
 | `OSI-GEN-016` | [Core](README.md) | I |
 | `OSI-GEN-017` | [Core](README.md) | I |
+| `OSI-GEN-018` | [Core](README.md) | I |
+| `OSI-GEN-019` | [Core](README.md) | I |
+| `OSI-GEN-020` | [Core](README.md) | I |
+| `OSI-GEN-021` | [Core](README.md) | I, A |
+| `OSI-GEN-022` | [Core](README.md) | I |
 
 ## Operations Requirements
 
-| Requirement ID | Part | Primary method |
+| Requirement ID | Part | Methods (primary first) |
 |---|---|---|
 | `OSI-OPS-001` | [Operations](operations/README.md) | I |
 | `OSI-OPS-002` | [Operations](operations/README.md) | I, T |
@@ -50,9 +55,94 @@ This is the controlled index for normative requirement identifiers and their pri
 | `OSI-OPS-017` | [Operations](operations/README.md) | T |
 | `OSI-OPS-018` | [Operations](operations/README.md) | I, A |
 
+## Identity and Discovery Requirements
+
+| Requirement ID | Part | Methods (primary first) |
+|---|---|---|
+| `OSI-ID-001` | [Identity](identity/README.md) | I |
+| `OSI-ID-002` | [Identity](identity/README.md) | A, T |
+| `OSI-ID-003` | [Identity](identity/README.md) | I, T |
+| `OSI-ID-004` | [Identity](identity/README.md) | T |
+| `OSI-ID-005` | [Identity](identity/README.md) | T |
+| `OSI-ID-006` | [Identity](identity/README.md) | T |
+| `OSI-ID-007` | [Identity](identity/README.md) | T |
+| `OSI-ID-008` | [Identity](identity/README.md) | T |
+| `OSI-ID-009` | [Identity](identity/README.md) | I, T |
+| `OSI-ID-010` | [Identity](identity/README.md) | I |
+
+## Data and Telemetry Requirements
+
+| Requirement ID | Part | Methods (primary first) |
+|---|---|---|
+| `OSI-DATA-001` | [Data](data/README.md) | I |
+| `OSI-DATA-002` | [Data](data/README.md) | T |
+| `OSI-DATA-003` | [Data](data/README.md) | T |
+| `OSI-DATA-004` | [Data](data/README.md) | I, T |
+| `OSI-DATA-005` | [Data](data/README.md) | I, T |
+| `OSI-DATA-006` | [Data](data/README.md) | I, T |
+| `OSI-DATA-007` | [Data](data/README.md) | I, T |
+| `OSI-DATA-008` | [Data](data/README.md) | I, A, T |
+| `OSI-DATA-009` | [Data](data/README.md) | T |
+| `OSI-DATA-010` | [Data](data/README.md) | I, T |
+| `OSI-DATA-011` | [Data](data/README.md) | I, T |
+| `OSI-DATA-012` | [Data](data/README.md) | T |
+
+## Time and Ordering Requirements
+
+| Requirement ID | Part | Methods (primary first) |
+|---|---|---|
+| `OSI-TIME-001` | [Time](time/README.md) | I, T |
+| `OSI-TIME-002` | [Time](time/README.md) | I, T |
+| `OSI-TIME-003` | [Time](time/README.md) | T |
+| `OSI-TIME-004` | [Time](time/README.md) | T |
+| `OSI-TIME-005` | [Time](time/README.md) | A, T |
+| `OSI-TIME-006` | [Time](time/README.md) | T |
+| `OSI-TIME-007` | [Time](time/README.md) | I, T |
+| `OSI-TIME-008` | [Time](time/README.md) | T |
+| `OSI-TIME-009` | [Time](time/README.md) | T |
+| `OSI-TIME-010` | [Time](time/README.md) | I, T |
+| `OSI-TIME-011` | [Time](time/README.md) | I, T |
+| `OSI-TIME-012` | [Time](time/README.md) | T |
+
+## Security Requirements
+
+| Requirement ID | Part | Methods (primary first) |
+|---|---|---|
+| `OSI-SEC-001` | [Security](security/README.md) | I, A |
+| `OSI-SEC-002` | [Security](security/README.md) | T |
+| `OSI-SEC-003` | [Security](security/README.md) | A, T |
+| `OSI-SEC-004` | [Security](security/README.md) | T |
+| `OSI-SEC-005` | [Security](security/README.md) | T |
+| `OSI-SEC-006` | [Security](security/README.md) | A, T |
+| `OSI-SEC-007` | [Security](security/README.md) | I, A |
+| `OSI-SEC-008` | [Security](security/README.md) | T |
+| `OSI-SEC-009` | [Security](security/README.md) | I, T |
+| `OSI-SEC-010` | [Security](security/README.md) | I, T |
+| `OSI-SEC-011` | [Security](security/README.md) | I, A, T |
+| `OSI-SEC-012` | [Security](security/README.md) | T |
+| `OSI-SEC-013` | [Security](security/README.md) | I, T |
+| `OSI-SEC-014` | [Security](security/README.md) | A, T |
+
+## Environmental Requirements
+
+| Requirement ID | Part | Methods (primary first) |
+|---|---|---|
+| `OSI-ENV-001` | [Environment](environment/README.md) | I |
+| `OSI-ENV-002` | [Environment](environment/README.md) | I, A |
+| `OSI-ENV-003` | [Environment](environment/README.md) | I, T |
+| `OSI-ENV-004` | [Environment](environment/README.md) | I, A |
+| `OSI-ENV-005` | [Environment](environment/README.md) | I, A, T |
+| `OSI-ENV-006` | [Environment](environment/README.md) | I, A, T |
+| `OSI-ENV-007` | [Environment](environment/README.md) | I, T |
+| `OSI-ENV-008` | [Environment](environment/README.md) | A, T |
+| `OSI-ENV-009` | [Environment](environment/README.md) | I |
+| `OSI-ENV-010` | [Environment](environment/README.md) | I, T |
+| `OSI-ENV-011` | [Environment](environment/README.md) | I, A, T |
+| `OSI-ENV-012` | [Environment](environment/README.md) | I, A |
+
 ## Mechanical Requirements
 
-| Requirement ID | Part | Primary method |
+| Requirement ID | Part | Methods (primary first) |
 |---|---|---|
 | `OSI-MECH-001` | [Mechanical](mechanical/README.md) | I |
 | `OSI-MECH-002` | [Mechanical](mechanical/README.md) | I |
@@ -78,7 +168,7 @@ This is the controlled index for normative requirement identifiers and their pri
 
 ## Electrical Requirements
 
-| Requirement ID | Part | Primary method |
+| Requirement ID | Part | Methods (primary first) |
 |---|---|---|
 | `OSI-ELEC-001` | [Electrical](electrical/README.md) | I |
 | `OSI-ELEC-002` | [Electrical](electrical/README.md) | I, T |
@@ -103,7 +193,7 @@ This is the controlled index for normative requirement identifiers and their pri
 
 ## Software Requirements
 
-| Requirement ID | Part | Primary method |
+| Requirement ID | Part | Methods (primary first) |
 |---|---|---|
 | `OSI-SW-001` | [Software](software/README.md) | T |
 | `OSI-SW-002` | [Software](software/README.md) | I, T |
@@ -132,7 +222,7 @@ This is the controlled index for normative requirement identifiers and their pri
 
 ## Verification and Validation Requirements
 
-| Requirement ID | Part | Primary method |
+| Requirement ID | Part | Methods (primary first) |
 |---|---|---|
 | `OSI-VV-001` | [Verification](verification/README.md) | I |
 | `OSI-VV-002` | [Verification](verification/README.md) | I |

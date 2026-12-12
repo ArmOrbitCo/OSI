@@ -2,6 +2,13 @@
 
 All notable changes to the OSI specification and repository structure will be documented in this file.
 
+## [0.4.0] - 2026-12-12
+
+- Added independent identity and capability-discovery, data/telemetry, time/ordering, security, and environmental compatibility profiles.
+- Added profile-dependency rules and expanded the controlled requirement verification matrix.
+- Defined session negotiation, data quality, command authorization, time validity, and environmental record concepts.
+- Clarified that mission-specific limits remain controlled by mission interface documents.
+
 ## [0.3.0] - 2026-12-12
 
 - Added normative language, requirement identification, verification, revision, and change-control rules.

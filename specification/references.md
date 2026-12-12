@@ -1,4 +1,4 @@
-# OSI v0.3.0 Research and Reference Register
+# OSI v0.4.0 Research and Reference Register
 
 This register identifies public sources for future technical review. Inclusion does not establish NASA endorsement, direct applicability, or that OSI requirements are compliant with those sources. The exact revisions and applicability MUST be verified before an OSI release invokes any source normatively.
 

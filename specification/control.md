@@ -2,7 +2,7 @@
 
 **Applies to:** OSI specification parts
 
-**Edition:** 0.3.0
+**Edition:** 0.4.0
 **Status:** Draft
 
 ## 1. Authority and Applicability
@@ -27,7 +27,7 @@ Rationale and implementation guidance SHALL be marked **Informative** and SHALL 
 
 ## 3. Requirement Identifiers and Verification
 
-Requirement identifiers use `OSI-{DOMAIN}-{NNN}`, where `{DOMAIN}` is `GEN`, `OPS`, `MECH`, `ELEC`, `SW`, or `VV`. Identifiers SHALL NOT be reused, even after a requirement is withdrawn.
+Requirement identifiers use `OSI-{DOMAIN}-{NNN}`, where `{DOMAIN}` is `GEN`, `OPS`, `MECH`, `ELEC`, `ID`, `DATA`, `TIME`, `SEC`, `ENV`, `SW`, or `VV`. Identifiers SHALL NOT be reused, even after a requirement is withdrawn.
 
 Each requirement SHALL have one primary verification method and MAY have supplementary methods:
 
@@ -82,4 +82,4 @@ An implementation deviation does not change the specification. A conformance sta
 
 ## 8. Normative Reference Baseline
 
-The initial OSI baseline normatively references RFC 2119 and RFC 8174 for requirement language. Other external documents are informative unless a requirement identifies a specific revision as normative. Where referenced documents are unavailable for independent review, the affected requirement SHALL remain a draft proposal.
+The initial OSI baseline normatively references RFC 2119 and RFC 8174 for requirement language. RFC 3339 defines the wire representation for UTC timestamps in `OSI-TIME-1`. Other external documents are informative unless a requirement identifies a specific revision as normative. Where referenced documents are unavailable for independent review, the affected requirement SHALL remain a draft proposal.
