@@ -2,6 +2,39 @@
 
 All notable changes to the OSI specification and repository structure will be documented in this file.
 
+## [0.5.0] - 2026-12-12
+
+- Added the scalable OSI grapple interface and initial data/low-voltage auxiliary-power service profile.
+- Added the Ethernet/TCP/JSON reference transport binding.
+- Added JSON Schemas, versioned registries, sample records, state-machine data, and an executable reference validator/simulator.
+- Added governance and patent-policy notices; patent licensing remains intentionally undecided.
+- Added a parameterized engineering-limits process instead of inventing universal numeric limits.
+
+## [0.4.0] - 2026-12-12
+
+- Added independent identity and capability-discovery, data/telemetry, time/ordering, security, and environmental compatibility profiles.
+- Added profile-dependency rules and expanded the controlled requirement verification matrix.
+- Defined session negotiation, data quality, command authorization, time validity, and environmental record concepts.
+- Clarified that mission-specific limits remain controlled by mission interface documents.
+
+## [0.3.0] - 2026-12-12
+
+- Added normative language, requirement identification, verification, revision, and change-control rules.
+- Added a controlled requirement verification matrix.
+- Added a servicing operations profile covering rendezvous through separation and abort coordination.
+- Expanded mechanical, electrical, software, and verification profile requirements and records.
+- Removed unsupported conformance-level labels and clarified that OSI does not certify or authorize missions.
+- Reframed external NASA and IDSS references as candidate research sources pending exact revision review.
+
+## [0.2.0] - 2026-12-12
+
+- Added a NASA-alignment research crosswalk and source register.
+- Expanded general safety, rendezvous, fault, and verification requirements.
+- Tightened mechanical datum, capture-envelope, and separation requirements.
+- Added electrical hazard control and safe-power state requirements.
+- Added software identification, telemetry, command, watchdog, and fault-injection requirements.
+- Versioned the draft baseline as 0.2.0.
+
 ## [0.1.0] - 2026-12-12
 
 - Established the initial specification-first repository structure.

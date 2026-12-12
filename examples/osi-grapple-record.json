@@ -1,0 +1,14 @@
+{
+  "profile": "OSI-GRP-1",
+  "osi_edition": "0.5.0",
+  "family_id": "armorbitco/osi-grapple-family-a",
+  "revision": "A",
+  "role": "TARGET_FIXTURE",
+  "target_frame": "ICD-GRP-A-001#target-frame",
+  "mating_geometry": "CAD-GRP-A-001:revision-A",
+  "capture_and_release_envelopes": "ICD-GRP-A-001#capture-release",
+  "load_envelopes": "ANALYSIS-GRP-A-001#load-envelope",
+  "state_indications": "ICD-GRP-A-001#state-evidence",
+  "environment_and_cleanliness": "ENV-GRP-A-001",
+  "inspection_and_reject_criteria": "PROC-GRP-A-001"
+}

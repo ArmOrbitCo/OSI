@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "OSI Grapple Interface Record",
+  "type": "object",
+  "required": [
+    "profile",
+    "osi_edition",
+    "family_id",
+    "revision",
+    "role",
+    "target_frame",
+    "mating_geometry",
+    "capture_and_release_envelopes",
+    "load_envelopes",
+    "state_indications",
+    "environment_and_cleanliness",
+    "inspection_and_reject_criteria"
+  ],
+  "properties": {
+    "profile": {"const": "OSI-GRP-1"},
+    "osi_edition": {"$ref": "#/$defs/version"},
+    "family_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._-]{0,63}/[a-z0-9][a-z0-9._-]{0,63}$"
+    },
+    "revision": {
+      "type": "string",
+      "pattern": "^[A-Z0-9][A-Z0-9._-]{0,15}$"
+    },
+    "role": {"enum": ["CLIENT_EFFECTOR", "TARGET_FIXTURE"]},
+    "target_frame": {"$ref": "#/$defs/documentReference"},
+    "mating_geometry": {"$ref": "#/$defs/documentReference"},
+    "capture_and_release_envelopes": {"$ref": "#/$defs/documentReference"},
+    "load_envelopes": {"$ref": "#/$defs/documentReference"},
+    "state_indications": {"$ref": "#/$defs/documentReference"},
+    "environment_and_cleanliness": {"$ref": "#/$defs/documentReference"},
+    "inspection_and_reject_criteria": {"$ref": "#/$defs/documentReference"}
+  },
+  "$defs": {
+    "version": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+    },
+    "documentReference": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 512,
+      "not": {"pattern": "^(TBD|null|)$"}
+    }
+  },
+  "additionalProperties": false
+}
