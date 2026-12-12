@@ -12,7 +12,7 @@ Defining how spacecraft are designed to be serviced, inspected, maintained, and 
 <img src="https://img.shields.io/badge/Status-Under%20Development-orange?style=flat-square" alt="Status"/>
 <img src="https://img.shields.io/badge/Domain-Space%20Servicing-34495e?style=flat-square" alt="Domain"/>
 <img src="https://img.shields.io/badge/Standard-Open-2ea44f?style=flat-square" alt="Open Standard"/>
-<img src="https://img.shields.io/badge/Version-0.2.0-blue?style=flat-square" alt="Version"/>
+<img src="https://img.shields.io/badge/Version-0.3.0-blue?style=flat-square" alt="Version"/>
 </p>
 
 </div>
@@ -29,20 +29,25 @@ The standard defines the physical connections, electrical requirements, software
 
 ## Specification
 
-OSI is organized into four interoperable layers:
+OSI defines four interface profiles and controlled specification documents:
 
-| Interface Layer | Scope |
+| Profile or document | Scope |
 |---|---|
-| Mechanical | Connectors, geometry, alignment, and keep-out zones |
-| Electrical | Pin assignments, power, and electrical characteristics |
-| Software | Commands, protocols, telemetry, and state reporting |
-| Verification | Test harnesses, simulations, and compliance testing |
+| Mechanical | Geometry, alignment, capture, loads, and separation |
+| Electrical | Pin maps, power, signals, grounding, and protection |
+| Operations | Mission phases, authority, abort, and cross-interface coordination |
+| Software | Discovery, messages, commands, state, faults, and security |
+| Verification and Validation | Verification plans, evidence, and conformance statements |
+| Normative Control | Requirement language, change control, and versioning |
 
 - [Specification Overview](specification/README.md)
+- [Specification Control](specification/control.md)
+- [Requirement Verification Matrix](specification/requirements.md)
 - [Mechanical Interface](specification/mechanical/README.md)
 - [Electrical Interface](specification/electrical/README.md)
+- [Servicing Operations](specification/operations/README.md)
 - [Software Interface](specification/software/README.md)
-- [Verification and Test Harness](specification/verification/README.md)
+- [Verification and Validation](specification/verification/README.md)
 - [Research and Reference Register](specification/references.md)
 
 ## Architecture
@@ -89,8 +94,12 @@ osi/
 ├── specification/
 │   ├── mechanical/
 │   ├── electrical/
+│   ├── operations/
 │   ├── software/
-│   └── verification/
+│   ├── verification/
+│   ├── control.md
+│   ├── requirements.md
+│   └── references.md
 ├── reference/
 │   ├── cad/
 │   ├── schematics/
@@ -108,13 +117,13 @@ osi/
 
 | Component | Status |
 |---|---|
-| Mechanical Specification | Draft |
-| Electrical Specification | Draft |
-| Software Specification | Draft |
+| Specification Edition | 0.3.0 Draft |
+| Mechanical / Electrical / Operations Profiles | Draft |
+| Software Profile | Draft |
+| Verification and Validation | Draft |
 | Reference Implementations | Planned |
-| Verification Framework | Draft |
 
-OSI is under active development. Specifications and reference implementations will be published progressively.
+OSI is under active development. Draft requirements and example records are not operational authorization or certification.
 
 ## Contributing
 

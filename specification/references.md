@@ -1,32 +1,33 @@
-# OSI v0.2.0 Research and Reference Register
+# OSI v0.3.0 Research and Reference Register
 
-This register records public technical sources used to improve the baseline. It does not claim endorsement or direct NASA applicability.
+This register identifies public sources for future technical review. Inclusion does not establish NASA endorsement, direct applicability, or that OSI requirements are compliant with those sources. The exact revisions and applicability MUST be verified before an OSI release invokes any source normatively.
 
-## Primary Standards and Policy Sources
+## Candidate Primary Sources
 
-| Source | Purpose | OSI Applicability |
+| Source | Document identity | Review relevance |
 |---|---|---|
-| [International Docking System Standard](https://www.internationaldockingstandard.com/) | Internationally coordinated docking and berth interface framework | Mechanical alignment, capture, structural attachment, and interface commonality concepts |
-| [NASA Software Safety Standard](https://standards.nasa.gov/standard/nasa/nasa-std-871913) | Software safety requirements and hazard controls | Software hazard analysis, safety-critical states, verification, and configuration control |
-| [NASA Software Assurance and Software Safety Standard](https://standards.nasa.gov/standard/nasa/nasa-std-87398) | Software assurance and software safety processes | Assurance levels, independence, V&V evidence, and anomaly reporting |
-| [NPR 8715.6, Process for Limiting Orbital Debris](https://nodis3.gsfc.nasa.gov/displayDir.cfm?t=NPR&c=8715&s=6) | Orbital debris and mission-end planning | Rendezvous aborts, passivation, debris prevention, and post-servicing disposal |
-| [NASA-STD-8719.14, Process for Limiting Orbital Debris](https://standards.nasa.gov/standard/nasa/nasa-std-871914) | Technical orbital-debris requirements | Collision avoidance, post-mission disposal, passivation, and reliability planning |
-| [NASA Systems Engineering Handbook](https://www.nasa.gov/reference/nasa-system-engineering-handbook/) | Systems engineering and verification lifecycle | Requirements, interfaces, verification planning, traceability, and technical reviews |
+| [International Docking System Standard (IDSS)](https://www.internationaldockingstandard.com/) | Current revision MUST be confirmed from the official document set | Docking-interface terminology and mechanical interface conventions; OSI is not an IDSS substitute |
+| [NASA-STD-8719.13, Software Safety Standard](https://standards.nasa.gov/standard/nasa/nasa-std-871913) | Revision and applicability MUST be confirmed on the NASA standards record | Software hazard analysis and software safety |
+| [NASA-STD-8739.8, Software Assurance and Software Safety Standard](https://standards.nasa.gov/standard/nasa/nasa-std-87398) | Revision and applicability MUST be confirmed on the NASA standards record | Software assurance and verification lifecycle |
+| [NPR 8715.6, NASA Procedural Requirements for Limiting Orbital Debris](https://nodis3.gsfc.nasa.gov/displayDir.cfm?t=NPR&c=8715&s=6) | Effective revision MUST be confirmed in NODIS | Orbital-debris controls and mission-end planning |
+| [NASA-STD-8719.14, Process for Limiting Orbital Debris](https://standards.nasa.gov/standard/nasa/nasa-std-871914) | Revision and applicability MUST be confirmed on the NASA standards record | Technical orbital-debris requirements |
+| [NASA Systems Engineering Handbook](https://www.nasa.gov/reference/nasa-system-engineering-handbook/) | Edition and current publication status MUST be confirmed | Requirements traceability, interface management, and verification planning |
 
 ## Cross-Reference
 
-| OSI Topic | Primary Source | Derived Baseline Guidance |
+| OSI Topic | Candidate source | Topics for technical review |
 |---|---|---|
-| Rendezvous and capture | IDSS | Define datum, approach axis, capture envelope, keep-out volumes, and abort state |
-| Software safety | NASA-STD-8719.13 | Define software safety classifications and independent hazard controls |
-| Software assurance | NASA-STD-8739.8 | Preserve requirements traceability and record V&V evidence |
-| Orbital debris | NPR 8715.6 / NASA-STD-8719.14 | Prevent uncontrolled release, maintain passive state, and document disposal state |
-| Systems engineering | NASA Systems Engineering Handbook | Use requirement IDs, verification methods, baselines, and conformance statements |
+| Docking and mating | IDSS | Terminology, interface definition, and compatible mechanical boundaries |
+| Software safety | NASA-STD-8719.13 | Hazard analysis, safety classification, and risk controls |
+| Software assurance | NASA-STD-8739.8 | Assurance planning, traceability, verification, and anomaly handling |
+| Orbital debris | NPR 8715.6 / NASA-STD-8719.14 | Debris prevention, passivation, and mission-end disposition |
+| Systems engineering | NASA Systems Engineering Handbook | Requirements management, interface control, and verification planning |
 
 ## Interpretation Rules
 
 - This register is informational and non-normative unless an OSI requirement explicitly cites it.
-- External standards control only within their published scope and revision.
-- OSI shall not copy or reprint restricted interface drawings or restricted standard text.
-- Any NASA-standard-derived requirement shall be reviewed against the exact current revision before publication.
-- Numerical values from other standards shall not be reused unless a traceable, legally usable source is included in a future revision.
+- The source organization controls each source's scope and revision; OSI SHALL NOT imply that NASA standards automatically apply to non-NASA missions.
+- OSI SHALL NOT copy or reprint protected interface drawings or standards text.
+- Before a requirement cites a source normatively, a reviewer SHALL verify the exact title, identifier, revision/date, public availability, applicable clauses, and permitted use.
+- Numerical values SHALL NOT be adopted from an external standard unless the exact source clause, revision, rationale, and applicability are recorded in an OSI change proposal.
+- The current OSI draft has not completed clause-by-clause verification against the candidate sources; its requirements are OSI proposals, not a claim of NASA compliance.

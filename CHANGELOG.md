@@ -2,6 +2,15 @@
 
 All notable changes to the OSI specification and repository structure will be documented in this file.
 
+## [0.3.0] - 2026-12-12
+
+- Added normative language, requirement identification, verification, revision, and change-control rules.
+- Added a controlled requirement verification matrix.
+- Added a servicing operations profile covering rendezvous through separation and abort coordination.
+- Expanded mechanical, electrical, software, and verification profile requirements and records.
+- Removed unsupported conformance-level labels and clarified that OSI does not certify or authorize missions.
+- Reframed external NASA and IDSS references as candidate research sources pending exact revision review.
+
 ## [0.2.0] - 2026-12-12
 
 - Added a NASA-alignment research crosswalk and source register.

@@ -2,34 +2,42 @@
 
 **Specification:** Open Servicing Interface (OSI)
 
-**Edition:** 0.2.0
-**Status:** Draft baseline
+**Edition:** 0.3.0
+**Status:** Draft
 
 ## 1. Scope
 
-OSI defines an interoperable interface for cooperative spacecraft servicing. It describes the mechanical, electrical, software, and verification requirements between a servicing client and a compatible spacecraft.
+OSI defines interoperable mechanical, electrical, operational, and software interfaces for cooperative spacecraft servicing, together with verification and specification-control rules.
 
-OSI does not prescribe a spacecraft design, servicing mission profile, capture strategy, or safety-critical control implementation. A conforming system must satisfy the requirements of the selected OSI capability profile and the applicable mission's hazard controls.
+OSI does not prescribe a spacecraft design, mission profile, GNC algorithm, capture strategy, numerical interface dimensions, electrical ratings, or safety-critical control implementation. Mission-specific values and flight rules are established in controlled, mutually agreed interface and mission documents. Conformance to OSI alone does not establish that a mission is safe or authorized.
 
-## 2. Normative References
+## 2. Controlled Documents
 
-- RFC 2119, Key words for use in RFCs to Indicate Requirement Levels
-- ISO 80000-1, Quantities and units
-- ISO 8601, Date and time representations
+- [Specification Control and Normative Conventions](control.md)
+- [Requirement Verification Matrix](requirements.md)
+- [Research and Reference Register](references.md)
 
-Normative references shall be interpreted with their published revisions unless a specific date or revision is identified.
+## 3. Normative References
 
-## 3. Terms and Definitions
+- RFC 2119, *Key words for use in RFCs to Indicate Requirement Levels*
+- RFC 8174, *Ambiguity of Uppercase vs Lowercase in RFC 2119 Key Words*
+
+OSI adopts RFC 2119/8174 requirement language as controlled in [Specification Control](control.md). Other sources listed in the reference register are informative unless invoked by a specific requirement and pinned to an exact edition.
+
+## 4. Terms and Definitions
 
 - **Compatible spacecraft:** A spacecraft that exposes one or more OSI interface profiles.
-- **Conformance:** The degree to which an implementation satisfies the requirements of a declared OSI profile.
+- **Conformance:** Demonstrated satisfaction of all applicable requirements of a declared OSI profile, including recorded deviations.
+- **Interface control document (ICD):** A controlled, mutually agreed document defining mission-specific interface values and responsibilities.
+- **Mission authority:** The organization or role authorized to approve operational rules and accept mission risk.
+- **Serviced vehicle:** The spacecraft or vehicle that presents an interface for servicing.
 - **Servicing client:** The cooperative vehicle or robotic system that performs or enables a servicing operation.
 - **OSI interface:** The collection of mechanical, electrical, and software capabilities used for a servicing operation.
-- **Interface profile:** A named, versioned subset of OSI requirements that implementations may declare.
-- **Safety-critical function:** A function whose failure or erroneous actuation may result in unacceptable mission or personnel harm.
+- **Interface profile:** A named, versioned subset of OSI requirements that implementations MAY declare.
+- **Safety-critical function:** A function whose failure or erroneous actuation MAY result in unacceptable mission or personnel harm.
 - **Test evidence:** Recorded measurements, observations, or reports demonstrating a requirement's verification result.
 
-## 4. System Model
+## 5. System Model
 
 ```text
 SERVICING CLIENT                     COMPATIBLE SPACECRAFT
@@ -38,63 +46,64 @@ SERVICING CLIENT                     COMPATIBLE SPACECRAFT
 | Robot/control    |                 | Payload/health      |
 +--------+---------+                 +----------+----------+
          |                                      |
-         +----------- OSI interface ------------+
-              Mechanical  Electrical  Software
+         +----------- OSI boundary --------------+
+         Mechanical | Electrical | Operations | Software
 ```
 
-The mechanical, electrical, and software layers must be independent of one another in this specification but remain coordinated by a declared profile.
+The OSI boundary defines interface behavior only. Vehicle-internal architecture and mission control remain outside OSI except where their behavior is observable at that boundary.
 
-## 5. Interface Profiles
+## 6. Interface Profiles
 
-An implementation shall declare its OSI edition and the profile identifiers it supports.
+Requirement `OSI-GEN-001` requires an implementation to declare its OSI edition and the profile identifiers it supports.
 
 | Profile | Minimum Requirement |
 |---|---|
-| `OSI-MECH-1` | Mechanical Interface v0.2.0 |
-| `OSI-ELEC-1` | Electrical Interface v0.2.0 |
-| `OSI-SW-1` | Software Interface v0.2.0 |
-| `OSI-VERIFY-1` | Verification and Test Harness v0.2.0 |
+| `OSI-MECH-1` | Mechanical Interface v0.3.0 |
+| `OSI-ELEC-1` | Electrical Interface v0.3.0 |
+| `OSI-OPS-1` | Servicing Operations Interface v0.3.0 |
+| `OSI-SW-1` | Software Interface v0.3.0 |
+| `OSI-VV-1` | Verification and Validation v0.3.0 |
 
-A profile is not a guarantee of operational compatibility beyond the requirements listed in that profile.
+A profile declaration is not a guarantee of mission compatibility beyond the requirements it contains. Requirement `OSI-GEN-004` requires the parties to compare their controlled interface records and applicable revisions before integration or operation.
 
-## 6. General Requirements
+## 7. General Requirements
 
-- An implementation **shall** declare its OSI edition and supported interface profiles.
-- An implementation **shall** reject unsupported or ambiguous interface versions without performing an unsafe action.
-- An implementation **should** expose the minimum identifying information needed to verify compatibility.
-- A safety-critical function **shall** be protected by independent mission-level fault management.
-- The manufacturer **shall** identify and control hazards arising from rendezvous, approach, capture, mating, servicing, separation, and post-separation states.
-- The system **shall** define a single authoritative safe state for each operational phase.
-- A loss of contact, command ambiguity, or inability to establish a valid interface state **shall** inhibit unsafe actuation.
-- Energy stored in propulsion, mechanism, thermal, or electrical systems **shall** be considered in every interface hazard analysis.
-- The servicing mission **shall** maintain collision-avoidance and abort criteria independent of the interface command path.
-- Each safety-critical software function **shall** have a software-safety classification and traceable assurance activity.
-- An implementation **shall** preserve its last known safe state if interface communication is lost.
-- An implementation **shall** report faults using the Software Interface fault model.
-- Physical, electrical, or software additions **shall not** alter a mandatory OSI behavior or state.
-- An implementation **shall** document any deviation from a mandatory requirement.
+- `OSI-GEN-001`: Each implementation SHALL declare the OSI edition and every supported profile.
+- `OSI-GEN-002`: An implementation SHALL reject unsupported or ambiguous profile versions without initiating a state-changing operation.
+- `OSI-GEN-003`: Each implementation SHALL provide the interface records required by every declared profile.
+- `OSI-GEN-004`: The parties SHALL resolve interface-record incompatibilities before integration or operational use.
+- `OSI-GEN-005`: The mission SHALL identify and control hazards for rendezvous, approach, capture, mating, servicing, separation, and post-separation phases.
+- `OSI-GEN-006`: The mission SHALL define the safe disposition of the interface for every operational phase.
+- `OSI-GEN-007`: A loss of communication, ambiguous command, or invalid interface state SHALL inhibit affected state-changing operations.
+- `OSI-GEN-008`: Hazard analysis SHALL account for stored mechanical, electrical, thermal, and propulsion energy relevant to servicing.
+- `OSI-GEN-009`: The mission SHALL define collision-avoidance and abort criteria independently of the OSI command path.
+- `OSI-GEN-010`: Safety-critical software functions SHALL have a documented safety classification and traceable assurance activity.
+- `OSI-GEN-011`: An implementation SHALL report interface faults using the fault information defined by the software profile.
+- `OSI-GEN-012`: An extension SHALL NOT alter the meaning or behavior of a mandatory OSI field, state, or operation.
+- `OSI-GEN-013`: A conformance statement SHALL identify every unmet, excluded, or deviated requirement.
+- `OSI-GEN-014`: OSI conformance SHALL NOT be represented as mission authorization, safety approval, or certification by NASA or another authority.
+- `OSI-GEN-015`: Published physical quantities SHALL use SI units or include an explicit conversion and uncertainty.
+- `OSI-GEN-016`: An implementation SHALL NOT infer unspecified interface values from examples or reference implementations.
+- `OSI-GEN-017`: An interface identifier SHALL NOT be reassigned to a different interface meaning within a controlled profile.
 
-## Parts
+## 8. Parts
 
 | Part | Status | Purpose |
 |---|---|---|
 | [Mechanical](mechanical/README.md) | Draft | Physical interface geometry and engagement |
 | [Electrical](electrical/README.md) | Draft | Electrical connections and power characteristics |
+| [Operations](operations/README.md) | Draft | Cross-interface mission phases and operational coordination |
 | [Software](software/README.md) | Draft | Commands, protocols, and state reporting |
-| [Verification](verification/README.md) | Draft | Compliance tests and conformance reporting |
+| [Verification and Validation](verification/README.md) | Draft | Verification evidence and conformance statements |
 
-## Document Conventions
+## 9. Document Conventions
 
-- Requirement keywords use the normative meanings of RFC 2119.
-- Units use the International System of Units unless otherwise stated.
-- Unspecified values must not be inferred from examples or reference implementations.
-- Interface identifiers must remain stable within a major specification version.
-- Section requirements are identified by stable identifiers such as `OSI-GEN-001`.
+- Requirement terms are governed by [Specification Control](control.md).
+- Physical quantities follow `OSI-GEN-015`.
+- Unspecified values follow `OSI-GEN-016`.
+- Interface identifiers follow `OSI-GEN-017`.
+- Requirement identifiers and verification methods are indexed in the [Requirement Verification Matrix](requirements.md).
 
-## Versioning
+## 10. Versioning
 
-The specification is currently in development. Published revisions will use semantic versioning:
-
-- **Major:** incompatible interface changes
-- **Minor:** backward-compatible additions
-- **Patch:** clarifications and corrections
+Versioning and release controls are defined in [Specification Control](control.md). Edition 0.x remains a pre-release series and MAY change incompatibly.
