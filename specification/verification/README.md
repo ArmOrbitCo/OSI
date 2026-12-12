@@ -2,7 +2,7 @@
 
 **Part:** OSI-VERIFY-1
 
-**Edition:** 0.1.0
+**Edition:** 0.2.0
 **Status:** Draft baseline
 
 ## 1. Scope
@@ -29,13 +29,19 @@ An implementation shall not claim a conformance level unless every requirement o
 - Exercise software discovery, state transition, command acknowledgement, heartbeat, and safe-state behavior.
 - Confirm that stale or duplicate commands do not repeat physical actuation.
 - Test communication loss and validate the resulting safe-state behavior.
+- Verify approach, capture, mate, load transfer, separation, and abort transitions in the applicable test environment.
+- Demonstrate independent protection against stale, duplicate, malformed, replayed, and unauthorized commands.
+- Demonstrate software rollback or reconfiguration behavior where updates occur in flight.
+- Verify stored-energy isolation and passivation behavior.
+- Demonstrate collision-avoidance and abort interlocks with simulated fault conditions.
+- Preserve bidirectional requirement-to-test traceability for every mandatory requirement.
 - Record software and configuration versions used for every test.
 
 ## 4. Test Result Format
 
 ```yaml
 osi_conformance:
-  osi_edition: "0.1.0"
+  osi_edition: "0.2.0"
   implementation: "example-implementation"
   profile: "OSI-SW-1"
   level: "OSI-CL2"
@@ -47,7 +53,7 @@ osi_conformance:
     - "heartbeat-loss.log"
     - "state-transition.csv"
   configuration:
-    software: "0.1.0"
+    software: "0.2.0"
     environment: "simulation"
 ```
 

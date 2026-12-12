@@ -2,7 +2,7 @@
 
 **Part:** OSI-SW-1
 
-**Edition:** 0.1.0
+**Edition:** 0.2.0
 **Status:** Draft baseline
 
 ## 1. Scope
@@ -15,7 +15,7 @@ Every OSI software message shall contain the following fields:
 
 | Field | Type | Requirement |
 |---|---|---|
-| `osi_version` | string | OSI edition, for example `0.1.0` |
+| `osi_version` | string | OSI edition, for example `0.2.0` |
 | `profile` | string | Interface profile identifier |
 | `message_id` | string | Unique message identifier |
 | `timestamp` | string | ISO 8601 timestamp |
@@ -65,12 +65,20 @@ UNKNOWN -> DISCOVERING -> INCOMPATIBLE
 - `OSI-SW-005`: A heartbeat timeout shall place the interface into `SAFE` unless the mission profile requires a faster transition.
 - `OSI-SW-006`: Fault information shall include a fault identifier, severity, source, and timestamp.
 - `OSI-SW-007`: Repeated or stale commands shall not cause a second physical actuation.
+- `OSI-SW-008`: Interface commands shall include authorization, expected state, and operational timeout information.
+- `OSI-SW-009`: The receiver shall validate command provenance and sequence integrity before a state-changing action.
+- `OSI-SW-010`: A heartbeat or watchdog shall cover only communication liveness and shall not replace independent safety interlocks.
+- `OSI-SW-011`: Each state transition shall generate or publish auditable evidence containing source, time, sequence, and outcome.
+- `OSI-SW-012`: Telemetry shall identify interface mate state, command authorization, fault state, and safe-state status.
+- `OSI-SW-013`: The implementation shall define behavior for stale, duplicate, out-of-order, malformed, replayed, or unsupported messages.
+- `OSI-SW-014`: Fault recovery shall require explicit confirmation except for actions specifically defined as fail-safe.
+- `OSI-SW-015`: Software configuration and protocol versions shall be reportable for verification and anomaly correlation.
 
 ## 6. Example Command
 
 ```json
 {
-  "osi_version": "0.1.0",
+  "osi_version": "0.2.0",
   "profile": "OSI-SW-1",
   "message_id": "01JEXAMPLE",
   "timestamp": "2026-12-12T18:38:01Z",

@@ -2,7 +2,7 @@
 
 **Part:** OSI-ELEC-1
 
-**Edition:** 0.1.0
+**Edition:** 0.2.0
 **Status:** Draft baseline
 
 ## 1. Scope
@@ -29,6 +29,11 @@ This part defines the minimum electrical signaling, power, grounding, and isolat
 - `OSI-ELEC-007`: Overcurrent, overvoltage, undervoltage, reverse-polarity, and thermal faults shall be detectable or protected.
 - `OSI-ELEC-008`: The interface shall prevent unintended high-energy transfer during engagement or disengagement.
 - `OSI-ELEC-009`: Electrical hazards shall be identified in the interface safety analysis.
+- `OSI-ELEC-010`: The interface shall define a loss of mate, loss of isolation, and loss of communication response.
+- `OSI-ELEC-011`: Stored energy shall be isolated or discharged within a documented safe interval after fault detection.
+- `OSI-ELEC-012`: Electrical state transitions shall require either an authorized command and verified feedback or an independently authorized safe action.
+- `OSI-ELEC-013`: A protection device shall not be defeated solely to enable servicing operation.
+- `OSI-ELEC-014`: The interface shall declare touch voltage, touch current, insulation, creepage, and environmental constraints as applicable.
 
 ## 4. Power State Model
 
@@ -49,7 +54,7 @@ DEENERGIZED -> ISOLATION_CHECK -> STANDBY -> ENABLED -> FAULT
 ```yaml
 osi_electrical:
   interface_id: "example-electrical-interface"
-  osi_edition: "0.1.0"
+  osi_edition: "0.2.0"
   profile: "OSI-ELEC-1"
   class: "DATA_AND_POWER"
   nominal_voltage_v: null

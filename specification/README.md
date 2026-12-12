@@ -2,7 +2,7 @@
 
 **Specification:** Open Servicing Interface (OSI)
 
-**Edition:** 0.1.0
+**Edition:** 0.2.0
 **Status:** Draft baseline
 
 ## 1. Scope
@@ -50,10 +50,10 @@ An implementation shall declare its OSI edition and the profile identifiers it s
 
 | Profile | Minimum Requirement |
 |---|---|
-| `OSI-MECH-1` | Mechanical Interface v0.1.0 |
-| `OSI-ELEC-1` | Electrical Interface v0.1.0 |
-| `OSI-SW-1` | Software Interface v0.1.0 |
-| `OSI-VERIFY-1` | Verification and Test Harness v0.1.0 |
+| `OSI-MECH-1` | Mechanical Interface v0.2.0 |
+| `OSI-ELEC-1` | Electrical Interface v0.2.0 |
+| `OSI-SW-1` | Software Interface v0.2.0 |
+| `OSI-VERIFY-1` | Verification and Test Harness v0.2.0 |
 
 A profile is not a guarantee of operational compatibility beyond the requirements listed in that profile.
 
@@ -63,6 +63,12 @@ A profile is not a guarantee of operational compatibility beyond the requirement
 - An implementation **shall** reject unsupported or ambiguous interface versions without performing an unsafe action.
 - An implementation **should** expose the minimum identifying information needed to verify compatibility.
 - A safety-critical function **shall** be protected by independent mission-level fault management.
+- The manufacturer **shall** identify and control hazards arising from rendezvous, approach, capture, mating, servicing, separation, and post-separation states.
+- The system **shall** define a single authoritative safe state for each operational phase.
+- A loss of contact, command ambiguity, or inability to establish a valid interface state **shall** inhibit unsafe actuation.
+- Energy stored in propulsion, mechanism, thermal, or electrical systems **shall** be considered in every interface hazard analysis.
+- The servicing mission **shall** maintain collision-avoidance and abort criteria independent of the interface command path.
+- Each safety-critical software function **shall** have a software-safety classification and traceable assurance activity.
 - An implementation **shall** preserve its last known safe state if interface communication is lost.
 - An implementation **shall** report faults using the Software Interface fault model.
 - Physical, electrical, or software additions **shall not** alter a mandatory OSI behavior or state.

@@ -2,7 +2,7 @@
 
 **Part:** OSI-MECH-1
 
-**Edition:** 0.1.0
+**Edition:** 0.2.0
 **Status:** Draft baseline
 
 ## 1. Scope
@@ -43,6 +43,12 @@ This edition does not mandate a single connector geometry. A conforming interfac
 - `OSI-MECH-007`: A mechanical interface shall include a documented disengagement method.
 - `OSI-MECH-008`: Mating features shall expose no uncontrolled sharp edges within the published engagement envelope.
 - `OSI-MECH-009`: Interface materials shall declare outgassing or contamination constraints where flight hardware is affected.
+- `OSI-MECH-010`: The capture and approach envelope shall define approach direction, entry volume, permitted motion, and abort boundary.
+- `OSI-MECH-011`: Relative motion shall not cause collision within a published keep-out volume before structural capture is confirmed.
+- `OSI-MECH-012`: Capture confirmation shall require independent evidence from position, state, or mechanism indications.
+- `OSI-MECH-013`: Structural loads shall be constrained against maximum predicted relative mass, inertia, velocity, and control uncertainty.
+- `OSI-MECH-014`: The interface shall provide a controlled separation sequence that does not release uncontrolled debris or stored energy.
+- `OSI-MECH-015`: The interface shall define a passive state that does not require spacecraft power or command continuity.
 
 ## 5. Required Interface Record
 
@@ -51,7 +57,7 @@ An interface definition shall include:
 ```yaml
 osi_mechanical:
   interface_id: "example-mechanical-interface"
-  osi_edition: "0.1.0"
+  osi_edition: "0.2.0"
   profile: "OSI-MECH-1"
   class: "PASSIVE"
   datum: "example-primary-datum"
