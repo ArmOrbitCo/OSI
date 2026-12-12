@@ -2,7 +2,7 @@
 
 **Part:** OSI-SW-1
 
-**Edition:** 0.4.0
+**Edition:** 0.5.0
 **Status:** Draft
 
 ## 1. Scope
@@ -27,8 +27,9 @@ The envelope obligations are assigned to `OSI-SW-001`, `OSI-SW-002`, `OSI-SW-009
 | `sequence` | integer | Per-source monotonic sequence within a declared session |
 | `session_id` | string | Session identifier or declared `NONE` before session establishment |
 | `payload` | object | Message-type-specific content |
+| `extensions` | object | Optional authority-scoped extension values |
 
-Message rejection and extension handling elaborate `OSI-SW-001`, `OSI-SW-013`, `OSI-SW-016`, and `OSI-SW-024`. The receiver rejects messages that are malformed, exceed binding limits, use unknown mandatory fields, or fail version/profile validation. Unknown optional extension fields are ignored unless a profile explicitly defines otherwise.
+Message rejection and extension handling elaborate `OSI-SW-001`, `OSI-SW-013`, `OSI-SW-016`, and `OSI-SW-024`–`OSI-SW-026`. The receiver rejects messages that are malformed, exceed binding limits, contain an unknown root field, or fail version/profile validation.
 
 ## 3. Mandatory Message Types
 
@@ -83,6 +84,8 @@ UNKNOWN -> DISCOVERING -> INCOMPATIBLE
 - `OSI-SW-022`: Receivers SHALL detect and reject replayed commands using authenticated session context, sequence state, or an equivalent documented mechanism.
 - `OSI-SW-023`: Timestamp interpretation, clock source, accuracy, validity interval, and behavior when time quality is insufficient SHALL be defined by the binding.
 - `OSI-SW-024`: Endpoint identifiers, message types, fault codes, extensions, and profile negotiation values SHALL use controlled registries or be explicitly scoped to a bilateral ICD.
+- `OSI-SW-025`: The envelope SHALL support an optional `extensions` object whose keys are authority-scoped identifiers and whose values contain a `critical` flag and an extension `value`.
+- `OSI-SW-026`: A receiver SHALL ignore an unknown non-critical extension and reject an unknown critical extension before processing the message's operation.
 
 ## 6. Fault Model
 
@@ -94,12 +97,12 @@ The following is illustrative only; actual field encoding and authentication are
 
 ```json
 {
-  "osi_version": "0.4.0",
+  "osi_version": "0.5.0",
   "profile": "OSI-SW-1",
   "message_id": "example-message-42",
   "timestamp": "2026-12-12T18:38:01Z",
-  "source": "servicing-client",
-  "destination": "serviced-vehicle",
+  "source": "example-authority/servicing-client/service-endpoint",
+  "destination": "example-authority/serviced-vehicle/service-endpoint",
   "type": "COMMAND",
   "sequence": 42,
   "session_id": "example-session",

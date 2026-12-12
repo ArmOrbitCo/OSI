@@ -30,3 +30,5 @@ Contributions are welcome for:
 ## License
 
 By contributing, you agree that your contribution is licensed under the repository's Creative Commons Attribution 4.0 International license.
+
+That copyright license does not grant patent rights. Patent policy is intentionally deferred; review [PATENT_POLICY.md](PATENT_POLICY.md) and disclose known patent concerns in proposals where legally permitted. The proposed decision process is documented in [GOVERNANCE.md](GOVERNANCE.md).

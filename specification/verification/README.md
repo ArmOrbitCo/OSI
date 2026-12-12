@@ -2,7 +2,7 @@
 
 **Part:** OSI-VV-1
 
-**Edition:** 0.4.0
+**Edition:** 0.5.0
 **Status:** Draft
 
 ## 1. Scope
@@ -31,12 +31,16 @@ Verification uses the most representative feasible environment for the claim bei
 - `OSI-VV-012`: An anomaly or failed test SHALL remain visible in the evidence package until disposition and any required re-verification are recorded.
 - `OSI-VV-013`: A conformance statement SHALL list all unmet, excluded, not-applicable, and deviated requirements with rationale and authority.
 - `OSI-VV-014`: A conformance statement SHALL NOT imply OSI certification, mission authorization, or approval by NASA or any other standards body.
+- `OSI-VV-015`: Every controlled JSON Schema SHALL validate as Draft 2020-12 and every published example governed by that schema SHALL pass validation.
+- `OSI-VV-016`: Profile, message, fault, and state-machine registries SHALL have unique identifiers and resolvable profile dependencies and state transitions.
+- `OSI-VV-017`: The reference simulator SHALL demonstrate declared nominal and fault transitions and SHALL reject undeclared state transitions.
+- `OSI-VV-018`: The repository validation workflow SHALL run schema, registry, traceability, and simulator tests on every proposed normative change.
 
 ## 4. Evidence Record
 
 ```yaml
 osi_conformance:
-  osi_edition: "0.4.0"
+  osi_edition: "0.5.0"
   implementation: "example-implementation"
   configuration_id: "controlled-configuration-reference"
   profile: "OSI-SW-1"

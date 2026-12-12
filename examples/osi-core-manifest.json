@@ -1,0 +1,26 @@
+{
+  "profile": "OSI-CORE-1",
+  "osi_edition": "0.5.0",
+  "implementation_id": "example-reference-build-0.5.0",
+  "profile_registry_revision": "0.5.0",
+  "selected_transport_binding": "OSI-ETH-TCP-1",
+  "profiles": [
+    "OSI-MECH-1",
+    "OSI-GRP-1",
+    "OSI-ELEC-1",
+    "OSI-ELEC-CORE-1",
+    "OSI-OPS-1",
+    "OSI-ID-1",
+    "OSI-DATA-1",
+    "OSI-TIME-1",
+    "OSI-SEC-1",
+    "OSI-ENV-1",
+    "OSI-SW-1",
+    "OSI-ETH-TCP-1",
+    "OSI-VV-1"
+  ],
+  "icd": "ICD-EXAMPLE-001",
+  "security_plan": "SEC-PLAN-EXAMPLE-001",
+  "verification_plan": "VV-PLAN-EXAMPLE-001",
+  "mission_safety_case": "SAFETY-CASE-EXAMPLE-001"
+}

@@ -1,6 +1,8 @@
-# OSI v0.4.0 Research and Reference Register
+# OSI v0.5.0 Research and Reference Register
 
 This register identifies public sources for future technical review. Inclusion does not establish NASA endorsement, direct applicability, or that OSI requirements are compliant with those sources. The exact revisions and applicability MUST be verified before an OSI release invokes any source normatively.
+
+Primary source pages could not be retrieved from the current authoring environment during the v0.5.0 update. The references remain candidate research leads; no exact NASA/IDSS revision is asserted as reviewed or adopted.
 
 ## Candidate Primary Sources
 

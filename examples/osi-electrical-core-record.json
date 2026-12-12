@@ -1,0 +1,12 @@
+{
+  "profile": "OSI-ELEC-CORE-1",
+  "revision": "A",
+  "connector": "ICD-ELEC-A-001#connector",
+  "pin_map": "ICD-ELEC-A-001#pin-map",
+  "low_voltage_boundary": "ICD-ELEC-A-001#voltage-class",
+  "auxiliary_power_limits": "ICD-ELEC-A-001#auxiliary-power",
+  "loads": "LOAD-LIST-ELEC-A-001",
+  "data_binding": "OSI-ETH-TCP-1",
+  "grounding_and_isolation": "ICD-ELEC-A-001#grounding-isolation",
+  "fault_response": "PROC-ELEC-A-001"
+}

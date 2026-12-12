@@ -12,7 +12,7 @@ Defining how spacecraft are designed to be serviced, inspected, maintained, and 
 <img src="https://img.shields.io/badge/Status-Under%20Development-orange?style=flat-square" alt="Status"/>
 <img src="https://img.shields.io/badge/Domain-Space%20Servicing-34495e?style=flat-square" alt="Domain"/>
 <img src="https://img.shields.io/badge/Standard-Open-2ea44f?style=flat-square" alt="Open Standard"/>
-<img src="https://img.shields.io/badge/Version-0.4.0-blue?style=flat-square" alt="Version"/>
+<img src="https://img.shields.io/badge/Version-0.5.0-blue?style=flat-square" alt="Version"/>
 </p>
 
 </div>
@@ -33,6 +33,10 @@ OSI defines interoperable technical profiles and controlled specification docume
 
 | Profile or document | Scope |
 |---|---|
+| OSI-CORE-1 | Integrated grapple-servicing baseline |
+| OSI-GRP-1 | Scalable client-effector and target-fixture contract |
+| OSI-ELEC-CORE-1 | Data plus auxiliary power; ratings and pinout in the ICD |
+| OSI-ETH-TCP-1 | Ethernet/TCP/JSON reference transport binding |
 | Mechanical | Geometry, alignment, capture, loads, and separation |
 | Electrical | Pin maps, power, signals, grounding, and protection |
 | Operations | Mission phases, authority, abort, and cross-interface coordination |
@@ -48,8 +52,13 @@ OSI defines interoperable technical profiles and controlled specification docume
 - [Specification Overview](specification/README.md)
 - [Specification Control](specification/control.md)
 - [Requirement Verification Matrix](specification/requirements.md)
+- [Integrated Core Profile](specification/core-profile.md)
+- [Scalable Grapple Interface](specification/grapple/README.md)
 - [Mechanical Interface](specification/mechanical/README.md)
 - [Electrical Interface](specification/electrical/README.md)
+- [Core Electrical Profile](specification/electrical/core-profile.md)
+- [Ethernet/TCP/JSON Binding](specification/software/bindings/ethernet-tcp.md)
+- [Engineering Limits](specification/engineering-limits.md)
 - [Servicing Operations](specification/operations/README.md)
 - [Software Interface](specification/software/README.md)
 - [Identity and Capability Discovery](specification/identity/README.md)
@@ -59,6 +68,8 @@ OSI defines interoperable technical profiles and controlled specification docume
 - [Environmental and Materials Compatibility](specification/environment/README.md)
 - [Verification and Validation](specification/verification/README.md)
 - [Research and Reference Register](specification/references.md)
+- [Governance Proposal](GOVERNANCE.md)
+- [Patent Policy Notice](PATENT_POLICY.md)
 
 ## Architecture
 
@@ -96,6 +107,7 @@ osi/
 ├── specification/
 │   ├── mechanical/
 │   ├── electrical/
+│   ├── grapple/
 │   ├── operations/
 │   ├── identity/
 │   ├── data/
@@ -105,18 +117,26 @@ osi/
 │   ├── software/
 │   ├── verification/
 │   ├── control.md
+│   ├── core-profile.md
+│   ├── engineering-limits.md
 │   ├── requirements.md
 │   └── references.md
+├── schemas/
+├── registry/
+├── examples/
 ├── reference/
 │   ├── cad/
 │   ├── schematics/
 │   └── implementations/
 ├── test-harness/
 │   ├── tests/
-│   ├── simulator/
-│   └── compliance/
+│   ├── reference_simulator.py
+│   ├── tcp_framing.py
+│   └── validate_osi.py
 ├── CONTRIBUTING.md
+├── GOVERNANCE.md
 ├── LICENSE
+├── PATENT_POLICY.md
 └── README.md
 ```
 
@@ -124,7 +144,7 @@ osi/
 
 | Component | Status |
 |---|---|
-| Specification Edition | 0.4.0 Draft |
+| Specification Edition | 0.5.0 Draft |
 | Mechanical / Electrical / Operations Profiles | Draft |
 | Software Profile | Draft |
 | Verification and Validation | Draft |
@@ -145,6 +165,8 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for the contribution process and review e
 | Specifications and Documentation | CC-BY-4.0 |
 
 See [LICENSE](LICENSE) for the full license text.
+
+CC-BY-4.0 does not grant patent rights. The project's patent policy is intentionally deferred; see [PATENT_POLICY.md](PATENT_POLICY.md). Governance is still proposed and unratified.
 
 ---
 

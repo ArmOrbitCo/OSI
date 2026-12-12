@@ -1,0 +1,15 @@
+{
+  "osi_edition": "0.5.0",
+  "implementation": "example-reference-client",
+  "configuration_id": "reference-build-0.5.0",
+  "profile": "OSI-ID-1",
+  "requirement_results": [
+    {
+      "requirement_id": "OSI-ID-001",
+      "result": "PASS",
+      "evidence": ["evidence/identity-record-inspection.json"]
+    }
+  ],
+  "approver": "example-review-role",
+  "certification_claim": false
+}

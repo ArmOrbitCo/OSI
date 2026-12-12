@@ -1,6 +1,6 @@
 # Requirement Verification Matrix
 
-**Edition:** 0.4.0
+**Edition:** 0.5.0
 **Status:** Draft
 
 This is the controlled index for normative requirement identifiers and their primary verification methods. Requirement wording resides in the linked specification part. Verification codes are defined in [Specification Control](control.md).
@@ -31,6 +31,52 @@ This is the controlled index for normative requirement identifiers and their pri
 | `OSI-GEN-020` | [Core](README.md) | I |
 | `OSI-GEN-021` | [Core](README.md) | I, A |
 | `OSI-GEN-022` | [Core](README.md) | I |
+| `OSI-GEN-023` | [Core](README.md) | I |
+| `OSI-GEN-024` | [Core](README.md) | I |
+| `OSI-GEN-025` | [Core](README.md) | I |
+
+## Integrated Core Profile Requirements
+
+| Requirement ID | Part | Methods (primary first) |
+|---|---|---|
+| `OSI-CORE-001` | [Core Profile](core-profile.md) | I |
+| `OSI-CORE-002` | [Core Profile](core-profile.md) | I, T |
+| `OSI-CORE-003` | [Core Profile](core-profile.md) | T |
+| `OSI-CORE-004` | [Core Profile](core-profile.md) | T |
+| `OSI-CORE-005` | [Core Profile](core-profile.md) | T |
+| `OSI-CORE-006` | [Core Profile](core-profile.md) | I, A |
+| `OSI-CORE-007` | [Core Profile](core-profile.md) | T |
+| `OSI-CORE-008` | [Core Profile](core-profile.md) | T |
+| `OSI-CORE-009` | [Core Profile](core-profile.md) | I, T |
+| `OSI-CORE-010` | [Core Profile](core-profile.md) | I |
+| `OSI-CORE-011` | [Core Profile](core-profile.md) | I |
+| `OSI-CORE-012` | [Core Profile](core-profile.md) | T |
+| `OSI-CORE-013` | [Core Profile](core-profile.md) | I |
+
+## Grapple Requirements
+
+| Requirement ID | Part | Methods (primary first) |
+|---|---|---|
+| `OSI-GRP-001` | [Grapple](grapple/README.md) | I |
+| `OSI-GRP-002` | [Grapple](grapple/README.md) | I |
+| `OSI-GRP-003` | [Grapple](grapple/README.md) | I, A |
+| `OSI-GRP-004` | [Grapple](grapple/README.md) | A, T |
+| `OSI-GRP-005` | [Grapple](grapple/README.md) | I, A, T |
+| `OSI-GRP-006` | [Grapple](grapple/README.md) | A, T |
+| `OSI-GRP-007` | [Grapple](grapple/README.md) | T |
+| `OSI-GRP-008` | [Grapple](grapple/README.md) | T |
+| `OSI-GRP-009` | [Grapple](grapple/README.md) | T |
+| `OSI-GRP-010` | [Grapple](grapple/README.md) | A, T |
+| `OSI-GRP-011` | [Grapple](grapple/README.md) | A, T |
+| `OSI-GRP-012` | [Grapple](grapple/README.md) | T |
+| `OSI-GRP-013` | [Grapple](grapple/README.md) | T |
+| `OSI-GRP-014` | [Grapple](grapple/README.md) | T |
+| `OSI-GRP-015` | [Grapple](grapple/README.md) | T |
+| `OSI-GRP-016` | [Grapple](grapple/README.md) | I, A |
+| `OSI-GRP-017` | [Grapple](grapple/README.md) | I, T |
+| `OSI-GRP-018` | [Grapple](grapple/README.md) | T |
+| `OSI-GRP-019` | [Grapple](grapple/README.md) | A, T |
+| `OSI-GRP-020` | [Grapple](grapple/README.md) | I |
 
 ## Operations Requirements
 
@@ -190,6 +236,16 @@ This is the controlled index for normative requirement identifiers and their pri
 | `OSI-ELEC-018` | [Electrical](electrical/README.md) | I, A, T |
 | `OSI-ELEC-019` | [Electrical](electrical/README.md) | A, T |
 | `OSI-ELEC-020` | [Electrical](electrical/README.md) | T |
+| `OSI-ELEC-021` | [Electrical Core](electrical/core-profile.md) | I |
+| `OSI-ELEC-022` | [Electrical Core](electrical/core-profile.md) | I, A |
+| `OSI-ELEC-023` | [Electrical Core](electrical/core-profile.md) | I, T |
+| `OSI-ELEC-024` | [Electrical Core](electrical/core-profile.md) | I, A, T |
+| `OSI-ELEC-025` | [Electrical Core](electrical/core-profile.md) | T |
+| `OSI-ELEC-026` | [Electrical Core](electrical/core-profile.md) | T |
+| `OSI-ELEC-027` | [Electrical Core](electrical/core-profile.md) | I, A, T |
+| `OSI-ELEC-028` | [Electrical Core](electrical/core-profile.md) | T |
+| `OSI-ELEC-029` | [Electrical Core](electrical/core-profile.md) | T |
+| `OSI-ELEC-030` | [Electrical Core](electrical/core-profile.md) | I, T |
 
 ## Software Requirements
 
@@ -219,6 +275,29 @@ This is the controlled index for normative requirement identifiers and their pri
 | `OSI-SW-022` | [Software](software/README.md) | T |
 | `OSI-SW-023` | [Software](software/README.md) | I, T |
 | `OSI-SW-024` | [Software](software/README.md) | I, T |
+| `OSI-SW-025` | [Software](software/README.md) | I, T |
+| `OSI-SW-026` | [Software](software/README.md) | T |
+
+## Ethernet/TCP Binding Requirements
+
+| Requirement ID | Part | Methods (primary first) |
+|---|---|---|
+| `OSI-NET-001` | [Ethernet/TCP Binding](software/bindings/ethernet-tcp.md) | I, T |
+| `OSI-NET-002` | [Ethernet/TCP Binding](software/bindings/ethernet-tcp.md) | I, T |
+| `OSI-NET-003` | [Ethernet/TCP Binding](software/bindings/ethernet-tcp.md) | T |
+| `OSI-NET-004` | [Ethernet/TCP Binding](software/bindings/ethernet-tcp.md) | I, T |
+| `OSI-NET-005` | [Ethernet/TCP Binding](software/bindings/ethernet-tcp.md) | T |
+| `OSI-NET-006` | [Ethernet/TCP Binding](software/bindings/ethernet-tcp.md) | T |
+| `OSI-NET-007` | [Ethernet/TCP Binding](software/bindings/ethernet-tcp.md) | I, T |
+| `OSI-NET-008` | [Ethernet/TCP Binding](software/bindings/ethernet-tcp.md) | I, T |
+| `OSI-NET-009` | [Ethernet/TCP Binding](software/bindings/ethernet-tcp.md) | T |
+| `OSI-NET-010` | [Ethernet/TCP Binding](software/bindings/ethernet-tcp.md) | T |
+| `OSI-NET-011` | [Ethernet/TCP Binding](software/bindings/ethernet-tcp.md) | T |
+| `OSI-NET-012` | [Ethernet/TCP Binding](software/bindings/ethernet-tcp.md) | I |
+| `OSI-NET-013` | [Ethernet/TCP Binding](software/bindings/ethernet-tcp.md) | I, T |
+| `OSI-NET-014` | [Ethernet/TCP Binding](software/bindings/ethernet-tcp.md) | T |
+| `OSI-NET-015` | [Ethernet/TCP Binding](software/bindings/ethernet-tcp.md) | T |
+| `OSI-NET-016` | [Ethernet/TCP Binding](software/bindings/ethernet-tcp.md) | T |
 
 ## Verification and Validation Requirements
 
@@ -238,5 +317,9 @@ This is the controlled index for normative requirement identifiers and their pri
 | `OSI-VV-012` | [Verification](verification/README.md) | I |
 | `OSI-VV-013` | [Verification](verification/README.md) | I |
 | `OSI-VV-014` | [Verification](verification/README.md) | I |
+| `OSI-VV-015` | [Verification](verification/README.md) | I, T |
+| `OSI-VV-016` | [Verification](verification/README.md) | I, T |
+| `OSI-VV-017` | [Verification](verification/README.md) | T |
+| `OSI-VV-018` | [Verification](verification/README.md) | I, T |
 
 Each listed identifier SHALL appear exactly once in its normative part. Withdrawn identifiers remain reserved and SHALL NOT be reused.

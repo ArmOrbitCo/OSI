@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "OSI Core Electrical Interface Record",
+  "type": "object",
+  "required": [
+    "profile",
+    "revision",
+    "connector",
+    "pin_map",
+    "low_voltage_boundary",
+    "auxiliary_power_limits",
+    "loads",
+    "data_binding",
+    "grounding_and_isolation",
+    "fault_response"
+  ],
+  "properties": {
+    "profile": {"const": "OSI-ELEC-CORE-1"},
+    "revision": {
+      "type": "string",
+      "pattern": "^[A-Z0-9][A-Z0-9._-]{0,15}$"
+    },
+    "connector": {"$ref": "#/$defs/documentReference"},
+    "pin_map": {"$ref": "#/$defs/documentReference"},
+    "low_voltage_boundary": {"$ref": "#/$defs/documentReference"},
+    "auxiliary_power_limits": {"$ref": "#/$defs/documentReference"},
+    "loads": {"$ref": "#/$defs/documentReference"},
+    "data_binding": {
+      "type": "string",
+      "pattern": "^OSI-[A-Z0-9]+(?:-[A-Z0-9]+)*-[0-9]+$"
+    },
+    "grounding_and_isolation": {"$ref": "#/$defs/documentReference"},
+    "fault_response": {"$ref": "#/$defs/documentReference"}
+  },
+  "$defs": {
+    "documentReference": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 512,
+      "not": {"pattern": "^(TBD|null|)$"}
+    }
+  },
+  "additionalProperties": false
+}

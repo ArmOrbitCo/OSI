@@ -2,7 +2,7 @@
 
 **Specification:** Open Servicing Interface (OSI)
 
-**Edition:** 0.4.0
+**Edition:** 0.5.0
 **Status:** Draft
 
 ## 1. Scope
@@ -22,6 +22,9 @@ OSI does not prescribe a spacecraft design, mission profile, GNC algorithm, capt
 - RFC 2119, *Key words for use in RFCs to Indicate Requirement Levels*
 - RFC 8174, *Ambiguity of Uppercase vs Lowercase in RFC 2119 Key Words*
 - RFC 3339, *Date and Time on the Internet: Timestamps*
+- RFC 8446, *The Transport Layer Security (TLS) Protocol Version 1.3*
+- RFC 9293, *Transmission Control Protocol (TCP)*
+- RFC 8259, *The JavaScript Object Notation (JSON) Data Interchange Format*
 
 OSI adopts RFC 2119/8174 requirement language as controlled in [Specification Control](control.md). Other sources listed in the reference register are informative unless invoked by a specific requirement and pinned to an exact edition.
 
@@ -59,16 +62,20 @@ Requirement `OSI-GEN-001` requires an implementation to declare its OSI edition 
 
 | Profile | Minimum Requirement |
 |---|---|
-| `OSI-MECH-1` | Mechanical Interface v0.4.0 |
-| `OSI-ELEC-1` | Electrical Interface v0.4.0 |
-| `OSI-OPS-1` | Servicing Operations Interface v0.4.0 |
-| `OSI-ID-1` | Identity and Capability Discovery v0.4.0 |
-| `OSI-DATA-1` | Data and Telemetry Model v0.4.0 |
-| `OSI-TIME-1` | Time, Ordering, and Deadlines v0.4.0 |
-| `OSI-SEC-1` | Interface Security v0.4.0 |
-| `OSI-ENV-1` | Environmental and Materials Compatibility v0.4.0 |
-| `OSI-SW-1` | Software Interface v0.4.0 |
-| `OSI-VV-1` | Verification and Validation v0.4.0 |
+| `OSI-MECH-1` | Mechanical Interface v0.5.0 |
+| `OSI-ELEC-1` | Electrical Interface v0.5.0 |
+| `OSI-ELEC-CORE-1` | Core data and low-voltage auxiliary power service |
+| `OSI-OPS-1` | Servicing Operations Interface v0.5.0 |
+| `OSI-GRP-1` | Scalable grapple interface |
+| `OSI-CORE-1` | Integrated cooperative grapple-servicing profile |
+| `OSI-ID-1` | Identity and Capability Discovery v0.5.0 |
+| `OSI-DATA-1` | Data and Telemetry Model v0.5.0 |
+| `OSI-TIME-1` | Time, Ordering, and Deadlines v0.5.0 |
+| `OSI-SEC-1` | Interface Security v0.5.0 |
+| `OSI-ENV-1` | Environmental and Materials Compatibility v0.5.0 |
+| `OSI-SW-1` | Software Interface v0.5.0 |
+| `OSI-ETH-TCP-1` | Ethernet/TCP/JSON reference binding |
+| `OSI-VV-1` | Verification and Validation v0.5.0 |
 
 A profile declaration is not a guarantee of mission compatibility beyond the requirements it contains. Requirement `OSI-GEN-004` requires the parties to compare their controlled interface records and applicable revisions before integration or operation.
 
@@ -98,6 +105,9 @@ The dependency rules in `OSI-GEN-018`–`OSI-GEN-022` define the required profil
 - `OSI-GEN-020`: Flight hardware declaring `OSI-MECH-1` or `OSI-ELEC-1` SHALL declare `OSI-ENV-1`, whose record SHALL identify each environmental domain as applicable or justified `NOT_APPLICABLE`.
 - `OSI-GEN-021`: A value shared by multiple profile records SHALL have the same value, unit, validity, and document revision in every record that references it.
 - `OSI-GEN-022`: An extension SHALL use an authority-scoped identifier and SHALL NOT redefine a mandatory OSI field, state, requirement, or operation.
+- `OSI-GEN-023`: An implementation declaring `OSI-GRP-1` SHALL declare compatible `OSI-MECH-1`, `OSI-OPS-1`, `OSI-ID-1`, `OSI-DATA-1`, `OSI-TIME-1`, `OSI-SEC-1`, `OSI-ENV-1`, and `OSI-VV-1` profiles.
+- `OSI-GEN-024`: An implementation declaring `OSI-ELEC-CORE-1` SHALL declare compatible `OSI-ELEC-1`, `OSI-ID-1`, `OSI-TIME-1`, `OSI-SEC-1`, `OSI-ENV-1`, and `OSI-VV-1` profiles.
+- `OSI-GEN-025`: An implementation declaring `OSI-ETH-TCP-1` SHALL declare compatible `OSI-SW-1`, `OSI-ID-1`, `OSI-DATA-1`, `OSI-TIME-1`, `OSI-SEC-1`, and `OSI-VV-1` profiles.
 
 ## 8. Parts
 
@@ -105,8 +115,13 @@ The dependency rules in `OSI-GEN-018`–`OSI-GEN-022` define the required profil
 |---|---|---|
 | [Mechanical](mechanical/README.md) | Draft | Physical interface geometry and engagement |
 | [Electrical](electrical/README.md) | Draft | Electrical connections and power characteristics |
+| [Core Electrical Profile](electrical/core-profile.md) | Draft | Data and auxiliary-power service contract |
+| [Integrated Core Profile](core-profile.md) | Draft | End-to-end cooperative servicing baseline |
+| [Engineering Limits](engineering-limits.md) | Draft | Required definition and evidence for mission values |
 | [Operations](operations/README.md) | Draft | Cross-interface mission phases and operational coordination |
+| [Grapple](grapple/README.md) | Draft | Scalable client-effector and target-fixture contract |
 | [Software](software/README.md) | Draft | Commands, protocols, and state reporting |
+| [Ethernet/TCP Binding](software/bindings/ethernet-tcp.md) | Draft | Reference network transport |
 | [Identity and Discovery](identity/README.md) | Draft | Endpoint identity and capability negotiation |
 | [Data and Telemetry](data/README.md) | Draft | Typed measurements, events, and fault records |
 | [Time and Ordering](time/README.md) | Draft | Timestamps, sequencing, and command expiry |
