@@ -121,6 +121,26 @@ OSI defines interoperable technical profiles and controlled specification docume
 
 <sub><i>Conceptual architecture. Subject to specification development.</i></sub>
 
+## Documentation
+
+The complete specification is published as searchable, responsive HTML through
+GitHub Pages. Pull requests build and validate the documentation, and merges to
+`main` publish it.
+
+Build locally:
+
+```sh
+python -m pip install -r requirements-docs.txt
+mkdocs serve
+```
+
+Build a deployable static site:
+
+```sh
+mkdocs build --strict --clean --site-dir site
+python test-harness/check_markdown_links.py
+```
+
 ## Repository Structure
 
 ```text

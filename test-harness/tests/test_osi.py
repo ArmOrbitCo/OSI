@@ -13,6 +13,7 @@ from reference_simulator import StateMachine, run_scenario  # noqa: E402
 from tcp_framing import FrameDecoder, FrameError, encode_record  # noqa: E402
 from validate_compatibility import compatible_revision, validate  # noqa: E402
 from validate_osi import load_json as load_validated_json  # noqa: E402
+from check_markdown_links import check_links  # noqa: E402
 
 
 def load_json(path: Path):
@@ -26,6 +27,9 @@ def schema_validator(name: str):
 
 
 class SchemaTests(unittest.TestCase):
+    def test_local_markdown_links_resolve(self):
+        self.assertEqual(check_links(), [])
+
     def test_validator_rejects_duplicate_json_members(self):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "duplicate.json"

@@ -1,0 +1,138 @@
+site_name: Open Servicing Interface
+site_description: Enterprise-ready documentation for interoperable spacecraft servicing
+site_url: https://armorbitco.github.io/OSI/
+repo_url: https://github.com/ArmOrbitCo/OSI
+repo_name: ArmOrbitCo/OSI
+edit_uri: edit/main/
+docs_dir: docs
+
+theme:
+  name: material
+  language: en
+  features:
+    - navigation.instant
+    - navigation.tracking
+    - navigation.tabs
+    - navigation.sections
+    - navigation.expand
+    - navigation.indexes
+    - navigation.top
+    - toc.follow
+    - search.highlight
+    - search.suggest
+    - search.share
+    - content.code.copy
+    - content.action.edit
+  palette:
+    - scheme: default
+      primary: blue grey
+      accent: cyan
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark mode
+    - scheme: slate
+      primary: blue grey
+      accent: cyan
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to light mode
+  icon:
+    repo: fontawesome/brands/github
+  font:
+    text: Inter
+    code: JetBrains Mono
+
+plugins:
+  - search
+  - minify:
+      minify_html: true
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - pymdownx.details
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.snippets
+  - pymdownx.superfences
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.tasklist:
+      custom_checkbox: true
+  - toc:
+      permalink: true
+
+extra:
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/ArmOrbitCo/OSI
+
+extra_css:
+  - stylesheets/extra.css
+
+extra_javascript:
+  - javascripts/extra.js
+
+exclude_docs: |
+  /LICENSE
+  /.git/**
+  /.github/**
+  /.venv/**
+  /reference/**
+
+nav:
+  - Home: index.md
+  - Specification:
+      - Overview: specification/README.md
+      - Normative Control: specification/control.md
+      - Requirement Matrix: specification/requirements.md
+      - Engineering Limits: specification/engineering-limits.md
+      - Research Register: specification/references.md
+  - Interface Profiles:
+      - Integrated Core: specification/core-profile.md
+      - Grapple: specification/grapple/README.md
+      - Mechanical: specification/mechanical/README.md
+      - Electrical: specification/electrical/README.md
+      - Core Electrical: specification/electrical/core-profile.md
+      - Operations: specification/operations/README.md
+  - Digital Interface:
+      - Software: specification/software/README.md
+      - Ethernet/TCP/JSON: specification/software/bindings/ethernet-tcp.md
+      - Identity and Discovery: specification/identity/README.md
+      - Data and Telemetry: specification/data/README.md
+      - Time and Ordering: specification/time/README.md
+      - Security: specification/security/README.md
+      - Environment: specification/environment/README.md
+  - Enterprise:
+      - Readiness Gate: ENTERPRISE_READINESS.md
+      - Governance Charter: specification/governance/enterprise-charter.md
+      - Conformance Program: specification/conformance/program.md
+      - Release Lifecycle: specification/lifecycle/releases.md
+      - Enterprise Assurance: specification/assurance/enterprise.md
+      - Compliance: specification/compliance/README.md
+      - Operations: specification/enterprise/operations.md
+      - Ecosystem: specification/ecosystem/README.md
+      - Procurement Template: PROCUREMENT_TEMPLATE.md
+      - SLA Template: SLA_TEMPLATE.md
+  - Servicing Profiles:
+      - Overview: specification/servicing/README.md
+      - Refueling: specification/servicing/refueling.md
+      - Payload Exchange: specification/servicing/payload.md
+      - Inspection: specification/servicing/inspection.md
+      - Manipulation: specification/servicing/manipulation.md
+  - Lifecycle:
+      - Sustained Compatibility: specification/lifecycle/README.md
+      - Compatibility Negotiation: specification/compatibility.md
+      - Hardened Security: specification/security/hardened-profile.md
+  - Verification:
+      - Verification and Validation: specification/verification/README.md
+      - Test Harness: test-harness/README.md
+      - Schemas: schemas/README.md
+      - Registries: registry/README.md
+  - Project:
+      - Contributing: CONTRIBUTING.md
+      - Governance: GOVERNANCE.md
+      - Patent Policy: PATENT_POLICY.md
+      - Changelog: CHANGELOG.md
