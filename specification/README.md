@@ -17,6 +17,7 @@ OSI does not prescribe a spacecraft design, mission profile, GNC algorithm, capt
 - [Requirement Verification Matrix](requirements.md)
 - [Research and Reference Register](references.md)
 - [Command Lifecycle and Retry Semantics](software/command-lifecycle.md)
+- [Implementer Guide](implementer-guide.md)
 
 ## 3. Normative References
 
@@ -159,6 +160,7 @@ The dependency rules in `OSI-GEN-018`–`OSI-GEN-022` define the required profil
 | [Security](security/README.md) | Draft | Trust, authentication, authorization, and audit |
 | [Environment](environment/README.md) | Draft | Environmental envelopes and materials compatibility |
 | [Verification and Validation](verification/README.md) | Draft | Verification evidence and conformance statements |
+| [Implementer Guide](implementer-guide.md) | Informative | Practical profile selection, implementation sequence, and test guidance |
 
 ## 9. Document Conventions
 

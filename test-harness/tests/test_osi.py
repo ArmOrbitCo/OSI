@@ -305,6 +305,24 @@ class RegistryTests(unittest.TestCase):
         self.assertEqual(result["failure_code"], "INVALID_COMMAND_PAYLOAD")
         self.assertEqual(ledger.status("capture-invalid", 1000), "REJECTED")
 
+    def test_request_ready_accepts_each_registered_source_state(self):
+        commands = load_json(ROOT / "registry" / "commands.json")
+        machines = load_json(ROOT / "registry" / "state-machines.json")
+        ledger = CommandLedger(commands, machines["machines"]["command_transaction"])
+        for state in ("IDENTIFIED", "READY"):
+            request = {
+                "request_id": f"ready-{state.lower()}",
+                "operation": "REQUEST_READY",
+                "expected_state": state,
+                "expires_at_ms": 10000,
+                "parameters": {},
+            }
+            with self.subTest(state=state):
+                self.assertEqual(
+                    ledger.submit(request, 1000, state)["status"],
+                    "ACCEPTED",
+                )
+
     def test_requirement_matrix_matches_defined_requirements(self):
         requirement_sources = {}
         for path in (ROOT / "specification").rglob("*.md"):

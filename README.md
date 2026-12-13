@@ -60,6 +60,7 @@ OSI defines interoperable technical profiles and controlled specification docume
 | Command Lifecycle | Transaction status, retry safety, cancellation, and reconciliation |
 
 - [Specification Overview](specification/README.md)
+- [Implementer Guide](specification/implementer-guide.md)
 - [Specification Control](specification/control.md)
 - [Requirement Verification Matrix](specification/requirements.md)
 - [Integrated Core Profile](specification/core-profile.md)

@@ -27,11 +27,12 @@ verification, enterprise, and lifecycle interfaces across servicing missions.
 
 ## Start here
 
-1. Read the [Specification Overview](specification/README.md).
-2. Review [Normative Control](specification/control.md).
-3. Check the [Requirement Matrix](specification/requirements.md).
-4. Use the [Interface Compatibility](specification/compatibility.md) rules.
-5. Follow the [Enterprise Readiness Gate](ENTERPRISE_READINESS.md) for 1.0.
+1. Start with the [Implementer Guide](specification/implementer-guide.md).
+2. Read the [Specification Overview](specification/README.md).
+3. Review [Normative Control](specification/control.md).
+4. Check the [Requirement Matrix](specification/requirements.md).
+5. Use the [Interface Compatibility](specification/compatibility.md) rules.
+6. Follow the [Enterprise Readiness Gate](ENTERPRISE_READINESS.md) for 1.0.
 
 ## Machine-readable assets
 

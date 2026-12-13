@@ -86,6 +86,7 @@ nav:
   - Home: index.md
   - Specification:
       - Overview: specification/README.md
+      - Implementer Guide: specification/implementer-guide.md
       - Normative Control: specification/control.md
       - Requirement Matrix: specification/requirements.md
       - Engineering Limits: specification/engineering-limits.md
