@@ -1,6 +1,6 @@
 # Ethernet/TCP/JSON Reference Binding
 
-**Binding:** OSI-ETH-TCP-1 | **Edition:** 0.5.0 | **Status:** Draft
+**Binding:** OSI-ETH-TCP-1 | **Edition:** 0.6.0 | **Status:** Draft
 
 ## 1. Scope and Layering
 

@@ -11,3 +11,9 @@ python test-harness/validate_osi.py \
   --schema schemas/osi-core-manifest.schema.json \
   examples/osi-core-manifest.json
 ```
+
+Edition 0.6.0 adds:
+
+- `osi-interface-control-record.schema.json` — machine-readable mission ICD values;
+- `osi-command.schema.json` — command payload and state-transition definitions;
+- `osi-conformance-vector.schema.json` — positive and negative interoperability vectors.

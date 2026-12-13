@@ -17,4 +17,7 @@ jobs:
       - run: python -m pip install -r test-harness/requirements.txt
       - run: python -m unittest discover -s test-harness/tests -v
       - run: python test-harness/validate_osi.py --schema schemas/osi-core-manifest.schema.json examples/osi-core-manifest.json
+      - run: python test-harness/validate_osi.py --schema schemas/osi-interface-control-record.schema.json examples/osi-interface-control-record.json
+      - run: python test-harness/validate_osi.py --schema schemas/osi-conformance-vector.schema.json test-harness/conformance-vectors.json
+      - run: python test-harness/validate_compatibility.py examples/osi-core-manifest.json
       - run: python test-harness/reference_simulator.py grapple-service-release

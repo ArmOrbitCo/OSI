@@ -1,5 +1,5 @@
 {
-  "osi_edition": "0.5.0",
+  "osi_edition": "0.6.0",
   "machines": {
     "software_interface": {
       "initial": "UNKNOWN",

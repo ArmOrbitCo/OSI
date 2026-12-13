@@ -18,5 +18,7 @@ python test-harness/reference_simulator.py grapple-service-release
 - `validate_osi.py`: validates one JSON instance against an OSI JSON Schema.
 - `reference_simulator.py`: deterministic state-machine scenarios loaded from `registry/state-machines.json`.
 - `tests/`: schema, registry, and simulator regression tests.
+- `conformance-vectors.json`: executable positive and negative interoperability cases.
+- `validate_compatibility.py`: profile dependency and revision compatibility validator.
 
 The simulator does not implement GNC, a network listener, real hardware interfaces, or operational safety interlocks. Its traces are test artifacts only.

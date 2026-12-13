@@ -12,7 +12,7 @@ Defining how spacecraft are designed to be serviced, inspected, maintained, and 
 <img src="https://img.shields.io/badge/Status-Under%20Development-orange?style=flat-square" alt="Status"/>
 <img src="https://img.shields.io/badge/Domain-Space%20Servicing-34495e?style=flat-square" alt="Domain"/>
 <img src="https://img.shields.io/badge/Standard-Open-2ea44f?style=flat-square" alt="Open Standard"/>
-<img src="https://img.shields.io/badge/Version-0.5.0-blue?style=flat-square" alt="Version"/>
+<img src="https://img.shields.io/badge/Version-0.6.0-blue?style=flat-square" alt="Version"/>
 </p>
 
 </div>
@@ -48,6 +48,10 @@ OSI defines interoperable technical profiles and controlled specification docume
 | Environment | Environmental envelopes and materials compatibility |
 | Verification and Validation | Verification plans, evidence, and conformance statements |
 | Normative Control | Requirement language, change control, and versioning |
+| Compatibility | Deterministic profile and interface-record negotiation |
+| Lifecycle | Inspection, wear, calibration, contamination, and retirement |
+| Hardened Security | Algorithm agility and trust rollover |
+| Modular Servicing | Refueling, payload, inspection, and manipulation profiles |
 
 - [Specification Overview](specification/README.md)
 - [Specification Control](specification/control.md)
@@ -67,6 +71,10 @@ OSI defines interoperable technical profiles and controlled specification docume
 - [Interface Security](specification/security/README.md)
 - [Environmental and Materials Compatibility](specification/environment/README.md)
 - [Verification and Validation](specification/verification/README.md)
+- [Compatibility and Negotiation](specification/compatibility.md)
+- [Lifecycle and Sustained Compatibility](specification/lifecycle/README.md)
+- [Hardened Security](specification/security/hardened-profile.md)
+- [Modular Servicing Profiles](specification/servicing/README.md)
 - [Research and Reference Register](specification/references.md)
 - [Governance Proposal](GOVERNANCE.md)
 - [Patent Policy Notice](PATENT_POLICY.md)
@@ -144,7 +152,7 @@ osi/
 
 | Component | Status |
 |---|---|
-| Specification Edition | 0.5.0 Draft |
+| Specification Edition | 0.6.0 Draft |
 | Mechanical / Electrical / Operations Profiles | Draft |
 | Software Profile | Draft |
 | Verification and Validation | Draft |

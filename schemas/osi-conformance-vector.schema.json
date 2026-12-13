@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://armorbitco.github.io/OSI/schemas/osi-conformance-vector.schema.json",
+  "title": "OSI Conformance Vector",
+  "type": "object",
+  "required": ["osi_edition", "vectors"],
+  "additionalProperties": false,
+  "properties": {
+    "osi_edition": {"type": "string", "pattern": "^0\\.6\\.0$"},
+    "vectors": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "profile", "kind", "initial_state", "stimulus", "expected_state", "expected_result", "requirement_ids"],
+        "additionalProperties": false,
+        "properties": {
+          "id": {"type": "string", "pattern": "^OSI-CV-[0-9]{3,}$"},
+          "profile": {"type": "string", "pattern": "^OSI-[A-Z0-9-]+-[1-9][0-9]*$"},
+          "kind": {"enum": ["positive", "negative"]},
+          "initial_state": {"type": "string", "minLength": 1},
+          "stimulus": {"type": "object"},
+          "expected_state": {"type": "string", "minLength": 1},
+          "expected_result": {"enum": ["ACCEPTED", "REJECTED", "SAFE", "FAULT", "RETRACTED", "COMPLETED"]},
+          "requirement_ids": {"type": "array", "minItems": 1, "items": {"type": "string", "pattern": "^OSI-[A-Z]+-[0-9]{3}$"}}
+        }
+      }
+    }
+  }
+}

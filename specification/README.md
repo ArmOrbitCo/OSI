@@ -2,7 +2,7 @@
 
 **Specification:** Open Servicing Interface (OSI)
 
-**Edition:** 0.5.0
+**Edition:** 0.6.0
 **Status:** Draft
 
 ## 1. Scope
@@ -62,20 +62,27 @@ Requirement `OSI-GEN-001` requires an implementation to declare its OSI edition 
 
 | Profile | Minimum Requirement |
 |---|---|
-| `OSI-MECH-1` | Mechanical Interface v0.5.0 |
-| `OSI-ELEC-1` | Electrical Interface v0.5.0 |
+| `OSI-MECH-1` | Mechanical Interface v0.6.0 |
+| `OSI-ELEC-1` | Electrical Interface v0.6.0 |
 | `OSI-ELEC-CORE-1` | Core data and low-voltage auxiliary power service |
-| `OSI-OPS-1` | Servicing Operations Interface v0.5.0 |
+| `OSI-OPS-1` | Servicing Operations Interface v0.6.0 |
 | `OSI-GRP-1` | Scalable grapple interface |
 | `OSI-CORE-1` | Integrated cooperative grapple-servicing profile |
-| `OSI-ID-1` | Identity and Capability Discovery v0.5.0 |
-| `OSI-DATA-1` | Data and Telemetry Model v0.5.0 |
-| `OSI-TIME-1` | Time, Ordering, and Deadlines v0.5.0 |
-| `OSI-SEC-1` | Interface Security v0.5.0 |
-| `OSI-ENV-1` | Environmental and Materials Compatibility v0.5.0 |
-| `OSI-SW-1` | Software Interface v0.5.0 |
+| `OSI-ID-1` | Identity and Capability Discovery v0.6.0 |
+| `OSI-DATA-1` | Data and Telemetry Model v0.6.0 |
+| `OSI-TIME-1` | Time, Ordering, and Deadlines v0.6.0 |
+| `OSI-SEC-1` | Interface Security v0.6.0 |
+| `OSI-ENV-1` | Environmental and Materials Compatibility v0.6.0 |
+| `OSI-SW-1` | Software Interface v0.6.0 |
 | `OSI-ETH-TCP-1` | Ethernet/TCP/JSON reference binding |
-| `OSI-VV-1` | Verification and Validation v0.5.0 |
+| `OSI-VV-1` | Verification and Validation v0.6.0 |
+| `OSI-COMPAT-1` | Profile and ICD compatibility negotiation |
+| `OSI-LIFE-1` | Interface lifecycle and sustained compatibility |
+| `OSI-SEC-HARD-1` | Hardened security controls |
+| `OSI-SRV-REFUEL-1` | Fluid or propellant transfer |
+| `OSI-SRV-PAYLOAD-1` | Payload exchange and carrier handling |
+| `OSI-SRV-INSPECT-1` | Cooperative inspection and sensing |
+| `OSI-SRV-MANIP-1` | Robotic manipulation and tool exchange |
 
 A profile declaration is not a guarantee of mission compatibility beyond the requirements it contains. Requirement `OSI-GEN-004` requires the parties to compare their controlled interface records and applicable revisions before integration or operation.
 
@@ -108,6 +115,13 @@ The dependency rules in `OSI-GEN-018`–`OSI-GEN-022` define the required profil
 - `OSI-GEN-023`: An implementation declaring `OSI-GRP-1` SHALL declare compatible `OSI-MECH-1`, `OSI-OPS-1`, `OSI-ID-1`, `OSI-DATA-1`, `OSI-TIME-1`, `OSI-SEC-1`, `OSI-ENV-1`, and `OSI-VV-1` profiles.
 - `OSI-GEN-024`: An implementation declaring `OSI-ELEC-CORE-1` SHALL declare compatible `OSI-ELEC-1`, `OSI-ID-1`, `OSI-TIME-1`, `OSI-SEC-1`, `OSI-ENV-1`, and `OSI-VV-1` profiles.
 - `OSI-GEN-025`: An implementation declaring `OSI-ETH-TCP-1` SHALL declare compatible `OSI-SW-1`, `OSI-ID-1`, `OSI-DATA-1`, `OSI-TIME-1`, `OSI-SEC-1`, and `OSI-VV-1` profiles.
+- `OSI-GEN-026`: An implementation declaring a servicing profile SHALL declare compatible revisions of its required profile dependencies through `OSI-COMPAT-1`.
+- `OSI-GEN-027`: An implementation declaring `OSI-LIFE-1` SHALL preserve configuration identity and lifecycle evidence across integration, maintenance, and retirement.
+- `OSI-GEN-028`: An implementation declaring `OSI-SEC-HARD-1` SHALL satisfy `OSI-SEC-1` and its trust-rollover, incident-recovery, and degraded-trust requirements.
+- `OSI-GEN-029`: An implementation declaring `OSI-SRV-REFUEL-1` SHALL satisfy applicable mechanical, electrical, operations, environment, lifecycle, security, data, time, and verification profiles.
+- `OSI-GEN-030`: An implementation declaring `OSI-SRV-PAYLOAD-1` SHALL satisfy applicable mechanical, electrical, operations, environment, lifecycle, security, data, time, and verification profiles.
+- `OSI-GEN-031`: An implementation declaring `OSI-SRV-INSPECT-1` SHALL satisfy applicable mechanical, operations, environment, security, data, time, and verification profiles.
+- `OSI-GEN-032`: An implementation declaring `OSI-SRV-MANIP-1` SHALL satisfy applicable mechanical, electrical, operations, environment, lifecycle, security, data, time, and verification profiles.
 
 ## 8. Parts
 

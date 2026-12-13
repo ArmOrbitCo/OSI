@@ -1,6 +1,7 @@
 # OSI Governance
 
 **Status:** Proposed operating model; not yet ratified
+**Edition:** 0.6.0
 
 ## Purpose
 
@@ -41,3 +42,19 @@ A release candidate shall have a completed requirement matrix, schema validation
 - Define voting, appeal, and conflict-of-interest rules.
 - Establish the process for approving normative releases.
 - Establish trademark and conformance-mark policies.
+
+## Ratification and Approval Criteria
+
+A normative release SHALL NOT be declared approved until the project records:
+
+- maintainer eligibility and conflict-of-interest rules;
+- a published voting method and quorum;
+- the technical, safety, security, verification, and legal review roster;
+- a patent and intellectual-property policy approved by qualified counsel;
+- an appeals process and the disposition of unresolved objections;
+- immutable release tags and changelog entries;
+- an approved trademark and conformance-mark policy, if conformance claims are enabled.
+
+Before ratification, all releases remain **Draft**. A contribution or maintainer
+MAY NOT use the word "certified", "approved", or "compliant" to imply a legal,
+safety, mission, or standards-body authorization.

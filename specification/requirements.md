@@ -1,6 +1,6 @@
 # Requirement Verification Matrix
 
-**Edition:** 0.5.0
+**Edition:** 0.6.0
 **Status:** Draft
 
 This is the controlled index for normative requirement identifiers and their primary verification methods. Requirement wording resides in the linked specification part. Verification codes are defined in [Specification Control](control.md).
@@ -34,6 +34,13 @@ This is the controlled index for normative requirement identifiers and their pri
 | `OSI-GEN-023` | [Core](README.md) | I |
 | `OSI-GEN-024` | [Core](README.md) | I |
 | `OSI-GEN-025` | [Core](README.md) | I |
+| `OSI-GEN-026` | [Core](README.md) | I, T |
+| `OSI-GEN-027` | [Core](README.md) | I, T |
+| `OSI-GEN-028` | [Core](README.md) | I, T |
+| `OSI-GEN-029` | [Core](README.md) | I, T |
+| `OSI-GEN-030` | [Core](README.md) | I, T |
+| `OSI-GEN-031` | [Core](README.md) | I, T |
+| `OSI-GEN-032` | [Core](README.md) | I, T |
 
 ## Integrated Core Profile Requirements
 
@@ -321,5 +328,94 @@ This is the controlled index for normative requirement identifiers and their pri
 | `OSI-VV-016` | [Verification](verification/README.md) | I, T |
 | `OSI-VV-017` | [Verification](verification/README.md) | T |
 | `OSI-VV-018` | [Verification](verification/README.md) | I, T |
+
+## Compatibility Requirements
+
+| Requirement ID | Part | Methods (primary first) |
+|---|---|---|
+| `OSI-COMPAT-001` | [Compatibility](compatibility.md) | I |
+| `OSI-COMPAT-002` | [Compatibility](compatibility.md) | I, T |
+| `OSI-COMPAT-003` | [Compatibility](compatibility.md) | I, A |
+| `OSI-COMPAT-004` | [Compatibility](compatibility.md) | I, T |
+| `OSI-COMPAT-005` | [Compatibility](compatibility.md) | T |
+| `OSI-COMPAT-006` | [Compatibility](compatibility.md) | I, T |
+| `OSI-COMPAT-007` | [Compatibility](compatibility.md) | T |
+| `OSI-COMPAT-008` | [Compatibility](compatibility.md) | I, T |
+
+## Lifecycle Requirements
+
+| Requirement ID | Part | Methods (primary first) |
+|---|---|---|
+| `OSI-LIFE-001` | [Lifecycle](lifecycle/README.md) | I |
+| `OSI-LIFE-002` | [Lifecycle](lifecycle/README.md) | I, A, T |
+| `OSI-LIFE-003` | [Lifecycle](lifecycle/README.md) | A, T |
+| `OSI-LIFE-004` | [Lifecycle](lifecycle/README.md) | I, T |
+| `OSI-LIFE-005` | [Lifecycle](lifecycle/README.md) | I, T |
+| `OSI-LIFE-006` | [Lifecycle](lifecycle/README.md) | I, T |
+| `OSI-LIFE-007` | [Lifecycle](lifecycle/README.md) | I, T |
+| `OSI-LIFE-008` | [Lifecycle](lifecycle/README.md) | I |
+| `OSI-LIFE-009` | [Lifecycle](lifecycle/README.md) | A, T |
+| `OSI-LIFE-010` | [Lifecycle](lifecycle/README.md) | I, T |
+
+## Hardened Security Requirements
+
+| Requirement ID | Part | Methods (primary first) |
+|---|---|---|
+| `OSI-SECH-001` | [Hardened Security](security/hardened-profile.md) | I |
+| `OSI-SECH-002` | [Hardened Security](security/hardened-profile.md) | I, T |
+| `OSI-SECH-003` | [Hardened Security](security/hardened-profile.md) | T |
+| `OSI-SECH-004` | [Hardened Security](security/hardened-profile.md) | I, T |
+| `OSI-SECH-005` | [Hardened Security](security/hardened-profile.md) | A, T |
+| `OSI-SECH-006` | [Hardened Security](security/hardened-profile.md) | T |
+| `OSI-SECH-007` | [Hardened Security](security/hardened-profile.md) | I, T |
+| `OSI-SECH-008` | [Hardened Security](security/hardened-profile.md) | I, T |
+| `OSI-SECH-009` | [Hardened Security](security/hardened-profile.md) | I, T |
+| `OSI-SECH-010` | [Hardened Security](security/hardened-profile.md) | I |
+
+## Refueling Requirements
+
+| Requirement ID | Part | Methods (primary first) |
+|---|---|---|
+| `OSI-REFUEL-001` | [Refueling](servicing/refueling.md) | I |
+| `OSI-REFUEL-002` | [Refueling](servicing/refueling.md) | I, T |
+| `OSI-REFUEL-003` | [Refueling](servicing/refueling.md) | I, T |
+| `OSI-REFUEL-004` | [Refueling](servicing/refueling.md) | A, T |
+| `OSI-REFUEL-005` | [Refueling](servicing/refueling.md) | T |
+| `OSI-REFUEL-006` | [Refueling](servicing/refueling.md) | T |
+| `OSI-REFUEL-007` | [Refueling](servicing/refueling.md) | D, T |
+| `OSI-REFUEL-008` | [Refueling](servicing/refueling.md) | I, T |
+
+## Payload Exchange Requirements
+
+| Requirement ID | Part | Methods (primary first) |
+|---|---|---|
+| `OSI-PAYLOAD-001` | [Payload Exchange](servicing/payload.md) | I |
+| `OSI-PAYLOAD-002` | [Payload Exchange](servicing/payload.md) | I, T |
+| `OSI-PAYLOAD-003` | [Payload Exchange](servicing/payload.md) | I, T |
+| `OSI-PAYLOAD-004` | [Payload Exchange](servicing/payload.md) | I, T |
+| `OSI-PAYLOAD-005` | [Payload Exchange](servicing/payload.md) | I, T |
+| `OSI-PAYLOAD-006` | [Payload Exchange](servicing/payload.md) | A, T |
+
+## Inspection Requirements
+
+| Requirement ID | Part | Methods (primary first) |
+|---|---|---|
+| `OSI-INSPECT-001` | [Inspection](servicing/inspection.md) | I |
+| `OSI-INSPECT-002` | [Inspection](servicing/inspection.md) | I, T |
+| `OSI-INSPECT-003` | [Inspection](servicing/inspection.md) | I, T |
+| `OSI-INSPECT-004` | [Inspection](servicing/inspection.md) | A, T |
+| `OSI-INSPECT-005` | [Inspection](servicing/inspection.md) | I, T |
+| `OSI-INSPECT-006` | [Inspection](servicing/inspection.md) | T |
+
+## Manipulation Requirements
+
+| Requirement ID | Part | Methods (primary first) |
+|---|---|---|
+| `OSI-MANIP-001` | [Manipulation](servicing/manipulation.md) | I |
+| `OSI-MANIP-002` | [Manipulation](servicing/manipulation.md) | I, T |
+| `OSI-MANIP-003` | [Manipulation](servicing/manipulation.md) | A, T |
+| `OSI-MANIP-004` | [Manipulation](servicing/manipulation.md) | I, T |
+| `OSI-MANIP-005` | [Manipulation](servicing/manipulation.md) | A, T |
+| `OSI-MANIP-006` | [Manipulation](servicing/manipulation.md) | T |
 
 Each listed identifier SHALL appear exactly once in its normative part. Withdrawn identifiers remain reserved and SHALL NOT be reused.

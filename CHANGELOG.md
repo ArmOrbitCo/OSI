@@ -2,6 +2,17 @@
 
 All notable changes to the OSI specification and repository structure will be documented in this file.
 
+## [0.6.0] - 2026-12-13
+
+- Added deterministic profile compatibility and interface-control negotiation rules.
+- Added JSON Schemas for unified ICD records, commands, and conformance vectors.
+- Added executable positive and negative interoperability conformance vectors.
+- Added modular refueling, payload exchange, inspection, and manipulation servicing profiles.
+- Added lifecycle requirements for inspection, wear, calibration, contamination, maintenance, and retirement.
+- Added an optional hardened-security profile covering algorithm agility and trust rollover.
+- Added command registry definitions and compatibility validation tooling.
+- Added governance ratification criteria and interim patent disclosure controls.
+
 ## [0.5.0] - 2026-12-12
 
 - Added the scalable OSI grapple interface and initial data/low-voltage auxiliary-power service profile.

@@ -2,7 +2,7 @@
 
 **Part:** OSI-MECH-1
 
-**Edition:** 0.5.0
+**Edition:** 0.6.0
 **Status:** Draft
 
 ## 1. Scope
@@ -62,7 +62,7 @@ An interface record SHALL contain the following information or an explicit `NOT_
 ```yaml
 osi_mechanical:
   interface_id: "example-mechanical-interface"
-  osi_edition: "0.5.0"
+  osi_edition: "0.6.0"
   profile: "OSI-MECH-1"
   class: "PASSIVE"
   revision: "A"

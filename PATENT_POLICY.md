@@ -15,3 +15,15 @@ Before OSI describes any profile as an approved open standard, the project must 
 - treatment of withdrawn contributions and revised claims.
 
 Contributors should identify known patent or licensing concerns in a proposal where legally permitted. This notice is informational and is not legal advice or a patent clearance opinion.
+
+## 0.6.0 Interim Disclosure Controls
+
+No person MAY represent the 0.6.0 draft as covered by a patent commitment.
+Before contribution or adoption, participants SHOULD disclose potentially
+essential patent claims where legally permitted and SHOULD attach any known
+license terms or distribution restrictions to the proposal.
+
+A grant of copyright under the repository license SHALL NOT be construed as a
+patent license. No trademark or certification right is granted by this
+repository. Formal patent terms require ratification through the governance
+process and qualified legal review.

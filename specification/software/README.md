@@ -2,7 +2,7 @@
 
 **Part:** OSI-SW-1
 
-**Edition:** 0.5.0
+**Edition:** 0.6.0
 **Status:** Draft
 
 ## 1. Scope
@@ -97,7 +97,7 @@ The following is illustrative only; actual field encoding and authentication are
 
 ```json
 {
-  "osi_version": "0.5.0",
+  "osi_version": "0.6.0",
   "profile": "OSI-SW-1",
   "message_id": "example-message-42",
   "timestamp": "2026-12-12T18:38:01Z",

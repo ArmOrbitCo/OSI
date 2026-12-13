@@ -11,6 +11,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from reference_simulator import StateMachine, run_scenario  # noqa: E402
 from tcp_framing import FrameDecoder, FrameError, encode_record  # noqa: E402
+from validate_compatibility import compatible_revision, validate  # noqa: E402
 from validate_osi import load_json as load_validated_json  # noqa: E402
 
 
@@ -43,6 +44,10 @@ class SchemaTests(unittest.TestCase):
             ),
             ("osi-conformance-record.schema.json", "osi-conformance-record.json"),
             ("osi-core-manifest.schema.json", "osi-core-manifest.json"),
+            (
+                "osi-interface-control-record.schema.json",
+                "osi-interface-control-record.json",
+            ),
         ]
         for schema_name, example_name in pairs:
             with self.subTest(example=example_name):
@@ -86,6 +91,30 @@ class SchemaTests(unittest.TestCase):
         manifest["selected_transport_binding"] = "OSI-ETH-TCP-1"
         self.assertTrue(list(validator.iter_errors(manifest)))
 
+    def test_0_6_interface_record_and_conformance_vectors_validate(self):
+        icd = {
+            "osi_edition": "0.6.0",
+            "icd_id": "example/icd/1",
+            "revision": "A",
+            "effective_date": "2026-12-13",
+            "profiles": ["OSI-MECH-1", "OSI-OPS-1"],
+            "responsible_authority": "example-mission-authority",
+        }
+        self.assertEqual(
+            list(schema_validator("osi-interface-control-record.schema.json").iter_errors(icd)),
+            [],
+        )
+        example_icd = load_json(ROOT / "examples" / "osi-interface-control-record.json")
+        self.assertEqual(
+            list(schema_validator("osi-interface-control-record.schema.json").iter_errors(example_icd)),
+            [],
+        )
+        vectors = load_json(ROOT / "test-harness" / "conformance-vectors.json")
+        self.assertEqual(
+            list(schema_validator("osi-conformance-vector.schema.json").iter_errors(vectors)),
+            [],
+        )
+
 
 class RegistryTests(unittest.TestCase):
     def test_profile_registry_dependencies_resolve(self):
@@ -120,6 +149,34 @@ class RegistryTests(unittest.TestCase):
         faults = load_json(ROOT / "registry" / "fault-codes.json")["codes"]
         self.assertEqual(len({entry["type"] for entry in messages}), len(messages))
         self.assertEqual(len({entry["code"] for entry in faults}), len(faults))
+
+    def test_command_registry_definitions_are_schema_valid(self):
+        commands = load_json(ROOT / "registry" / "commands.json")
+        for command in commands["commands"]:
+            Draft202012Validator.check_schema(schema_validator("osi-command.schema.json").schema)
+            record = dict(command)
+            record["osi_edition"] = "0.6.0"
+            errors = list(
+                schema_validator("osi-command.schema.json").iter_errors(record)
+            )
+            self.assertEqual(errors, [])
+        operations = [entry["operation"] for entry in commands["commands"]]
+        self.assertEqual(len(operations), len(set(operations)))
+
+    def test_0_6_profile_ids_are_registered(self):
+        registry = load_json(ROOT / "registry" / "profiles.json")
+        profiles = {profile["id"]: profile for profile in registry["profiles"]}
+        for profile_id in (
+            "OSI-COMPAT-1",
+            "OSI-LIFE-1",
+            "OSI-SEC-HARD-1",
+            "OSI-SRV-REFUEL-1",
+            "OSI-SRV-PAYLOAD-1",
+            "OSI-SRV-INSPECT-1",
+            "OSI-SRV-MANIP-1",
+        ):
+            self.assertIn(profile_id, profiles)
+            self.assertEqual(profiles[profile_id]["revision"], "0.6.0")
 
     def test_state_machine_registry_transitions_are_well_formed(self):
         registry = load_json(ROOT / "registry" / "state-machines.json")
@@ -164,6 +221,22 @@ class RegistryTests(unittest.TestCase):
                 for _, methods in matrix_rows
             )
         )
+
+
+class CompatibilityTests(unittest.TestCase):
+    def test_pre_release_revision_is_exact(self):
+        self.assertTrue(compatible_revision("0.6.0", "0.6.0"))
+        self.assertFalse(compatible_revision("0.6.1", "0.6.0"))
+
+    def test_missing_dependency_is_rejected(self):
+        registry = load_json(ROOT / "registry" / "profiles.json")
+        record = {
+            "profiles": [
+                {"id": "OSI-SW-1", "revision": "0.6.0"},
+            ]
+        }
+        errors = validate(record, registry)
+        self.assertTrue(any("missing dependency" in error for error in errors))
 
 
 class SimulatorTests(unittest.TestCase):
