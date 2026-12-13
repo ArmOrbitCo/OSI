@@ -1,6 +1,6 @@
 # OSI Grapple Interface
 
-**Part:** OSI-GRP-1 | **Edition:** 0.6.0 | **Status:** Draft
+**Part:** OSI-GRP-1 | **Edition:** 0.7.0 | **Status:** Draft
 
 ## 1. Purpose and Boundary
 
@@ -72,7 +72,7 @@ No command alone establishes `CAPTURED`, `LOCKED`, or `RELEASED`; the state requ
 ```yaml
 osi_grapple:
   profile: "OSI-GRP-1"
-  osi_edition: "0.6.0"
+  osi_edition: "0.7.0"
   family_id: "authority/family-name"
   revision: "A"
   role: "TARGET_FIXTURE"

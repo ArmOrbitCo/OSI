@@ -1,0 +1,46 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "$id":"https://armorbitco.github.io/OSI/schemas/osi-release-manifest.schema.json",
+  "title":"OSI Enterprise Release Manifest",
+  "type":"object",
+  "required":["osi_edition","maturity","release_tag","source_commit","changelog","sbom","provenance","artifacts","support","known_issues"],
+  "additionalProperties":false,
+  "properties":{
+    "osi_edition":{"type":"string","pattern":"^[0-9]+\\.[0-9]+\\.[0-9]+$"},
+    "maturity":{"enum":["DRAFT","RELEASE-CANDIDATE","RATIFIED","RETIRED"]},
+    "release_tag":{"type":"string","pattern":"^v[0-9]+\\.[0-9]+\\.[0-9]+$"},
+    "source_commit":{"type":"string","pattern":"^[a-fA-F0-9]{40}$"},
+    "changelog":{"type":"string","minLength":1},
+    "sbom":{"type":"object","required":["format","location","digest"],"additionalProperties":false,"properties":{
+      "format":{"enum":["CycloneDX","SPDX"]},
+      "location":{"type":"string","minLength":1},
+      "digest":{"type":"string","pattern":"^sha(256|384|512):[a-fA-F0-9]+$"}
+    }},
+    "provenance":{"type":"object","required":["builder","build_system","materials","attestation","digest"],"additionalProperties":false,"properties":{
+      "builder":{"type":"string","minLength":1},
+      "build_system":{"type":"string","minLength":1},
+      "materials":{"type":"array","minItems":1,"items":{"type":"string","minLength":1}},
+      "attestation":{"type":"string","minLength":1},
+      "digest":{"type":"string","pattern":"^sha(256|384|512):[a-fA-F0-9]+$"}
+    }},
+    "artifacts":{"type":"array","minItems":1,"items":{"type":"object","required":["name","location","digest","signature"],"additionalProperties":false,"properties":{
+      "name":{"type":"string","minLength":1},
+      "location":{"type":"string","minLength":1},
+      "digest":{"type":"string","pattern":"^sha(256|384|512):[a-fA-F0-9]+$"},
+      "signature":{"type":"string","minLength":1}
+    }}},
+    "support":{"type":"object","required":["start","end","lts","owner","escalation"],"additionalProperties":false,"properties":{
+      "start":{"type":"string","format":"date"},
+      "end":{"type":["string","null"],"format":"date"},
+      "lts":{"type":"boolean"},
+      "owner":{"type":"string","minLength":1},
+      "escalation":{"type":"string","minLength":1}
+    }},
+    "known_issues":{"type":"array","items":{"type":"object","required":["id","severity","status","disposition"],"additionalProperties":false,"properties":{
+      "id":{"type":"string","minLength":1},
+      "severity":{"enum":["LOW","MEDIUM","HIGH","CRITICAL"]},
+      "status":{"enum":["OPEN","MITIGATED","FIXED","WONT_FIX"]},
+      "disposition":{"type":"string","minLength":1}
+    }}}
+  }
+}

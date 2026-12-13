@@ -1,6 +1,6 @@
 # OSI Core Servicing Profile
 
-**Profile:** OSI-CORE-1 | **Edition:** 0.6.0 | **Status:** Draft integration profile
+**Profile:** OSI-CORE-1 | **Edition:** 0.7.0 | **Status:** Draft integration profile
 
 ## 1. Purpose
 
@@ -63,9 +63,9 @@ The manifest identifies revisions and controlled documents; it contains no opera
 ```yaml
 osi_core:
   profile: "OSI-CORE-1"
-  osi_edition: "0.6.0"
+  osi_edition: "0.7.0"
   implementation_id: "controlled-configuration-reference"
-  profile_registry_revision: "0.6.0"
+  profile_registry_revision: "0.7.0"
   selected_transport_binding: "OSI-ETH-TCP-1"
   profiles:
     - "OSI-MECH-1"

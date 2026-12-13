@@ -9,6 +9,6 @@ The JSON files in this directory are the draft registries for profile identifier
 
 Registry revisions follow the OSI edition recorded in each file.
 
-Normative additions in Edition 0.6.0 include machine-readable compatibility,
+Normative additions in Edition 0.7.0 include machine-readable compatibility,
 interface-control records, command definitions, conformance vectors, lifecycle
 controls, hardened security, and modular servicing profiles.

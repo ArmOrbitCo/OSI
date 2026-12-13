@@ -2,6 +2,16 @@
 
 All notable changes to the OSI specification and repository structure will be documented in this file.
 
+## [0.7.0] - 2026-12-13
+
+- Added enterprise governance, conformance, release, assurance, compliance,
+  operations, and ecosystem profiles.
+- Added conformance certificates and laboratory independence controls.
+- Added signed release manifests, SBOM/provenance records, and support lifecycle requirements.
+- Added ecosystem implementation, independent interoperability, and 1.0 readiness gates.
+- Added enterprise procurement, SLA, export, privacy, retention, accessibility,
+  threat-model, and audit requirements.
+
 ## [0.6.0] - 2026-12-13
 
 - Added deterministic profile compatibility and interface-control negotiation rules.

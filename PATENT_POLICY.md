@@ -27,3 +27,45 @@ A grant of copyright under the repository license SHALL NOT be construed as a
 patent license. No trademark or certification right is granted by this
 repository. Formal patent terms require ratification through the governance
 process and qualified legal review.
+
+## Enterprise IPR Proposal
+
+OSI may adopt a formal patent commitment only after qualified legal review.
+The proposed default for ratification is a **royalty-free, irrevocable,
+non-discriminatory commitment** for patents that a contributor or participant
+has authority to license and that are necessarily infringed by conforming
+implementation of a ratified OSI profile.
+
+The ratified policy SHALL define:
+
+- a notice and disclosure process for potentially essential patents;
+- which entities, subsidiaries, successors, and affiliates are bound;
+- scope for implementation, testing, distribution, and conformance tooling;
+- exclusions for add-ons, mission-specific extensions, and unrelated fields;
+- reciprocity, defensive-termination, and commitment withdrawal rules;
+- timing and effect for withdrawn profiles and revised editions;
+- confidentiality and reporting controls that respect legal restrictions;
+- record retention and public essential-claims register.
+
+FRAND/RAND terms are not acceptable as a silent default. A proposal to use
+FRAND/RAND SHALL identify the terms, scope, beneficiary, royalty basis,
+licensing authority, and approval vote.
+
+## Contributor IPR Terms
+
+Contributors SHALL identify any known license or patent concern where legally
+permitted. A contribution SHALL include the copyright license in `CONTRIBUTING.md`
+and the applicable signed contributor or participant agreement after ratification.
+Contributions SHALL NOT contain hidden patent restrictions or undisclosed
+third-party control.
+
+## Trademarks and Conformance Marks
+
+OSI, OSI marks, conformance marks, and certification badges SHALL require a
+controlled trademark policy. Use of a conformance mark SHALL identify:
+
+- exact edition and profile;
+- certified implementation and configuration;
+- certification body and certificate identifier;
+- validity period and revocation status;
+- whether the claim covers conformance only, not safety or mission approval.

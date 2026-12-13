@@ -48,6 +48,8 @@ class SchemaTests(unittest.TestCase):
                 "osi-interface-control-record.schema.json",
                 "osi-interface-control-record.json",
             ),
+            ("osi-certificate.schema.json", "osi-certificate.json"),
+            ("osi-release-manifest.schema.json", "osi-release-manifest.json"),
         ]
         for schema_name, example_name in pairs:
             with self.subTest(example=example_name):
@@ -91,9 +93,9 @@ class SchemaTests(unittest.TestCase):
         manifest["selected_transport_binding"] = "OSI-ETH-TCP-1"
         self.assertTrue(list(validator.iter_errors(manifest)))
 
-    def test_0_6_interface_record_and_conformance_vectors_validate(self):
+    def test_enterprise_interface_record_and_conformance_vectors_validate(self):
         icd = {
-            "osi_edition": "0.6.0",
+            "osi_edition": "0.7.0",
             "icd_id": "example/icd/1",
             "revision": "A",
             "effective_date": "2026-12-13",
@@ -155,7 +157,7 @@ class RegistryTests(unittest.TestCase):
         for command in commands["commands"]:
             Draft202012Validator.check_schema(schema_validator("osi-command.schema.json").schema)
             record = dict(command)
-            record["osi_edition"] = "0.6.0"
+            record["osi_edition"] = "0.7.0"
             errors = list(
                 schema_validator("osi-command.schema.json").iter_errors(record)
             )
@@ -163,7 +165,7 @@ class RegistryTests(unittest.TestCase):
         operations = [entry["operation"] for entry in commands["commands"]]
         self.assertEqual(len(operations), len(set(operations)))
 
-    def test_0_6_profile_ids_are_registered(self):
+    def test_enterprise_profile_ids_are_registered(self):
         registry = load_json(ROOT / "registry" / "profiles.json")
         profiles = {profile["id"]: profile for profile in registry["profiles"]}
         for profile_id in (
@@ -174,9 +176,16 @@ class RegistryTests(unittest.TestCase):
             "OSI-SRV-PAYLOAD-1",
             "OSI-SRV-INSPECT-1",
             "OSI-SRV-MANIP-1",
+            "OSI-GOV-1",
+            "OSI-CONF-1",
+            "OSI-REL-1",
+            "OSI-ASSURE-1",
+            "OSI-COMPLY-1",
+            "OSI-ENTERPRISE-1",
+            "OSI-ECO-1",
         ):
             self.assertIn(profile_id, profiles)
-            self.assertEqual(profiles[profile_id]["revision"], "0.6.0")
+            self.assertEqual(profiles[profile_id]["revision"], "0.7.0")
 
     def test_state_machine_registry_transitions_are_well_formed(self):
         registry = load_json(ROOT / "registry" / "state-machines.json")
@@ -225,14 +234,14 @@ class RegistryTests(unittest.TestCase):
 
 class CompatibilityTests(unittest.TestCase):
     def test_pre_release_revision_is_exact(self):
-        self.assertTrue(compatible_revision("0.6.0", "0.6.0"))
-        self.assertFalse(compatible_revision("0.6.1", "0.6.0"))
+        self.assertTrue(compatible_revision("0.7.0", "0.7.0"))
+        self.assertFalse(compatible_revision("0.7.1", "0.7.0"))
 
     def test_missing_dependency_is_rejected(self):
         registry = load_json(ROOT / "registry" / "profiles.json")
         record = {
             "profiles": [
-                {"id": "OSI-SW-1", "revision": "0.6.0"},
+                {"id": "OSI-SW-1", "revision": "0.7.0"},
             ]
         }
         errors = validate(record, registry)

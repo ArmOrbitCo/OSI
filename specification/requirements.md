@@ -1,6 +1,6 @@
 # Requirement Verification Matrix
 
-**Edition:** 0.6.0
+**Edition:** 0.7.0
 **Status:** Draft
 
 This is the controlled index for normative requirement identifiers and their primary verification methods. Requirement wording resides in the linked specification part. Verification codes are defined in [Specification Control](control.md).
@@ -41,6 +41,13 @@ This is the controlled index for normative requirement identifiers and their pri
 | `OSI-GEN-030` | [Core](README.md) | I, T |
 | `OSI-GEN-031` | [Core](README.md) | I, T |
 | `OSI-GEN-032` | [Core](README.md) | I, T |
+| `OSI-GEN-033` | [Core](README.md) | I |
+| `OSI-GEN-034` | [Core](README.md) | I, T |
+| `OSI-GEN-035` | [Core](README.md) | I, T |
+| `OSI-GEN-036` | [Core](README.md) | I, A, T |
+| `OSI-GEN-037` | [Core](README.md) | I, A |
+| `OSI-GEN-038` | [Core](README.md) | I |
+| `OSI-GEN-039` | [Core](README.md) | I, T |
 
 ## Integrated Core Profile Requirements
 
@@ -417,5 +424,116 @@ This is the controlled index for normative requirement identifiers and their pri
 | `OSI-MANIP-004` | [Manipulation](servicing/manipulation.md) | I, T |
 | `OSI-MANIP-005` | [Manipulation](servicing/manipulation.md) | A, T |
 | `OSI-MANIP-006` | [Manipulation](servicing/manipulation.md) | T |
+
+## Enterprise Governance Requirements
+
+| Requirement ID | Part | Methods (primary first) |
+|---|---|---|
+| `OSI-GOV-001` | [Enterprise Charter](governance/enterprise-charter.md) | I |
+| `OSI-GOV-002` | [Enterprise Charter](governance/enterprise-charter.md) | I |
+| `OSI-GOV-003` | [Enterprise Charter](governance/enterprise-charter.md) | I |
+| `OSI-GOV-004` | [Enterprise Charter](governance/enterprise-charter.md) | I |
+| `OSI-GOV-005` | [Enterprise Charter](governance/enterprise-charter.md) | I, A |
+| `OSI-GOV-006` | [Enterprise Charter](governance/enterprise-charter.md) | I |
+| `OSI-GOV-007` | [Enterprise Charter](governance/enterprise-charter.md) | I |
+| `OSI-GOV-008` | [Enterprise Charter](governance/enterprise-charter.md) | I |
+| `OSI-GOV-009` | [Enterprise Charter](governance/enterprise-charter.md) | I, T |
+| `OSI-GOV-010` | [Enterprise Charter](governance/enterprise-charter.md) | I |
+
+## Conformance Program Requirements
+
+| Requirement ID | Part | Methods (primary first) |
+|---|---|---|
+| `OSI-CONF-001` | [Conformance Program](conformance/program.md) | I |
+| `OSI-CONF-002` | [Conformance Program](conformance/program.md) | I, T |
+| `OSI-CONF-003` | [Conformance Program](conformance/program.md) | I |
+| `OSI-CONF-004` | [Conformance Program](conformance/program.md) | I, T |
+| `OSI-CONF-005` | [Conformance Program](conformance/program.md) | I, T |
+| `OSI-CONF-006` | [Conformance Program](conformance/program.md) | I, A |
+| `OSI-CONF-007` | [Conformance Program](conformance/program.md) | I, A |
+| `OSI-CONF-008` | [Conformance Program](conformance/program.md) | I, T |
+| `OSI-CONF-009` | [Conformance Program](conformance/program.md) | I |
+| `OSI-CONF-010` | [Conformance Program](conformance/program.md) | I |
+| `OSI-CONF-011` | [Conformance Program](conformance/program.md) | I, T |
+| `OSI-CONF-012` | [Conformance Program](conformance/program.md) | I, T |
+
+## Release Lifecycle Requirements
+
+| Requirement ID | Part | Methods (primary first) |
+|---|---|---|
+| `OSI-REL-001` | [Release Lifecycle](lifecycle/releases.md) | I |
+| `OSI-REL-002` | [Release Lifecycle](lifecycle/releases.md) | I |
+| `OSI-REL-003` | [Release Lifecycle](lifecycle/releases.md) | I |
+| `OSI-REL-004` | [Release Lifecycle](lifecycle/releases.md) | I |
+| `OSI-REL-005` | [Release Lifecycle](lifecycle/releases.md) | I |
+| `OSI-REL-006` | [Release Lifecycle](lifecycle/releases.md) | I |
+| `OSI-REL-007` | [Release Lifecycle](lifecycle/releases.md) | I |
+| `OSI-REL-008` | [Release Lifecycle](lifecycle/releases.md) | I, T |
+| `OSI-REL-009` | [Release Lifecycle](lifecycle/releases.md) | I, T |
+| `OSI-REL-010` | [Release Lifecycle](lifecycle/releases.md) | I |
+| `OSI-REL-011` | [Release Lifecycle](lifecycle/releases.md) | I |
+| `OSI-REL-012` | [Release Lifecycle](lifecycle/releases.md) | I |
+
+## Enterprise Assurance Requirements
+
+| Requirement ID | Part | Methods (primary first) |
+|---|---|---|
+| `OSI-ASSURE-001` | [Enterprise Assurance](assurance/enterprise.md) | I, A |
+| `OSI-ASSURE-002` | [Enterprise Assurance](assurance/enterprise.md) | I, A |
+| `OSI-ASSURE-003` | [Enterprise Assurance](assurance/enterprise.md) | I, T |
+| `OSI-ASSURE-004` | [Enterprise Assurance](assurance/enterprise.md) | I, T |
+| `OSI-ASSURE-005` | [Enterprise Assurance](assurance/enterprise.md) | I, T |
+| `OSI-ASSURE-006` | [Enterprise Assurance](assurance/enterprise.md) | I, T |
+| `OSI-ASSURE-007` | [Enterprise Assurance](assurance/enterprise.md) | I, T |
+| `OSI-ASSURE-008` | [Enterprise Assurance](assurance/enterprise.md) | I, A |
+| `OSI-ASSURE-009` | [Enterprise Assurance](assurance/enterprise.md) | I, T |
+| `OSI-ASSURE-010` | [Enterprise Assurance](assurance/enterprise.md) | I, A |
+| `OSI-ASSURE-011` | [Enterprise Assurance](assurance/enterprise.md) | I, T |
+| `OSI-ASSURE-012` | [Enterprise Assurance](assurance/enterprise.md) | I, T |
+
+## Compliance Requirements
+
+| Requirement ID | Part | Methods (primary first) |
+|---|---|---|
+| `OSI-COMPLY-001` | [Compliance](compliance/README.md) | I |
+| `OSI-COMPLY-002` | [Compliance](compliance/README.md) | I, A |
+| `OSI-COMPLY-003` | [Compliance](compliance/README.md) | I |
+| `OSI-COMPLY-004` | [Compliance](compliance/README.md) | I, T |
+| `OSI-COMPLY-005` | [Compliance](compliance/README.md) | I, T |
+| `OSI-COMPLY-006` | [Compliance](compliance/README.md) | I |
+| `OSI-COMPLY-007` | [Compliance](compliance/README.md) | I, A |
+| `OSI-COMPLY-008` | [Compliance](compliance/README.md) | I |
+| `OSI-COMPLY-009` | [Compliance](compliance/README.md) | I, T |
+| `OSI-COMPLY-010` | [Compliance](compliance/README.md) | I |
+
+## Enterprise Operations Requirements
+
+| Requirement ID | Part | Methods (primary first) |
+|---|---|---|
+| `OSI-ENT-001` | [Enterprise Operations](enterprise/operations.md) | I |
+| `OSI-ENT-002` | [Enterprise Operations](enterprise/operations.md) | I |
+| `OSI-ENT-003` | [Enterprise Operations](enterprise/operations.md) | I |
+| `OSI-ENT-004` | [Enterprise Operations](enterprise/operations.md) | I, T |
+| `OSI-ENT-005` | [Enterprise Operations](enterprise/operations.md) | I, T |
+| `OSI-ENT-006` | [Enterprise Operations](enterprise/operations.md) | I |
+| `OSI-ENT-007` | [Enterprise Operations](enterprise/operations.md) | I |
+| `OSI-ENT-008` | [Enterprise Operations](enterprise/operations.md) | I, T |
+| `OSI-ENT-009` | [Enterprise Operations](enterprise/operations.md) | I, T |
+| `OSI-ENT-010` | [Enterprise Operations](enterprise/operations.md) | I, T |
+
+## Ecosystem Requirements
+
+| Requirement ID | Part | Methods (primary first) |
+|---|---|---|
+| `OSI-ECO-001` | [Ecosystem](ecosystem/README.md) | I, T |
+| `OSI-ECO-002` | [Ecosystem](ecosystem/README.md) | I |
+| `OSI-ECO-003` | [Ecosystem](ecosystem/README.md) | I, T |
+| `OSI-ECO-004` | [Ecosystem](ecosystem/README.md) | I, T |
+| `OSI-ECO-005` | [Ecosystem](ecosystem/README.md) | T |
+| `OSI-ECO-006` | [Ecosystem](ecosystem/README.md) | I, T |
+| `OSI-ECO-007` | [Ecosystem](ecosystem/README.md) | I |
+| `OSI-ECO-008` | [Ecosystem](ecosystem/README.md) | I, T |
+| `OSI-ECO-009` | [Ecosystem](ecosystem/README.md) | I |
+| `OSI-ECO-010` | [Ecosystem](ecosystem/README.md) | I, T |
 
 Each listed identifier SHALL appear exactly once in its normative part. Withdrawn identifiers remain reserved and SHALL NOT be reused.

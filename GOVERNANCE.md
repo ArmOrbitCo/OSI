@@ -1,7 +1,7 @@
 # OSI Governance
 
 **Status:** Proposed operating model; not yet ratified
-**Edition:** 0.6.0
+**Edition:** 0.7.0
 
 ## Purpose
 
@@ -42,6 +42,72 @@ A release candidate shall have a completed requirement matrix, schema validation
 - Define voting, appeal, and conflict-of-interest rules.
 - Establish the process for approving normative releases.
 - Establish trademark and conformance-mark policies.
+
+## Enterprise Governance Charter
+
+OSI governance SHALL use a published, consensus-oriented charter. The charter
+defines organizational roles and recordable decisions; it does not assign safety
+approval or legal authority to OSI.
+
+### Board and Technical Leadership
+
+- A steering board SHALL contain technical, safety, security, verification,
+  implementer, and public-interest seats.
+- No organization SHALL hold a majority of voting seats.
+- Board and working-group terms SHALL be published with succession rules.
+- A conflict-of-interest register SHALL identify employed organizations,
+  funded work, equity interests, patent interests, and material supplier roles.
+- A conflicted member SHALL disclose the conflict and SHALL NOT vote on the
+  affected decision.
+
+### Working Groups
+
+The following groups have defined charters:
+
+- Interface Architecture
+- Mechanical and Operations
+- Electrical and Environment
+- Software and Security
+- Verification and Conformance
+- Governance and Intellectual Property
+- Enterprise Adoption and Ecosystem
+
+Each group SHALL publish scope, membership, chair, decision log, meeting
+schedule, and appeals channel.
+
+### Quorum and Voting
+
+- A technical decision SHALL require a quorum of at least 50 percent of eligible
+  voting members and affirmative votes from at least two-thirds of the quorum.
+- Safety, security, incompatibility, or patent objections SHALL require resolution
+  by a designated safety/security review or a public documented disposition.
+- A formal objection SHALL state requirement impact, evidence, alternatives,
+  security/safety implications, and proposed remedy.
+- Voting records SHALL be immutable and identify proposer, reviewers, votes,
+  abstentions, conflicts, and rationale.
+
+### Appeals
+
+An appealed decision SHALL be reviewed by members without direct decision
+authority over the original vote. Appeals may confirm, reverse, remand, or
+require additional evidence. Appeal outcomes SHALL be published.
+
+### Release Authority
+
+A release authority SHALL verify that:
+
+1. the requirement matrix is complete and traceable;
+2. schemas, registries, examples, and reference vectors validate;
+3. independent review is complete;
+4. security and safety impacts are dispositioned;
+5. legal and intellectual-property review is complete;
+6. known issues and limitations are public;
+7. the immutable tag and changelog agree with repository and specification
+   versions.
+
+Formal 1.0 ratification SHALL require adoption of this charter, a ratified
+IPR policy, a conformance program, and evidence of two independent compatible
+implementations.
 
 ## Ratification and Approval Criteria
 

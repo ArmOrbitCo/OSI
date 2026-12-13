@@ -1,6 +1,6 @@
 # Engineering Limits and ICD Values
 
-**Edition:** 0.6.0 | **Status:** Draft
+**Edition:** 0.7.0 | **Status:** Draft
 
 OSI standardizes interface semantics and required declarations. The project does not assign arbitrary universal values for grapple geometry, loads, power, timing, or environment. Numeric limits become normative only when approved in a controlled profile revision with traceable rationale and verification criteria.
 

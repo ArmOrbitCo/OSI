@@ -20,4 +20,6 @@ jobs:
       - run: python test-harness/validate_osi.py --schema schemas/osi-interface-control-record.schema.json examples/osi-interface-control-record.json
       - run: python test-harness/validate_osi.py --schema schemas/osi-conformance-vector.schema.json test-harness/conformance-vectors.json
       - run: python test-harness/validate_compatibility.py examples/osi-core-manifest.json
+      - run: python test-harness/validate_osi.py --schema schemas/osi-certificate.schema.json examples/osi-certificate.json
+      - run: python test-harness/validate_osi.py --schema schemas/osi-release-manifest.schema.json examples/osi-release-manifest.json
       - run: python test-harness/reference_simulator.py grapple-service-release

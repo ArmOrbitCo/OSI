@@ -6,7 +6,7 @@
   "required": ["osi_edition", "operation", "authority", "idempotency", "allowed_source_states", "target_state", "completion", "timeout_ms", "failure_response", "payload_schema"],
   "additionalProperties": false,
   "properties": {
-    "osi_edition": {"type": "string", "pattern": "^0\\.6\\.0$"},
+    "osi_edition": {"type": "string", "pattern": "^0\\.7\\.0$"},
     "operation": {"type": "string", "pattern": "^[A-Z][A-Z0-9_]*$"},
     "authority": {"type": "string", "minLength": 1},
     "idempotency": {"enum": ["IDEMPOTENT", "CONFLICT_RESPONSE"]},

@@ -6,7 +6,7 @@
   "required": ["osi_edition", "icd_id", "revision", "effective_date", "profiles", "responsible_authority"],
   "additionalProperties": false,
   "properties": {
-    "osi_edition": {"type": "string", "pattern": "^0\\.6\\.0$"},
+    "osi_edition": {"type": "string", "pattern": "^0\\.7\\.0$"},
     "icd_id": {"type": "string", "minLength": 1},
     "revision": {"type": "string", "minLength": 1},
     "effective_date": {"type": "string", "format": "date"},

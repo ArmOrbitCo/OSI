@@ -12,7 +12,7 @@ Defining how spacecraft are designed to be serviced, inspected, maintained, and 
 <img src="https://img.shields.io/badge/Status-Under%20Development-orange?style=flat-square" alt="Status"/>
 <img src="https://img.shields.io/badge/Domain-Space%20Servicing-34495e?style=flat-square" alt="Domain"/>
 <img src="https://img.shields.io/badge/Standard-Open-2ea44f?style=flat-square" alt="Open Standard"/>
-<img src="https://img.shields.io/badge/Version-0.6.0-blue?style=flat-square" alt="Version"/>
+<img src="https://img.shields.io/badge/Version-0.7.0-blue?style=flat-square" alt="Version"/>
 </p>
 
 </div>
@@ -52,6 +52,11 @@ OSI defines interoperable technical profiles and controlled specification docume
 | Lifecycle | Inspection, wear, calibration, contamination, and retirement |
 | Hardened Security | Algorithm agility and trust rollover |
 | Modular Servicing | Refueling, payload, inspection, and manipulation profiles |
+| Enterprise Governance | Charter, voting, appeals, conflicts, and succession |
+| Conformance | Laboratory, certificates, deviations, and interoperability |
+| Assurance | Safety, security, SBOM, provenance, and audit evidence |
+| Compliance | Export, privacy, retention, accessibility, and jurisdiction |
+| Ecosystem | SDKs, reference implementations, testbeds, and registries |
 
 - [Specification Overview](specification/README.md)
 - [Specification Control](specification/control.md)
@@ -75,6 +80,14 @@ OSI defines interoperable technical profiles and controlled specification docume
 - [Lifecycle and Sustained Compatibility](specification/lifecycle/README.md)
 - [Hardened Security](specification/security/hardened-profile.md)
 - [Modular Servicing Profiles](specification/servicing/README.md)
+- [Enterprise Readiness Gate](docs/ENTERPRISE_READINESS.md)
+- [Enterprise Charter](specification/governance/enterprise-charter.md)
+- [Conformance Program](specification/conformance/program.md)
+- [Release Lifecycle](specification/lifecycle/releases.md)
+- [Enterprise Assurance](specification/assurance/enterprise.md)
+- [Compliance Controls](specification/compliance/README.md)
+- [Enterprise Operations](specification/enterprise/operations.md)
+- [Ecosystem Program](specification/ecosystem/README.md)
 - [Research and Reference Register](specification/references.md)
 - [Governance Proposal](GOVERNANCE.md)
 - [Patent Policy Notice](PATENT_POLICY.md)
@@ -152,7 +165,7 @@ osi/
 
 | Component | Status |
 |---|---|
-| Specification Edition | 0.6.0 Draft |
+| Specification Edition | 0.7.0 Enterprise Readiness Draft |
 | Mechanical / Electrical / Operations Profiles | Draft |
 | Software Profile | Draft |
 | Verification and Validation | Draft |

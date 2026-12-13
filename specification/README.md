@@ -2,7 +2,7 @@
 
 **Specification:** Open Servicing Interface (OSI)
 
-**Edition:** 0.6.0
+**Edition:** 0.7.0
 **Status:** Draft
 
 ## 1. Scope
@@ -62,20 +62,20 @@ Requirement `OSI-GEN-001` requires an implementation to declare its OSI edition 
 
 | Profile | Minimum Requirement |
 |---|---|
-| `OSI-MECH-1` | Mechanical Interface v0.6.0 |
-| `OSI-ELEC-1` | Electrical Interface v0.6.0 |
+| `OSI-MECH-1` | Mechanical Interface v0.7.0 |
+| `OSI-ELEC-1` | Electrical Interface v0.7.0 |
 | `OSI-ELEC-CORE-1` | Core data and low-voltage auxiliary power service |
-| `OSI-OPS-1` | Servicing Operations Interface v0.6.0 |
+| `OSI-OPS-1` | Servicing Operations Interface v0.7.0 |
 | `OSI-GRP-1` | Scalable grapple interface |
 | `OSI-CORE-1` | Integrated cooperative grapple-servicing profile |
-| `OSI-ID-1` | Identity and Capability Discovery v0.6.0 |
-| `OSI-DATA-1` | Data and Telemetry Model v0.6.0 |
-| `OSI-TIME-1` | Time, Ordering, and Deadlines v0.6.0 |
-| `OSI-SEC-1` | Interface Security v0.6.0 |
-| `OSI-ENV-1` | Environmental and Materials Compatibility v0.6.0 |
-| `OSI-SW-1` | Software Interface v0.6.0 |
+| `OSI-ID-1` | Identity and Capability Discovery v0.7.0 |
+| `OSI-DATA-1` | Data and Telemetry Model v0.7.0 |
+| `OSI-TIME-1` | Time, Ordering, and Deadlines v0.7.0 |
+| `OSI-SEC-1` | Interface Security v0.7.0 |
+| `OSI-ENV-1` | Environmental and Materials Compatibility v0.7.0 |
+| `OSI-SW-1` | Software Interface v0.7.0 |
 | `OSI-ETH-TCP-1` | Ethernet/TCP/JSON reference binding |
-| `OSI-VV-1` | Verification and Validation v0.6.0 |
+| `OSI-VV-1` | Verification and Validation v0.7.0 |
 | `OSI-COMPAT-1` | Profile and ICD compatibility negotiation |
 | `OSI-LIFE-1` | Interface lifecycle and sustained compatibility |
 | `OSI-SEC-HARD-1` | Hardened security controls |
@@ -83,6 +83,13 @@ Requirement `OSI-GEN-001` requires an implementation to declare its OSI edition 
 | `OSI-SRV-PAYLOAD-1` | Payload exchange and carrier handling |
 | `OSI-SRV-INSPECT-1` | Cooperative inspection and sensing |
 | `OSI-SRV-MANIP-1` | Robotic manipulation and tool exchange |
+| `OSI-GOV-1` | Enterprise governance and ratification |
+| `OSI-CONF-1` | Conformance laboratories and certificates |
+| `OSI-REL-1` | Release, support, errata, and deprecation lifecycle |
+| `OSI-ASSURE-1` | Safety, security, supply-chain, and audit assurance |
+| `OSI-COMPLY-1` | Jurisdiction, export, privacy, retention, and accessibility |
+| `OSI-ENTERPRISE-1` | Procurement, SLA, migration, and operations |
+| `OSI-ECO-1` | Ecosystem, SDK, testbed, and implementer registry |
 
 A profile declaration is not a guarantee of mission compatibility beyond the requirements it contains. Requirement `OSI-GEN-004` requires the parties to compare their controlled interface records and applicable revisions before integration or operation.
 
@@ -122,6 +129,13 @@ The dependency rules in `OSI-GEN-018`–`OSI-GEN-022` define the required profil
 - `OSI-GEN-030`: An implementation declaring `OSI-SRV-PAYLOAD-1` SHALL satisfy applicable mechanical, electrical, operations, environment, lifecycle, security, data, time, and verification profiles.
 - `OSI-GEN-031`: An implementation declaring `OSI-SRV-INSPECT-1` SHALL satisfy applicable mechanical, operations, environment, security, data, time, and verification profiles.
 - `OSI-GEN-032`: An implementation declaring `OSI-SRV-MANIP-1` SHALL satisfy applicable mechanical, electrical, operations, environment, lifecycle, security, data, time, and verification profiles.
+- `OSI-GEN-033`: An implementation declaring `OSI-GOV-1` SHALL publish governance decisions, conflicts, appeals, and release authority.
+- `OSI-GEN-034`: An implementation declaring `OSI-CONF-1` SHALL bind conformance claims to exact implementation, configuration, edition, profiles, evidence, laboratory, and validity.
+- `OSI-GEN-035`: An implementation declaring `OSI-REL-1` SHALL publish immutable release artifacts, support status, errata, deprecation, and known issues.
+- `OSI-GEN-036`: An implementation declaring `OSI-ASSURE-1` SHALL publish applicable assurance, SBOM, provenance, signature, threat-model, audit, and remediation evidence.
+- `OSI-GEN-037`: An implementation declaring `OSI-COMPLY-1` SHALL identify applicable jurisdictional review and evidence retention controls.
+- `OSI-GEN-038`: An implementation declaring `OSI-ENTERPRISE-1` SHALL publish procurement, support, migration, incident, observability, and liability boundaries.
+- `OSI-GEN-039`: An implementation declaring `OSI-ECO-1` SHALL maintain machine-readable implementation, support, interoperability, and limitation records.
 
 ## 8. Parts
 

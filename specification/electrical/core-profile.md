@@ -1,6 +1,6 @@
 # OSI Core Electrical Profile
 
-**Profile:** OSI-ELEC-CORE-1 | **Edition:** 0.6.0 | **Status:** Draft
+**Profile:** OSI-ELEC-CORE-1 | **Edition:** 0.7.0 | **Status:** Draft
 
 ## 1. Purpose
 

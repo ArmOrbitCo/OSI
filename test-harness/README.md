@@ -20,5 +20,7 @@ python test-harness/reference_simulator.py grapple-service-release
 - `tests/`: schema, registry, and simulator regression tests.
 - `conformance-vectors.json`: executable positive and negative interoperability cases.
 - `validate_compatibility.py`: profile dependency and revision compatibility validator.
+- Enterprise 0.7.0 validation includes conformance certificates and signed
+  release manifests.
 
 The simulator does not implement GNC, a network listener, real hardware interfaces, or operational safety interlocks. Its traces are test artifacts only.

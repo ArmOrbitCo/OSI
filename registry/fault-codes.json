@@ -1,5 +1,5 @@
 {
-  "osi_edition": "0.6.0",
+  "osi_edition": "0.7.0",
   "codes": [
     {"code": "IDENTITY_MISMATCH", "domain": "identity", "severity": "ERROR", "description": "Configured endpoint identity does not match the discovered or authenticated endpoint"},
     {"code": "VERSION_UNSUPPORTED", "domain": "identity", "severity": "ERROR", "description": "No mutually supported OSI edition is available"},
