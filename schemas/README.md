@@ -29,6 +29,8 @@ Edition 0.8.0 additionally provides:
   response for command acknowledgements.
 - `osi-message.schema.json` — envelope and type-specific payload contracts for
   every registered software message.
+- `osi-demo-scenario.schema.json` and `osi-simulation-report.schema.json` —
+  deterministic demonstration inputs and replayable event reports.
 - `osi-interface-control-record.schema.json` — controlled interface record
   shape, profile-specific section requirements, and structured quantitative
   limits. Run `validate_icd.py` to also check dependency closure, edition

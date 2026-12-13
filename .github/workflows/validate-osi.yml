@@ -22,6 +22,8 @@ jobs:
       - run: python test-harness/validate_message_examples.py
       - run: python test-harness/validate_osi.py --schema schemas/osi-conformance-vector.schema.json test-harness/conformance-vectors.json
       - run: python test-harness/run_conformance_vectors.py
+      - run: python test-harness/demo_simulator.py nominal-grapple-service --output /tmp/osi-demo.json
+      - run: python test-harness/render_simulation.py /tmp/osi-demo.json --output /tmp/osi-demo.html
       - run: python test-harness/validate_compatibility.py examples/osi-core-manifest.json
       - run: python test-harness/reference_exchange.py
       - run: python test-harness/validate_osi.py --schema schemas/osi-certificate.schema.json examples/osi-certificate.json

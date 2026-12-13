@@ -131,6 +131,7 @@ nav:
   - Verification:
       - Verification and Validation: specification/verification/README.md
       - Test Harness: test-harness/README.md
+      - Demo Simulation: test-harness/DEMO_SIMULATION.md
       - Schemas: schemas/README.md
       - Registries: registry/README.md
   - Project:

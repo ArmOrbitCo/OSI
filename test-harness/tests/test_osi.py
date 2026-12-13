@@ -18,6 +18,9 @@ from command_transactions import CommandLedger  # noqa: E402
 from validate_icd import validate as validate_icd  # noqa: E402
 from run_conformance_vectors import run_vectors  # noqa: E402
 from reference_exchange import run_reference_exchange  # noqa: E402
+from demo_simulator import run_scenario as run_demo_scenario  # noqa: E402
+from demo_simulator import validate_scenario  # noqa: E402
+from render_simulation import render  # noqa: E402
 
 
 def load_json(path: Path):
@@ -106,6 +109,48 @@ class SchemaTests(unittest.TestCase):
             {"OSI-SW-1", "OSI-ID-1", "OSI-TIME-1", "OSI-SEC-1", "OSI-VV-1"}
             <= selected
         )
+
+    def test_demo_scenarios_pass_and_reports_render_as_html(self):
+        suite = load_json(ROOT / "test-harness" / "demo-scenarios.json")
+        scenario_schema = load_json(ROOT / "schemas" / "osi-demo-scenario.schema.json")
+        report_schema = load_json(ROOT / "schemas" / "osi-simulation-report.schema.json")
+        registry = load_json(ROOT / "registry" / "state-machines.json")
+        commands = load_json(ROOT / "registry" / "commands.json")
+        for scenario in suite["scenarios"]:
+            with self.subTest(scenario=scenario["scenario_id"]):
+                self.assertEqual(validate_scenario(scenario, scenario_schema), [])
+                report = run_demo_scenario(scenario, registry, commands)
+                self.assertTrue(report["passed"], report["final_checks"])
+                self.assertEqual(
+                    list(schema_validator("osi-simulation-report.schema.json").iter_errors(report)),
+                    [],
+                )
+                page = render(report)
+                self.assertIn(scenario["scenario_id"], page)
+                self.assertIn("synthetic deterministic reference simulation", page)
+
+    def test_demo_simulator_surfaces_failed_final_expectation(self):
+        scenario = load_json(ROOT / "test-harness" / "demo-scenarios.json")["scenarios"][0]
+        scenario["expected_final_states"]["grapple"] = "LOCKED"
+        report = run_demo_scenario(
+            scenario,
+            load_json(ROOT / "registry" / "state-machines.json"),
+            load_json(ROOT / "registry" / "commands.json"),
+        )
+        self.assertFalse(report["passed"])
+        self.assertTrue(any(not check["passed"] for check in report["final_checks"]))
+
+    def test_simulation_html_escapes_scenario_labels(self):
+        scenario = load_json(ROOT / "test-harness" / "demo-scenarios.json")["scenarios"][0]
+        scenario["actions"][0]["label"] = "<script>alert(1)</script>"
+        report = run_demo_scenario(
+            scenario,
+            load_json(ROOT / "registry" / "state-machines.json"),
+            load_json(ROOT / "registry" / "commands.json"),
+        )
+        page = render(report)
+        self.assertIn("&lt;script&gt;alert(1)&lt;/script&gt;", page)
+        self.assertNotIn("<script>alert(1)</script>", page)
 
     def test_message_payloads_reject_missing_required_fields(self):
         validator = schema_validator("osi-message.schema.json")

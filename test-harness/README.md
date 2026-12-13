@@ -13,6 +13,11 @@ python test-harness/validate_osi.py \
 python test-harness/validate_icd.py examples/osi-interface-control-record.json
 python test-harness/run_conformance_vectors.py
 python test-harness/reference_exchange.py
+python test-harness/demo_simulator.py list
+python test-harness/demo_simulator.py nominal-grapple-service \
+  --output /tmp/osi-demo.json
+python test-harness/render_simulation.py /tmp/osi-demo.json \
+  --output /tmp/osi-demo.html
 python test-harness/reference_simulator.py grapple-service-release
 ```
 
@@ -29,6 +34,11 @@ python test-harness/reference_simulator.py grapple-service-release
   and reports expected versus actual state and disposition.
 - `reference_exchange.py`: runs a framed, schema-validated client/server
   application-layer example in process.
+- `demo_simulator.py`: deterministic event-driven demos with virtual endpoint
+  states, command retries, response loss, cancellation, synthetic telemetry,
+  and fault scenarios.
+- `render_simulation.py`: renders simulation reports as standalone HTML.
+- `demo-scenarios.json`: editable, schema-validated scenario suite.
 - `examples/reference-integration/`: indexed sample manifest, ICD, exchange
   trace, vector results, and verification recipe.
 - `command_transactions.py`: deterministic request deduplication, expiry,
@@ -42,3 +52,6 @@ The reference exchange does not open sockets, perform TLS, authenticate a real
 peer, or control hardware. It demonstrates application-layer message contracts
 and framing only. It is not flight software, a security implementation, or
 qualification evidence.
+
+The [Demo Simulation Guide](DEMO_SIMULATION.md) describes the included
+scenarios, report format, and safe extension points.

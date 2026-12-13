@@ -63,6 +63,11 @@ jobs:
       - name: Run reference application-layer exchange
         run: python test-harness/reference_exchange.py
 
+      - name: Run and render deterministic demo
+        run: |
+          python test-harness/demo_simulator.py nominal-grapple-service --output /tmp/osi-demo.json
+          python test-harness/render_simulation.py /tmp/osi-demo.json --output /tmp/osi-demo.html
+
       - name: Check local Markdown links
         run: python test-harness/check_markdown_links.py
 
