@@ -1,17 +1,20 @@
 # Maintainers
 
-**Status:** No maintainers have been formally appointed under a ratified OSI
-governance process.
+**Status:** The project has designated a core maintainer. The broader OSI
+governance process remains proposed and unratified.
 
-OSI governance remains proposed and unratified. Repository administration or
-write access alone does not establish project-wide technical, safety, or
-certification authority. See [GOVERNANCE.md](GOVERNANCE.md) for the proposed
-decision and release processes.
+## Current Maintainer
+
+- `ilmbv <al@fyntoraos.com>` — Core maintainer
+
+The core maintainer coordinates repository maintenance and the interim review
+process described in [GOVERNANCE.md](GOVERNANCE.md). This role does not confer
+mission, safety, legal, or certification authority. Broader eligibility,
+succession, and voting rules remain subject to governance ratification.
 
 ## Responsibilities
 
-When maintainers are formally appointed, their responsibilities are expected
-to include:
+Maintainer responsibilities include:
 
 - Triage issues and proposals and keep their disposition public.
 - Ensure changes identify affected requirements, profiles, compatibility
@@ -25,10 +28,8 @@ to include:
 
 ## Appointment and Changes
 
-Eligibility, terms, succession, conflicts of interest, and appointment
-authority have not yet been ratified. Until those rules are adopted, this
-document intentionally does not name individuals as maintainers. Proposed
-appointments and governance changes should be discussed publicly and recorded
-in the governance process before this roster is changed.
+Broader eligibility, term, succession, and conflict-of-interest rules have not
+yet been ratified. Proposed maintainer changes and governance changes should
+be discussed publicly and recorded before this roster is changed.
 
 For contribution guidance, see [CONTRIBUTING.md](CONTRIBUTING.md).

@@ -6,7 +6,7 @@ or co-author attribution.
 
 ## Contributors
 
-- `ilmbv`
+- `ilmbv <al@fyntoraos.com>`
 
 Contributors may request a preferred name or attribution update through a pull
 request. Contributions made under a different name may be grouped here at the
