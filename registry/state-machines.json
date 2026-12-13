@@ -11,6 +11,7 @@
         {"from": "IDENTIFIED", "event": "PRECONDITIONS_VALID", "to": "READY"},
         {"from": "READY", "event": "AUTHORIZED_OPERATION", "to": "ACTIVE"},
         {"from": "ACTIVE", "event": "OPERATION_COMPLETE", "to": "READY"},
+        {"from": "ACTIVE", "event": "HEARTBEAT_TIMEOUT", "to": "SAFE"},
         {"from": "DISCOVERING", "event": "INTERFACE_FAULT", "to": "FAULT"},
         {"from": "IDENTIFIED", "event": "INTERFACE_FAULT", "to": "FAULT"},
         {"from": "READY", "event": "INTERFACE_FAULT", "to": "FAULT"},

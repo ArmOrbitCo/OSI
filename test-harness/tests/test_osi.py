@@ -15,6 +15,9 @@ from validate_compatibility import compatible_revision, validate  # noqa: E402
 from validate_osi import load_json as load_validated_json  # noqa: E402
 from check_markdown_links import check_links  # noqa: E402
 from command_transactions import CommandLedger  # noqa: E402
+from validate_icd import validate as validate_icd  # noqa: E402
+from run_conformance_vectors import run_vectors  # noqa: E402
+from reference_exchange import run_reference_exchange  # noqa: E402
 
 
 def load_json(path: Path):
@@ -64,6 +67,52 @@ class SchemaTests(unittest.TestCase):
                     list(schema_validator(schema_name).iter_errors(record)), []
                 )
 
+    def test_each_registered_message_type_has_a_valid_example(self):
+        examples = load_json(ROOT / "examples" / "osi-message-examples.json")
+        validator = schema_validator("osi-message.schema.json")
+        registry = load_json(ROOT / "registry" / "message-types.json")
+        self.assertEqual(
+            {message["type"] for message in examples["messages"]},
+            {message["type"] for message in registry["messages"]},
+        )
+        for message in examples["messages"]:
+            with self.subTest(message_type=message["type"]):
+                self.assertEqual(list(validator.iter_errors(message)), [])
+        for message_type in (
+            "COMMAND_CANCEL",
+            "COMMAND_STATUS_REQUEST",
+            "COMMAND_STATUS_REPORT",
+        ):
+            self.assertIn(
+                message_type, {message["type"] for message in examples["messages"]}
+            )
+
+    def test_conformance_vectors_execute_with_expected_results(self):
+        vectors = load_json(ROOT / "test-harness" / "conformance-vectors.json")
+        machines = load_json(ROOT / "registry" / "state-machines.json")
+        results = run_vectors(vectors, machines)
+        self.assertTrue(all(result["passed"] for result in results), results)
+
+    def test_reference_exchange_negotiates_and_accepts_a_command(self):
+        result = run_reference_exchange()
+        self.assertEqual(result["command_status"], "ACCEPTED")
+        self.assertEqual(
+            [message["type"] for message in result["messages"]],
+            ["HELLO", "HELLO_ACK", "COMMAND", "COMMAND_ACK"],
+        )
+        selected = set(result["messages"][1]["payload"]["selected_profiles"])
+        self.assertIn("OSI-SW-CMD-1", selected)
+        self.assertTrue(
+            {"OSI-SW-1", "OSI-ID-1", "OSI-TIME-1", "OSI-SEC-1", "OSI-VV-1"}
+            <= selected
+        )
+
+    def test_message_payloads_reject_missing_required_fields(self):
+        validator = schema_validator("osi-message.schema.json")
+        message = load_json(ROOT / "examples" / "osi-message-examples.json")["messages"][0]
+        message["type"] = "COMMAND_STATUS_REQUEST"
+        self.assertTrue(list(validator.iter_errors(message)))
+
     def test_message_rejects_bad_timestamp_and_unknown_root_fields(self):
         message = load_json(ROOT / "examples" / "osi-hello.json")
         message["timestamp"] = "not-a-timestamp"
@@ -105,8 +154,13 @@ class SchemaTests(unittest.TestCase):
             "icd_id": "example/icd/1",
             "revision": "A",
             "effective_date": "2026-12-13",
-            "profiles": ["OSI-MECH-1", "OSI-OPS-1"],
+            "profiles": ["OSI-ID-1"],
             "responsible_authority": "example-mission-authority",
+            "identity": {
+                "endpoint_id": "example/mission-a/service",
+                "issuer": "example-identity-authority",
+                "capability_record": "example-capabilities",
+            },
         }
         self.assertEqual(
             list(schema_validator("osi-interface-control-record.schema.json").iter_errors(icd)),
@@ -116,6 +170,33 @@ class SchemaTests(unittest.TestCase):
         self.assertEqual(
             list(schema_validator("osi-interface-control-record.schema.json").iter_errors(example_icd)),
             [],
+        )
+        profiles = load_json(ROOT / "registry" / "profiles.json")
+        self.assertEqual(
+            validate_icd(
+                example_icd,
+                load_json(ROOT / "schemas" / "osi-interface-control-record.schema.json"),
+                profiles,
+            ),
+            [],
+        )
+        bad_limits = load_json(ROOT / "examples" / "osi-interface-control-record.json")
+        bad_limits["quantitative_limits"][0]["nominal"] = 2.0
+        bad_limits["quantitative_limits"][0]["applies_to_profiles"] = ["OSI-LIFE-1"]
+        limit_errors = validate_icd(
+            bad_limits,
+            load_json(ROOT / "schemas" / "osi-interface-control-record.schema.json"),
+            profiles,
+        )
+        self.assertTrue(any("nominal exceeds maximum" in error for error in limit_errors))
+        self.assertTrue(any("undeclared profile" in error for error in limit_errors))
+        incomplete = dict(example_icd, profiles=["OSI-OPS-1"])
+        self.assertTrue(
+            validate_icd(
+                incomplete,
+                load_json(ROOT / "schemas" / "osi-interface-control-record.schema.json"),
+                profiles,
+            )
         )
         vectors = load_json(ROOT / "test-harness" / "conformance-vectors.json")
         self.assertEqual(

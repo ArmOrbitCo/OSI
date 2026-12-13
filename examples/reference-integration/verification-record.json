@@ -1,0 +1,43 @@
+{
+  "evidence_class": "REPRODUCIBLE_REFERENCE_TEST",
+  "not_a_claim_of": [
+    "flight qualification",
+    "mission authorization",
+    "safety certification",
+    "third-party OSI certification"
+  ],
+  "configuration": {
+    "osi_edition": "0.8.0",
+    "manifest": "../osi-core-manifest.json",
+    "interface_control_record": "../osi-interface-control-record.json",
+    "message_schema": "../../schemas/osi-message.schema.json",
+    "profile_registry": "../../registry/profiles.json"
+  },
+  "verification_procedures": [
+    {
+      "procedure": "Validate profile manifest schema and dependencies",
+      "command": "python test-harness/validate_osi.py --schema schemas/osi-core-manifest.schema.json examples/osi-core-manifest.json && python test-harness/validate_compatibility.py examples/osi-core-manifest.json"
+    },
+    {
+      "procedure": "Validate ICD section completeness and profile dependency closure",
+      "command": "python test-harness/validate_icd.py examples/osi-interface-control-record.json"
+    },
+    {
+      "procedure": "Validate every message example against its registered type contract",
+      "command": "python test-harness/validate_message_examples.py"
+    },
+    {
+      "procedure": "Execute deterministic conformance vectors",
+      "result_artifact": "conformance-results.json"
+    },
+    {
+      "procedure": "Run in-process framed application-layer exchange",
+      "result_artifact": "exchange.json"
+    }
+  ],
+  "limitations": [
+    "The reference exchange uses no sockets, TLS, physical interface, or real authorization service.",
+    "All identities, records, times, states, and outcomes are synthetic.",
+    "Evidence applies only to the repository test harness and its controlled inputs."
+  ]
+}

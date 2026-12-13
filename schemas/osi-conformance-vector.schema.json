@@ -19,9 +19,26 @@
           "profile": {"type": "string", "pattern": "^OSI-[A-Z0-9-]+-[1-9][0-9]*$"},
           "kind": {"enum": ["positive", "negative"]},
           "initial_state": {"type": "string", "minLength": 1},
-          "stimulus": {"type": "object"},
+          "stimulus": {
+            "type": "object",
+            "required": ["action"],
+            "properties": {
+              "action": {
+                "enum": [
+                  "transition",
+                  "guarded_transition",
+                  "reject_condition",
+                  "command_submit",
+                  "command_retry",
+                  "command_conflict",
+                  "command_timeout",
+                  "command_cancel"
+                ]
+              }
+            }
+          },
           "expected_state": {"type": "string", "minLength": 1},
-          "expected_result": {"enum": ["ACCEPTED", "REJECTED", "SAFE", "FAULT", "RETRACTED", "COMPLETED"]},
+          "expected_result": {"enum": ["ACCEPTED", "REJECTED", "SAFE", "FAULT", "RETRACTED", "COMPLETED", "NO_CHANGE", "CANCEL_PENDING"]},
           "requirement_ids": {"type": "array", "minItems": 1, "items": {"type": "string", "pattern": "^OSI-[A-Z]+-[0-9]{3}$"}}
         }
       }
