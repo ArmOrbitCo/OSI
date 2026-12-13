@@ -1,0 +1,165 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://armorbitco.github.io/OSI/schemas/osi-demo-scenario.schema.json",
+  "title": "OSI Deterministic Demo Scenario",
+  "type": "object",
+  "required": ["scenario_id", "osi_edition", "description", "actions", "expected_final_states"],
+  "properties": {
+    "scenario_id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]{2,63}$"},
+    "osi_edition": {"const": "0.8.0"},
+    "description": {"type": "string", "minLength": 1},
+    "actions": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"$ref": "#/$defs/action"}
+    },
+    "expected_final_states": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {"type": "string"}
+    },
+    "expected_commands": {
+      "type": "object",
+      "additionalProperties": {"type": "string"}
+    }
+  },
+  "$defs": {
+    "base": {
+      "type": "object",
+      "properties": {
+        "action": {"type": "string"},
+        "delay_ms": {"type": "integer", "minimum": 0},
+        "label": {"type": "string", "maxLength": 256},
+        "expected_status": {"type": "string"}
+      }
+    },
+    "request": {
+      "type": "object",
+      "required": ["request_id", "operation", "expected_state", "expires_at_ms", "parameters"],
+      "properties": {
+        "request_id": {"type": "string", "minLength": 1},
+        "operation": {"type": "string", "pattern": "^[A-Z][A-Z0-9_]*$"},
+        "expected_state": {"type": "string", "minLength": 1},
+        "expires_at_ms": {"type": "integer", "minimum": 0},
+        "authorization_context": {"type": "string"},
+        "parameters": {"type": "object"}
+      },
+      "unevaluatedProperties": false
+    },
+    "action": {
+      "oneOf": [
+        {
+          "allOf": [
+            {"$ref": "#/$defs/base"},
+            {
+              "type": "object",
+              "required": ["action", "machine", "event"],
+              "properties": {
+                "action": {"const": "transition"},
+                "machine": {"enum": ["software_interface", "grapple", "electrical_power"]},
+                "event": {"type": "string", "minLength": 1},
+                "observed_indicators": {"type": "integer", "minimum": 0},
+                "minimum_indicators": {"type": "integer", "minimum": 1}
+              }
+            }
+          ],
+          "unevaluatedProperties": false
+        },
+        {
+          "allOf": [
+            {"$ref": "#/$defs/base"},
+            {
+              "type": "object",
+              "required": ["action", "request", "current_state", "deliver_request"],
+              "properties": {
+                "action": {"const": "command"},
+                "request": {"$ref": "#/$defs/request"},
+                "current_state": {"type": "string"},
+                "deliver_request": {"type": "boolean"},
+                "deliver_response": {"type": "boolean"}
+              }
+            }
+          ],
+          "unevaluatedProperties": false
+        },
+        {
+          "allOf": [
+            {"$ref": "#/$defs/base"},
+            {
+              "type": "object",
+              "required": ["action", "request_id", "event"],
+              "properties": {
+                "action": {"const": "command_transition"},
+                "request_id": {"type": "string", "minLength": 1},
+                "event": {"type": "string", "minLength": 1}
+              }
+            }
+          ],
+          "unevaluatedProperties": false
+        },
+        {
+          "allOf": [
+            {"$ref": "#/$defs/base"},
+            {
+              "type": "object",
+              "required": ["action", "request_id"],
+              "properties": {
+                "action": {"const": "cancel"},
+                "request_id": {"type": "string", "minLength": 1}
+              }
+            }
+          ],
+          "unevaluatedProperties": false
+        },
+        {
+          "allOf": [
+            {"$ref": "#/$defs/base"},
+            {
+              "type": "object",
+              "required": ["action", "parameter_id", "value", "unit", "quality"],
+              "properties": {
+                "action": {"const": "telemetry"},
+                "parameter_id": {"type": "string", "minLength": 1},
+                "value": {},
+                "unit": {"type": "string", "minLength": 1},
+                "quality": {"enum": ["VALID", "INVALID", "STALE", "ESTIMATED", "NOT_AVAILABLE", "NOT_APPLICABLE"]}
+              }
+            }
+          ],
+          "unevaluatedProperties": false
+        },
+        {
+          "allOf": [
+            {"$ref": "#/$defs/base"},
+            {
+              "type": "object",
+              "required": ["action", "machine", "state"],
+              "properties": {
+                "action": {"const": "assert_state"},
+                "machine": {"enum": ["software_interface", "grapple", "electrical_power"]},
+                "state": {"type": "string", "minLength": 1}
+              }
+            }
+          ],
+          "unevaluatedProperties": false
+        },
+        {
+          "allOf": [
+            {"$ref": "#/$defs/base"},
+            {
+              "type": "object",
+              "required": ["action", "request_id", "status"],
+              "properties": {
+                "action": {"const": "assert_command"},
+                "request_id": {"type": "string", "minLength": 1},
+                "status": {"type": "string", "minLength": 1}
+              }
+            }
+          ],
+          "unevaluatedProperties": false
+        }
+      ]
+    }
+  },
+  "additionalProperties": false
+}

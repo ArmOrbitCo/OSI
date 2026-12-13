@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://armorbitco.github.io/OSI/schemas/osi-simulation-report.schema.json",
+  "title": "OSI Deterministic Simulation Report",
+  "type": "object",
+  "required": ["scenario_id", "osi_edition", "passed", "scope", "events", "final_checks", "final_states", "command_statuses"],
+  "properties": {
+    "scenario_id": {"type": "string", "minLength": 1},
+    "osi_edition": {"type": "string"},
+    "passed": {"type": "boolean"},
+    "scope": {"type": "string", "minLength": 1},
+    "events": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["sequence", "sim_time_ms", "action", "status", "states", "details"],
+        "properties": {
+          "sequence": {"type": "integer", "minimum": 1},
+          "sim_time_ms": {"type": "integer", "minimum": 0},
+          "action": {"type": "string"},
+          "label": {"type": "string"},
+          "status": {"type": "string"},
+          "states": {"type": "object", "additionalProperties": {"type": "string"}},
+          "details": {"type": "object"},
+          "telemetry": {"type": "object"}
+        },
+        "additionalProperties": false
+      }
+    },
+    "final_checks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "expected", "actual", "passed"],
+        "properties": {
+          "name": {"type": "string"},
+          "expected": {"type": "string"},
+          "actual": {"type": "string"},
+          "passed": {"type": "boolean"}
+        },
+        "additionalProperties": false
+      }
+    },
+    "final_states": {"type": "object", "additionalProperties": {"type": "string"}},
+    "command_statuses": {"type": "object", "additionalProperties": {"type": "string"}}
+  },
+  "additionalProperties": false
+}

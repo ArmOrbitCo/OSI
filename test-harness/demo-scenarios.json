@@ -1,0 +1,116 @@
+{
+  "osi_edition": "0.8.0",
+  "scenarios": [
+    {
+      "scenario_id": "nominal-grapple-service",
+      "osi_edition": "0.8.0",
+      "description": "Synthetic discovery, command acceptance, grapple, power, and separation walk-through.",
+      "actions": [
+        {"action":"transition","machine":"software_interface","event":"BEGIN_DISCOVERY","delay_ms":100,"label":"Begin endpoint discovery"},
+        {"action":"transition","machine":"software_interface","event":"PROFILES_AGREED","delay_ms":250,"label":"Negotiate compatible profiles"},
+        {"action":"command","current_state":"IDENTIFIED","deliver_request":true,"request":{"request_id":"demo-ready-001","operation":"REQUEST_READY","expected_state":"IDENTIFIED","expires_at_ms":10000,"authorization_context":"demo/operator","parameters":{}},"expected_status":"ACCEPTED","label":"Request readiness"},
+        {"action":"command_transition","request_id":"demo-ready-001","event":"EXECUTION_STARTED","label":"Begin readiness operation"},
+        {"action":"transition","machine":"software_interface","event":"PRECONDITIONS_VALID","delay_ms":100,"label":"Validate demo preconditions"},
+        {"action":"command_transition","request_id":"demo-ready-001","event":"EXECUTION_COMPLETED","label":"Confirm readiness completion"},
+        {"action":"assert_command","request_id":"demo-ready-001","status":"COMPLETED","label":"Check retained command result"},
+        {"action":"transition","machine":"software_interface","event":"AUTHORIZED_OPERATION","label":"Authorize synthetic servicing phase"},
+        {"action":"transition","machine":"grapple","event":"CONTACT_DETECTED","label":"Detect grapple contact"},
+        {"action":"transition","machine":"grapple","event":"CAPTURE_CONFIRMED","observed_indicators":2,"minimum_indicators":2,"label":"Confirm independent capture indications"},
+        {"action":"transition","machine":"grapple","event":"LOCK_CONFIRMED","label":"Confirm lock"},
+        {"action":"transition","machine":"grapple","event":"LOAD_TRANSFER_AUTHORIZED","label":"Authorize synthetic load transfer"},
+        {"action":"transition","machine":"electrical_power","event":"MATE_INDICATED","label":"Indicate electrical mate"},
+        {"action":"transition","machine":"electrical_power","event":"MATE_VALID","label":"Validate electrical mate"},
+        {"action":"transition","machine":"electrical_power","event":"ISOLATION_VALID","label":"Validate isolation"},
+        {"action":"transition","machine":"electrical_power","event":"AUTHORIZED_ENABLE","label":"Enable synthetic power state"},
+        {"action":"telemetry","parameter_id":"demo.interface.grapple_state","value":"LOAD_TRANSFER","unit":"state","quality":"VALID","label":"Publish synthetic state telemetry"},
+        {"action":"transition","machine":"grapple","event":"SERVICE_COMPLETE","label":"Complete synthetic servicing phase"},
+        {"action":"transition","machine":"electrical_power","event":"DISABLE_REQUEST","label":"Disable power before release"},
+        {"action":"transition","machine":"grapple","event":"RELEASE_AUTHORIZED","label":"Authorize release"},
+        {"action":"transition","machine":"grapple","event":"RELEASE_CONFIRMED","label":"Confirm release"},
+        {"action":"transition","machine":"grapple","event":"SEPARATION_CONFIRMED","label":"Confirm separation"},
+        {"action":"transition","machine":"software_interface","event":"OPERATION_COMPLETE","label":"Complete synthetic interface session"},
+        {"action":"assert_state","machine":"grapple","state":"RETREAT","label":"Check final grapple disposition"}
+      ],
+      "expected_final_states": {
+        "software_interface": "READY",
+        "grapple": "RETREAT",
+        "electrical_power": "DEENERGIZED"
+      },
+      "expected_commands": {
+        "demo-ready-001": "COMPLETED"
+      }
+    },
+    {
+      "scenario_id": "lost-ack-retry-cancel",
+      "osi_edition": "0.8.0",
+      "description": "Demonstrate request loss, safe same-ID retry, response loss, cancellation pending, and final status lookup.",
+      "actions": [
+        {"action":"command","current_state":"STANDBY","deliver_request":false,"request":{"request_id":"demo-power-001","operation":"ENABLE_POWER","expected_state":"STANDBY","expires_at_ms":10000,"authorization_context":"demo/power-role","parameters":{"maximum_current_a":0.1}},"expected_status":"TIMEOUT","label":"Drop initial request"},
+        {"action":"assert_command","request_id":"demo-power-001","status":"UNKNOWN","label":"Confirm no receiver record after request loss"},
+        {"action":"command","current_state":"STANDBY","deliver_request":true,"request":{"request_id":"demo-power-001","operation":"ENABLE_POWER","expected_state":"STANDBY","expires_at_ms":10000,"authorization_context":"demo/power-role","parameters":{"maximum_current_a":0.1}},"expected_status":"ACCEPTED","label":"Retry same request identifier and content"},
+        {"action":"command","current_state":"STANDBY","deliver_request":true,"request":{"request_id":"demo-power-001","operation":"ENABLE_POWER","expected_state":"STANDBY","expires_at_ms":10000,"authorization_context":"demo/power-role","parameters":{"maximum_current_a":0.1}},"expected_status":"ACCEPTED","label":"Replay identical command without second actuation"},
+        {"action":"command_transition","request_id":"demo-power-001","event":"EXECUTION_STARTED","label":"Begin synthetic operation"},
+        {"action":"command","current_state":"STANDBY","deliver_request":true,"deliver_response":false,"request":{"request_id":"demo-power-001","operation":"ENABLE_POWER","expected_state":"STANDBY","expires_at_ms":10000,"authorization_context":"demo/power-role","parameters":{"maximum_current_a":0.1}},"expected_status":"TIMEOUT","label":"Drop acknowledgement while receiver remains executing"},
+        {"action":"assert_command","request_id":"demo-power-001","status":"EXECUTING","label":"Reconcile timeout against receiver transaction"},
+        {"action":"cancel","request_id":"demo-power-001","expected_status":"CANCEL_PENDING","label":"Request cooperative cancellation"},
+        {"action":"command_transition","request_id":"demo-power-001","event":"SAFE_CANCELLATION_CONFIRMED","label":"Confirm synthetic safe cancellation disposition"},
+        {"action":"assert_command","request_id":"demo-power-001","status":"CANCELLED","label":"Confirm terminal command status"}
+      ],
+      "expected_final_states": {
+        "software_interface": "UNKNOWN",
+        "grapple": "APPROACH",
+        "electrical_power": "DEENERGIZED"
+      },
+      "expected_commands": {
+        "demo-power-001": "CANCELLED"
+      }
+    },
+    {
+      "scenario_id": "insufficient-capture-evidence",
+      "osi_edition": "0.8.0",
+      "description": "Inject insufficient synthetic capture indications and verify capture is rejected before retreat.",
+      "actions": [
+        {"action":"transition","machine":"grapple","event":"CONTACT_DETECTED","label":"Enter contact state"},
+        {"action":"telemetry","parameter_id":"demo.grapple.lock_indicators","value":1,"unit":"count","quality":"VALID","label":"Publish one synthetic lock indication"},
+        {"action":"transition","machine":"grapple","event":"CAPTURE_CONFIRMED","observed_indicators":1,"minimum_indicators":2,"expected_status":"REJECTED","label":"Reject capture with insufficient evidence"},
+        {"action":"assert_state","machine":"grapple","state":"CONTACT","label":"Confirm no state advancement"},
+        {"action":"transition","machine":"grapple","event":"CAPTURE_FAILED","label":"Apply synthetic capture-failed disposition"}
+      ],
+      "expected_final_states": {
+        "grapple": "RETREAT"
+      },
+      "expected_commands": {}
+    },
+    {
+      "scenario_id": "power-protection-trip",
+      "osi_edition": "0.8.0",
+      "description": "Walk through synthetic power interlocks, inject a protection trip, and confirm deenergized disposition.",
+      "actions": [
+        {"action":"transition","machine":"electrical_power","event":"MATE_INDICATED","label":"Indicate electrical mate"},
+        {"action":"transition","machine":"electrical_power","event":"MATE_VALID","label":"Validate mate indication"},
+        {"action":"transition","machine":"electrical_power","event":"ISOLATION_VALID","label":"Validate isolation"},
+        {"action":"transition","machine":"electrical_power","event":"AUTHORIZED_ENABLE","label":"Enter synthetic enabled state"},
+        {"action":"transition","machine":"electrical_power","event":"PROTECTION_TRIP","expected_status":"FAULT","label":"Inject synthetic protection fault"},
+        {"action":"telemetry","parameter_id":"demo.electrical.power_state","value":"FAULT","unit":"state","quality":"VALID","label":"Publish fault-state telemetry"},
+        {"action":"transition","machine":"electrical_power","event":"SAFE_DISABLE_CONFIRMED","label":"Confirm synthetic deenergization"}
+      ],
+      "expected_final_states": {
+        "electrical_power": "DEENERGIZED"
+      },
+      "expected_commands": {}
+    },
+    {
+      "scenario_id": "profile-negotiation-rejected",
+      "osi_edition": "0.8.0",
+      "description": "Show discovery stopping in an incompatible state when profile negotiation fails.",
+      "actions": [
+        {"action":"transition","machine":"software_interface","event":"BEGIN_DISCOVERY","label":"Begin discovery"},
+        {"action":"transition","machine":"software_interface","event":"NEGOTIATION_FAILED","expected_status":"COMPLETED","label":"Reject incompatible profile set"}
+      ],
+      "expected_final_states": {
+        "software_interface": "INCOMPATIBLE"
+      },
+      "expected_commands": {}
+    }
+  ]
+}
