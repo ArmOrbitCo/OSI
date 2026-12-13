@@ -1,6 +1,6 @@
 # Requirement Verification Matrix
 
-**Edition:** 0.9.0
+**Edition:** 0.10.0
 **Status:** Draft
 
 This is the controlled index for normative requirement identifiers and their primary verification methods. Requirement wording resides in the linked specification part. Verification codes are defined in [Specification Control](control.md).
@@ -571,3 +571,608 @@ does not claim that a requirement has been verified.
 | `OSI-CMD-015` | [Command Lifecycle](software/command-lifecycle.md) | T |
 
 Each listed identifier SHALL appear exactly once in its normative part. Withdrawn identifiers remain reserved and SHALL NOT be reused.
+
+## Expanded Requirement Sets
+
+| Requirement ID | Part | Methods (primary first) |
+|---|---|---|
+| `OSI-MECH-022` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-MECH-023` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-MECH-024` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-MECH-025` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-MECH-026` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-MECH-027` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-MECH-028` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-MECH-029` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-MECH-030` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-MECH-031` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-MECH-032` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-MECH-033` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-MECH-034` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-MECH-035` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-MECH-036` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-MECH-037` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-MECH-038` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-MECH-039` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-MECH-040` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-MECH-041` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-MECH-042` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-MECH-043` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-MECH-044` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-MECH-045` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-MECH-046` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-MECH-047` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-MECH-048` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-MECH-049` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-MECH-050` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-MECH-051` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-ELEC-031` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-ELEC-032` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-ELEC-033` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-ELEC-034` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-ELEC-035` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-ELEC-036` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-ELEC-037` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-ELEC-038` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-ELEC-039` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-ELEC-040` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-ELEC-041` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-ELEC-042` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-ELEC-043` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-ELEC-044` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-ELEC-045` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-ELEC-046` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-ELEC-047` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-ELEC-048` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-ELEC-049` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-ELEC-050` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-ELEC-051` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-ELEC-052` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-ELEC-053` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-ELEC-054` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-ELEC-055` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-ELEC-056` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-ELEC-057` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-ELEC-058` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-ELEC-059` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-ELEC-060` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-GRP-021` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-GRP-022` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-GRP-023` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-GRP-024` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-GRP-025` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-GRP-026` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-GRP-027` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-GRP-028` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-GRP-029` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-GRP-030` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-GRP-031` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-GRP-032` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-GRP-033` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-GRP-034` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-GRP-035` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-GRP-036` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-GRP-037` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-GRP-038` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-GRP-039` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-GRP-040` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-GRP-041` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-GRP-042` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-GRP-043` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-GRP-044` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-GRP-045` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-GRP-046` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-GRP-047` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-GRP-048` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-GRP-049` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-GRP-050` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-OPS-019` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-OPS-020` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-OPS-021` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-OPS-022` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-OPS-023` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-OPS-024` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-OPS-025` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-OPS-026` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-OPS-027` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-OPS-028` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-OPS-029` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-OPS-030` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-OPS-031` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-OPS-032` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-OPS-033` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-OPS-034` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-OPS-035` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-OPS-036` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-OPS-037` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-OPS-038` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-OPS-039` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-OPS-040` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-OPS-041` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-OPS-042` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-OPS-043` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-OPS-044` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-OPS-045` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-OPS-046` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-OPS-047` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-OPS-048` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-ENV-013` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-ENV-014` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-ENV-015` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-ENV-016` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-ENV-017` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-ENV-018` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-ENV-019` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-ENV-020` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-ENV-021` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-ENV-022` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-ENV-023` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-ENV-024` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-ENV-025` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-ENV-026` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-ENV-027` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-ENV-028` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-ENV-029` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-ENV-030` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-ENV-031` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-ENV-032` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-ENV-033` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-ENV-034` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-ENV-035` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-ENV-036` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-ENV-037` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-ENV-038` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-ENV-039` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-ENV-040` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-ENV-041` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-ENV-042` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-REFUEL-009` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-REFUEL-010` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-REFUEL-011` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-REFUEL-012` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-REFUEL-013` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-REFUEL-014` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-REFUEL-015` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-REFUEL-016` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-REFUEL-017` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-REFUEL-018` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-REFUEL-019` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-REFUEL-020` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-REFUEL-021` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-REFUEL-022` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-REFUEL-023` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-REFUEL-024` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-REFUEL-025` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-REFUEL-026` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-REFUEL-027` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-REFUEL-028` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-REFUEL-029` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-REFUEL-030` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-REFUEL-031` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-REFUEL-032` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-REFUEL-033` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-REFUEL-034` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-REFUEL-035` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-REFUEL-036` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-REFUEL-037` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-REFUEL-038` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-PAYLOAD-007` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-PAYLOAD-008` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-PAYLOAD-009` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-PAYLOAD-010` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-PAYLOAD-011` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-PAYLOAD-012` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-PAYLOAD-013` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-PAYLOAD-014` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-PAYLOAD-015` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-PAYLOAD-016` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-PAYLOAD-017` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-PAYLOAD-018` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-PAYLOAD-019` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-PAYLOAD-020` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-PAYLOAD-021` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-PAYLOAD-022` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-PAYLOAD-023` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-PAYLOAD-024` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-PAYLOAD-025` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-PAYLOAD-026` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-PAYLOAD-027` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-PAYLOAD-028` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-PAYLOAD-029` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-PAYLOAD-030` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-PAYLOAD-031` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-PAYLOAD-032` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-PAYLOAD-033` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-PAYLOAD-034` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-PAYLOAD-035` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-PAYLOAD-036` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-INSPECT-007` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-INSPECT-008` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-INSPECT-009` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-INSPECT-010` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-INSPECT-011` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-INSPECT-012` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-INSPECT-013` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-INSPECT-014` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-INSPECT-015` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-INSPECT-016` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-INSPECT-017` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-INSPECT-018` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-INSPECT-019` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-INSPECT-020` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-INSPECT-021` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-INSPECT-022` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-INSPECT-023` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-INSPECT-024` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-INSPECT-025` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-INSPECT-026` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-INSPECT-027` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-INSPECT-028` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-INSPECT-029` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-INSPECT-030` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-INSPECT-031` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-INSPECT-032` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-INSPECT-033` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-INSPECT-034` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-INSPECT-035` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-INSPECT-036` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-MANIP-007` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-MANIP-008` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-MANIP-009` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-MANIP-010` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-MANIP-011` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-MANIP-012` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-MANIP-013` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-MANIP-014` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-MANIP-015` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-MANIP-016` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-MANIP-017` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-MANIP-018` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-MANIP-019` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-MANIP-020` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-MANIP-021` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-MANIP-022` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-MANIP-023` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-MANIP-024` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-MANIP-025` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-MANIP-026` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-MANIP-027` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-MANIP-028` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-MANIP-029` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-MANIP-030` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-MANIP-031` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-MANIP-032` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-MANIP-033` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-MANIP-034` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-MANIP-035` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-MANIP-036` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-CORE-014` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-CORE-015` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-CORE-016` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-CORE-017` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-CORE-018` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-CORE-019` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-CORE-020` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-CORE-021` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-CORE-022` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-CORE-023` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-CORE-024` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-CORE-025` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-CORE-026` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-CORE-027` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-CORE-028` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-CORE-029` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-CORE-030` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-CORE-031` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-CORE-032` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-CORE-033` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-CORE-034` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-CORE-035` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-CORE-036` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-CORE-037` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-CORE-038` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-CORE-039` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-CORE-040` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-CORE-041` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-CORE-042` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-CORE-043` | [Physical and Operations Requirements](requirements/physical-operations.md) | T |
+| `OSI-SW-031` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-SW-032` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-SW-033` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-SW-034` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-SW-035` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-SW-036` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-SW-037` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-SW-038` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-SW-039` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-SW-040` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-SW-041` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-SW-042` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-SW-043` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-SW-044` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-SW-045` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-SW-046` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-SW-047` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-SW-048` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-SW-049` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-SW-050` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-SW-051` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-SW-052` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-SW-053` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-SW-054` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-SW-055` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-SW-056` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-SW-057` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-SW-058` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-SW-059` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-SW-060` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-NET-019` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-NET-020` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-NET-021` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-NET-022` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-NET-023` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-NET-024` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-NET-025` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-NET-026` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-NET-027` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-NET-028` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-NET-029` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-NET-030` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-NET-031` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-NET-032` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-NET-033` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-NET-034` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-NET-035` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-NET-036` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-NET-037` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-NET-038` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-NET-039` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-NET-040` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-NET-041` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-NET-042` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-NET-043` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-NET-044` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-NET-045` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-NET-046` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-NET-047` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-NET-048` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-SEC-015` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-SEC-016` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-SEC-017` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-SEC-018` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-SEC-019` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-SEC-020` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-SEC-021` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-SEC-022` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-SEC-023` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-SEC-024` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-SEC-025` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-SEC-026` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-SEC-027` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-SEC-028` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-SEC-029` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-SEC-030` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-SEC-031` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-SEC-032` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-SEC-033` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-SEC-034` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-SEC-035` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-SEC-036` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-SEC-037` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-SEC-038` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-SEC-039` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-SEC-040` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-SEC-041` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-SEC-042` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-SEC-043` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-SEC-044` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-DATA-013` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-DATA-014` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-DATA-015` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-DATA-016` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-DATA-017` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-DATA-018` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-DATA-019` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-DATA-020` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-DATA-021` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-DATA-022` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-DATA-023` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-DATA-024` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-DATA-025` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-DATA-026` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-DATA-027` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-DATA-028` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-DATA-029` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-DATA-030` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-DATA-031` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-DATA-032` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-DATA-033` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-DATA-034` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-DATA-035` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-DATA-036` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-DATA-037` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-DATA-038` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-DATA-039` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-DATA-040` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-DATA-041` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-DATA-042` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-TIME-013` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-TIME-014` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-TIME-015` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-TIME-016` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-TIME-017` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-TIME-018` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-TIME-019` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-TIME-020` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-TIME-021` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-TIME-022` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-TIME-023` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-TIME-024` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-TIME-025` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-TIME-026` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-TIME-027` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-TIME-028` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-TIME-029` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-TIME-030` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-TIME-031` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-TIME-032` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-TIME-033` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-TIME-034` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-TIME-035` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-TIME-036` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-TIME-037` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-TIME-038` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-TIME-039` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-TIME-040` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-TIME-041` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-TIME-042` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-CMD-016` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-CMD-017` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-CMD-018` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-CMD-019` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-CMD-020` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-CMD-021` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-CMD-022` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-CMD-023` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-CMD-024` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-CMD-025` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-CMD-026` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-CMD-027` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-CMD-028` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-CMD-029` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-CMD-030` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-CMD-031` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-CMD-032` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-CMD-033` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-CMD-034` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-CMD-035` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-CMD-036` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-CMD-037` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-CMD-038` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-CMD-039` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-CMD-040` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-CMD-041` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-CMD-042` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-CMD-043` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-CMD-044` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-CMD-045` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-GEN-041` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-GEN-042` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-GEN-043` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-GEN-044` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-GEN-045` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-GEN-046` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-GEN-047` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-GEN-048` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-GEN-049` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-GEN-050` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-GEN-051` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-GEN-052` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-GEN-053` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-GEN-054` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-GEN-055` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-GEN-056` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-GEN-057` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-GEN-058` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-GEN-059` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-GEN-060` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-GEN-061` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-GEN-062` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-GEN-063` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-GEN-064` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-GEN-065` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-GEN-066` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-GEN-067` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-GEN-068` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-GEN-069` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-GEN-070` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-COMPAT-009` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-COMPAT-010` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-COMPAT-011` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-COMPAT-012` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-COMPAT-013` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-COMPAT-014` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-COMPAT-015` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-COMPAT-016` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-COMPAT-017` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-COMPAT-018` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-COMPAT-019` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-COMPAT-020` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-COMPAT-021` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-COMPAT-022` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-COMPAT-023` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-COMPAT-024` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-COMPAT-025` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-COMPAT-026` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-COMPAT-027` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-COMPAT-028` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-COMPAT-029` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-COMPAT-030` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-COMPAT-031` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-COMPAT-032` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-COMPAT-033` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-COMPAT-034` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-COMPAT-035` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-COMPAT-036` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-COMPAT-037` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-COMPAT-038` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-VV-019` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-VV-020` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-VV-021` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-VV-022` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-VV-023` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-VV-024` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-VV-025` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-VV-026` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-VV-027` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-VV-028` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-VV-029` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-VV-030` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-VV-031` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-VV-032` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-VV-033` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-VV-034` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-VV-035` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-VV-036` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-VV-037` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-VV-038` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-VV-039` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-VV-040` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-VV-041` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-VV-042` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-VV-043` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-VV-044` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-VV-045` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-VV-046` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-VV-047` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-VV-048` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-LIFE-011` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-LIFE-012` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-LIFE-013` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-LIFE-014` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-LIFE-015` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-LIFE-016` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-LIFE-017` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-LIFE-018` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-LIFE-019` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-LIFE-020` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-LIFE-021` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-LIFE-022` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-LIFE-023` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-LIFE-024` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-LIFE-025` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-LIFE-026` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-LIFE-027` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-LIFE-028` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-LIFE-029` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-LIFE-030` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-LIFE-031` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-LIFE-032` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-LIFE-033` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-LIFE-034` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-LIFE-035` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-LIFE-036` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-LIFE-037` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-LIFE-038` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-LIFE-039` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |
+| `OSI-LIFE-040` | [Digital Assurance Requirements](requirements/digital-assurance.md) | T |

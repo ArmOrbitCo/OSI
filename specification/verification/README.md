@@ -2,7 +2,7 @@
 
 **Part:** OSI-VV-1
 
-**Edition:** 0.9.0
+**Edition:** 0.10.0
 **Status:** Draft
 
 ## 1. Scope
@@ -40,7 +40,7 @@ Verification uses the most representative feasible environment for the claim bei
 
 ```yaml
 osi_conformance:
-  osi_edition: "0.9.0"
+  osi_edition: "0.10.0"
   implementation: "example-implementation"
   configuration_id: "controlled-configuration-reference"
   profile: "OSI-SW-1"
@@ -73,3 +73,7 @@ The record is illustrative. Under `OSI-VV-003`, evidence references resolve to r
 ## 6. Deviations and Retention
 
 Deviation information follows `OSI-VV-013`. Evidence is retained for the duration required by the mission and applicable regulation; OSI does not set a universal retention period.
+
+The [requirement-linked procedure catalog](procedure-catalog.md) contains
+generated planning outlines only. They are not executed procedures or
+verification evidence.

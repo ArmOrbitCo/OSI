@@ -111,7 +111,7 @@ trial:
   date: "YYYY-MM-DD"
   organization: "implementing organization"
   implementation: "name, language, revision"
-  osi_edition: "0.9.0"
+  osi_edition: "0.10.0"
   profiles:
     - "OSI-SW-1"
     - "OSI-ID-1"

@@ -12,7 +12,7 @@ Defining how spacecraft are designed to be serviced, inspected, maintained, and 
 <img src="https://img.shields.io/badge/Status-Under%20Development-orange?style=flat-square" alt="Status"/>
 <img src="https://img.shields.io/badge/Domain-Space%20Servicing-34495e?style=flat-square" alt="Domain"/>
 <img src="https://img.shields.io/badge/Standard-Open-2ea44f?style=flat-square" alt="Open Standard"/>
-<img src="https://img.shields.io/badge/Version-0.9.0-blue?style=flat-square" alt="Version"/>
+<img src="https://img.shields.io/badge/Version-0.10.0-blue?style=flat-square" alt="Version"/>
 </p>
 
 </div>
@@ -200,7 +200,7 @@ osi/
 
 | Component | Status |
 |---|---|
-| Specification Edition | 0.9.0 Enterprise Readiness Draft |
+| Specification Edition | 0.10.0 Enterprise Readiness Draft |
 | Mechanical / Electrical / Operations Profiles | Draft |
 | Software Profile | Draft |
 | Verification and Validation | Draft |

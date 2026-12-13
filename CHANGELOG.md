@@ -2,7 +2,16 @@
 
 All notable changes to the OSI specification and repository structure will be documented in this file.
 
-## [0.9.0] - 2026-12-13
+## [0.10.0] - 2026-12-13
+
+- Added 600 additional normative requirements, bringing the controlled
+  requirement registry above 1,000 clauses.
+- Added one machine-readable, explicitly unexecuted verification-planning
+  outline for each registered requirement.
+- Added generated-count, uniqueness, traceability, schema, and currency checks
+  for the expanded requirement and procedure catalogs.
+
+## [0.10.0] - 2026-12-13
 
 - Clarified uppercase normative requirement language and added a generated,
   machine-readable requirement and verification registry.

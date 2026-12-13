@@ -33,3 +33,8 @@ requirement-specific acceptance criteria, retained evidence, anomaly
 disposition, and any required independent review as defined in
 [Verification and Validation](README.md) and
 [Specification Control](../control.md).
+
+The separate [procedure-outline catalog](procedure-catalog.md) provides one
+planning record per requirement. Its outlines are explicitly unexecuted and
+must be completed with approved, requirement-specific procedures and criteria
+before use.

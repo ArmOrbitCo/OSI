@@ -20,6 +20,7 @@ python test-harness/render_simulation.py /tmp/osi-demo.json \
   --output /tmp/osi-demo.html
 python test-harness/build_requirement_registry.py --check
 python test-harness/build_requirement_coverage.py --check
+python test-harness/build_verification_procedures.py --check
 python test-harness/reference_simulator.py grapple-service-release
 ```
 
@@ -46,6 +47,8 @@ python test-harness/reference_simulator.py grapple-service-release
   requirement traceability index.
 - `build_requirement_coverage.py`: reports which current test cases map to
   each requirement without treating a mapping as verification evidence.
+- `build_verification_procedures.py`: generates a requirement-linked catalog
+  of planning outlines, explicitly not executed procedures or evidence.
 - `network-interoperability-cases.json`: reusable TCP/TLS test cases with
   expected outcomes mapped to binding requirements.
 - `demo-scenarios.json`: editable, schema-validated scenario suite.

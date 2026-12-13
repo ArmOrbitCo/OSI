@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://armorbitco.github.io/OSI/schemas/osi-verification-procedure-catalog.schema.json",
+  "title": "OSI Requirement-Linked Verification Procedure Outline Catalog",
+  "type": "object",
+  "required": [
+    "$schema",
+    "catalog_id",
+    "osi_edition",
+    "status",
+    "notice",
+    "source",
+    "procedures"
+  ],
+  "properties": {
+    "$schema": {"const": "https://json-schema.org/draft/2020-12/schema"},
+    "catalog_id": {"const": "OSI-VERIFICATION-PROCEDURE-OUTLINES"},
+    "osi_edition": {"const": "0.10.0"},
+    "status": {"const": "PLANNING_ASSETS_ONLY_NOT_EXECUTED"},
+    "notice": {"type": "string", "minLength": 100},
+    "source": {"type": "string", "minLength": 1},
+    "procedures": {
+      "type": "array",
+      "minItems": 1001,
+      "items": {
+        "type": "object",
+        "required": [
+          "procedure_id",
+          "requirement_id",
+          "source",
+          "source_line",
+          "method",
+          "status",
+          "execution_readiness",
+          "statement",
+          "steps",
+          "acceptance_criteria",
+          "required_evidence"
+        ],
+        "properties": {
+          "procedure_id": {
+            "type": "string",
+            "pattern": "^OSI-VP-OSI-[A-Z]+-[0-9]{3}$"
+          },
+          "requirement_id": {
+            "type": "string",
+            "pattern": "^OSI-[A-Z]+-[0-9]{3}$"
+          },
+          "source": {"type": "string", "pattern": "^specification/.+\\.md$"},
+          "source_line": {"type": "integer", "minimum": 1},
+          "method": {"enum": ["I", "A", "D", "T"]},
+          "status": {"const": "PLANNED"},
+          "execution_readiness": {"const": "NOT_READY"},
+          "statement": {"type": "string", "minLength": 1},
+          "steps": {
+            "type": "array",
+            "minItems": 3,
+            "items": {"type": "string", "minLength": 1}
+          },
+          "acceptance_criteria": {"type": "string", "minLength": 1},
+          "required_evidence": {
+            "type": "array",
+            "minItems": 1,
+            "items": {"type": "string", "minLength": 1}
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

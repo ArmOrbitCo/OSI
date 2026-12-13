@@ -2,7 +2,7 @@
 
 **Part:** OSI-GOV-1
 
-**Edition:** 0.9.0 Draft
+**Edition:** 0.10.0 Draft
 
 ## Scope
 

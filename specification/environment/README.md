@@ -1,7 +1,7 @@
 # Environmental and Materials Compatibility
 
 **Part:** OSI-ENV-1
-**Edition:** 0.9.0
+**Edition:** 0.10.0
 **Status:** Draft
 
 ## 1. Purpose and Boundary
@@ -42,7 +42,7 @@ The applicability matrix required by `OSI-ENV-001` addresses limits for:
 ```yaml
 osi_environment:
   profile: "OSI-ENV-1"
-  osi_edition: "0.9.0"
+  osi_edition: "0.10.0"
   applicability_matrix: "controlled-environment-document-reference"
   contamination_plan: "controlled-contamination-document-reference"
   material_list: "controlled-materials-document-reference"

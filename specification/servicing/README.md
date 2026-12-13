@@ -1,6 +1,6 @@
 # Modular Servicing Profiles
 
-**Edition:** 0.9.0
+**Edition:** 0.10.0
 **Status:** Draft
 
 OSI defines modular servicing profile families so a mechanism or mission does not inherit unrelated interface obligations.

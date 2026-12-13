@@ -5,7 +5,7 @@
   "type": "object",
   "required": ["osi_edition", "binding", "profiles", "cases"],
   "properties": {
-    "osi_edition": {"const": "0.9.0"},
+    "osi_edition": {"const": "0.10.0"},
     "binding": {"const": "OSI-ETH-TCP-1"},
     "profiles": {
       "type": "array",

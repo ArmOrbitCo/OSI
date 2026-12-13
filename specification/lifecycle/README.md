@@ -2,7 +2,7 @@
 
 **Part:** OSI-LIFE-1
 
-**Edition:** 0.9.0
+**Edition:** 0.10.0
 **Status:** Draft
 
 ## 1. Scope
@@ -27,7 +27,7 @@ This part defines lifecycle controls for reusable servicing interfaces, includin
 ```yaml
 osi_lifecycle:
   profile: "OSI-LIFE-1"
-  osi_edition: "0.9.0"
+  osi_edition: "0.10.0"
   inspection_plan: "controlled-document-reference"
   wear_limits: "controlled-document-reference"
   calibration_status: "controlled-document-reference"

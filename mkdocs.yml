@@ -89,6 +89,8 @@ nav:
       - Implementer Guide: specification/implementer-guide.md
       - Normative Control: specification/control.md
       - Requirement Matrix: specification/requirements.md
+      - Expanded Requirements: specification/requirements/physical-operations.md
+      - Digital Assurance Requirements: specification/requirements/digital-assurance.md
       - Engineering Limits: specification/engineering-limits.md
       - Research Register: specification/references.md
   - Interface Profiles:
@@ -131,6 +133,7 @@ nav:
   - Verification:
       - Verification and Validation: specification/verification/README.md
       - Requirement Coverage: specification/verification/coverage.md
+      - Planned Procedure Catalog: specification/verification/procedure-catalog.md
       - Test Harness: test-harness/README.md
       - Demo Simulation: test-harness/DEMO_SIMULATION.md
       - Network Interoperability: test-harness/NETWORK_INTEROP.md

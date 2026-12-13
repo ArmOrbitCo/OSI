@@ -2,7 +2,7 @@
 
 **Applies to:** OSI specification parts
 
-**Edition:** 0.9.0
+**Edition:** 0.10.0
 **Status:** Draft
 
 ## 1. Authority and Applicability

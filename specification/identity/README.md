@@ -1,7 +1,7 @@
 # Identity and Capability Discovery
 
 **Part:** OSI-ID-1
-**Edition:** 0.9.0
+**Edition:** 0.10.0
 **Status:** Draft
 
 ## 1. Purpose and Boundary
@@ -45,14 +45,14 @@ The receiver responds with the selected common profiles and session parameters, 
 ```yaml
 osi_identity:
   profile: "OSI-ID-1"
-  osi_edition: "0.9.0"
+  osi_edition: "0.10.0"
   authority_id: "example-authority"
   vehicle_id: "example-vehicle"
   endpoint_id: "service-port-01"
   implementation_id: "controlled-configuration-reference"
   profiles:
     - id: "OSI-MECH-1"
-      revision: "0.9.0"
+      revision: "0.10.0"
       status: "SUPPORTED"
   discovery: "RUNTIME"
   extensions: []

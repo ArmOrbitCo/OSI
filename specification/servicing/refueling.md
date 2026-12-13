@@ -2,7 +2,7 @@
 
 **Part:** OSI-SRV-REFUEL-1
 
-**Edition:** 0.9.0
+**Edition:** 0.10.0
 **Status:** Draft
 
 ## Scope

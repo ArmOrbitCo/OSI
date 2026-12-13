@@ -22,7 +22,7 @@ verification, enterprise, and lifecycle interfaces across servicing missions.
 | **Enterprise controls** | Governance, conformance, assurance, lifecycle, compliance, and ecosystem |
 
 !!! warning "Draft standard"
-    OSI 0.9.0 is an enterprise-readiness draft. It is not mission approval,
+    OSI 0.10.0 is an enterprise-readiness draft. It is not mission approval,
     safety certification, regulatory authorization, or a conformance claim.
 
 ## Start here

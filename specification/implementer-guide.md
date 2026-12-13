@@ -1,6 +1,6 @@
 # OSI Implementer Guide
 
-**Status:** Informative guide for draft edition 0.9.0
+**Status:** Informative guide for draft edition 0.10.0
 
 This guide turns the specification into a practical implementation sequence.
 It is not a substitute for the normative requirements, controlled interface

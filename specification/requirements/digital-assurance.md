@@ -1,0 +1,333 @@
+# Digital Assurance Requirements
+
+This file adds digital-assurance clauses for edition 0.10.0.
+
+## Software Interface
+Applicability profile: `OSI-SW-1`
+- `OSI-SW-031`: A software implementation SHALL expose each supported message type in a controlled registry containing the type identifier and payload schema.
+- `OSI-SW-032`: A receiver SHALL validate the selected profile revision before referencing profile-dependent envelope fields.
+- `OSI-SW-033`: A sender SHALL preserve the canonical ordering of envelope fields required by the negotiated serialization profile.
+- `OSI-SW-034`: A receiver SHALL reject an envelope containing a conflicting session identifier and source identity.
+- `OSI-SW-035`: A receiver SHALL retain enough envelope context to correlate an accepted message with its verification evidence.
+- `OSI-SW-036`: A state report SHALL include source-reported state and state-transition evidence for the reported value.
+- `OSI-SW-037`: A receiver SHALL reject a broadcast state-changing message unless the applicable profile explicitly authorizes broadcast control.
+- `OSI-SW-038`: A sender SHALL represent a destination that is unknown or not established as a negotiated addressing value rather than a wildcard operation.
+- `OSI-SW-039`: A receiver SHALL apply a profile-specific allowlist before processing a registered extension.
+- `OSI-SW-040`: A software implementation SHALL detect a repeated envelope identity within the declared retention context.
+- `OSI-SW-041`: A sender SHALL set the envelope session identifier to the active negotiated session value for every session-bound message.
+- `OSI-SW-042`: A receiver SHALL reject a message whose source identifier changes during an established session without controlled rollover.
+- `OSI-SW-043`: A receiver SHALL report malformed extension structure as a validation failure rather than silently discarding required data.
+- `OSI-SW-044`: A sender SHALL include the applicable configuration identity in a state report or heartbeat.
+- `OSI-SW-045`: A receiver SHALL preserve the original message identity in an anomaly record for correlation.
+- `OSI-SW-046`: A software implementation SHALL expose the current supported-version set for verification purposes.
+- `OSI-SW-047`: A receiver SHALL distinguish unsupported profile identifiers from malformed profile identifier syntax.
+- `OSI-SW-048`: A sender SHALL prevent conflicting destination claims across retransmissions of the same message identity.
+- `OSI-SW-049`: A receiver SHALL not process a message when its envelope and payload use incompatible declared versions.
+- `OSI-SW-050`: A software implementation SHALL expose a controlled state-transition trace for each accepted state-changing message.
+- `OSI-SW-051`: A receiver SHALL reject a state report that omits the interface state required by the negotiated profile.
+- `OSI-SW-052`: A heartbeat SHALL contain the session identity and sequence identity needed to establish communication liveness.
+- `OSI-SW-053`: A receiver SHALL mark a heartbeat with insufficient time quality as communication evidence only when the applicable profile permits it.
+- `OSI-SW-054`: A sender SHALL set an unsupported operation result to a registered disposition rather than a transport-specific error.
+- `OSI-SW-055`: A receiver SHALL preserve a processing decision for its declared retention interval.
+- `OSI-SW-056`: A software implementation SHALL prevent local configuration changes from altering received message semantics without a controlled update.
+- `OSI-SW-057`: A receiver SHALL verify that a message payload type matches the registered payload schema for the message type.
+- `OSI-SW-058`: A sender SHALL include the negotiated binding identifier when message interpretation depends on binding-specific semantics.
+- `OSI-SW-059`: A receiver SHALL reject a message that requests an operation outside the capability set declared during negotiation.
+- `OSI-SW-060`: A software implementation SHALL make session closure evidence available before local resources for the session are released.
+
+## Network Binding
+Applicability profile: `OSI-ETH-TCP-1`
+- `OSI-NET-019`: A transport implementation SHALL expose the negotiated framing limit before session acceptance.
+- `OSI-NET-020`: A receiver SHALL reject coalesced records that do not preserve exact record boundaries defined by the binding.
+- `OSI-NET-021`: A receiver SHALL distinguish a truncated record from a complete record followed by a malformed record.
+- `OSI-NET-022`: A sender SHALL preserve record integrity across all TCP retransmissions without adding or removing record bytes.
+- `OSI-NET-023`: A receiver SHALL close a session when the framing state machine enters an unrecoverable parse state.
+- `OSI-NET-024`: A transport implementation SHALL validate an application record after TLS validation and before application dispatch.
+- `OSI-NET-025`: A connection endpoint SHALL use the negotiated endpoint identity in all session establishment evidence.
+- `OSI-NET-026`: A receiver SHALL reject a certificate that maps ambiguously to the same OSI endpoint identity.
+- `OSI-NET-027`: A reconnecting endpoint SHALL create a new session identity rather than inheriting the prior session identity.
+- `OSI-NET-028`: A listener SHALL reject a peer when the peer address is outside the controlled allowed-peer set.
+- `OSI-NET-029`: A transport implementation SHALL advertise its negotiated heartbeat interval in its controlled binding configuration.
+- `OSI-NET-030`: A receiver SHALL treat heartbeat timeout evidence consistently across a reused connection and a re-established connection.
+- `OSI-NET-031`: A sender SHALL preserve session sequence numbering when application messages cross TLS records.
+- `OSI-NET-032`: A receiver SHALL reject an application record containing bytes outside the declared UTF-8 and JSON encoding rules.
+- `OSI-NET-033`: A transport implementation SHALL reject duplicate connection parameters when negotiation is ambiguous.
+- `OSI-NET-034`: A receiver SHALL report a binding violation with a stable transport fault code and no secret material.
+- `OSI-NET-035`: A sender SHALL prevent a state-changing application message from being dispatched before session negotiation is complete.
+- `OSI-NET-036`: A transport implementation SHALL expose active connection state as telemetry distinct from application interface state.
+- `OSI-NET-037`: A receiver SHALL apply negotiated record limits before allocating application payload storage.
+- `OSI-NET-038`: A sender SHALL retain the record's negotiated maximum in the session compatibility record.
+- `OSI-NET-039`: A transport implementation SHALL map TLS integrity failures to session closure without application retry of the failed state change.
+- `OSI-NET-040`: A receiver SHALL detect a sequence gap across consecutive application records in the same session.
+- `OSI-NET-041`: A listener SHALL close an unauthenticated connection before any OSI state-changing message is dispatched.
+- `OSI-NET-042`: A transport implementation SHALL separate transport liveness from interface heartbeat semantics in published state.
+- `OSI-NET-043`: A receiver SHALL reject a record if its declared length conflicts with the complete framed payload boundary.
+- `OSI-NET-044`: A sender SHALL avoid retransmitting application state changes over a new session without command reconciliation.
+- `OSI-NET-045`: A transport implementation SHALL retain the negotiated peer identity for the lifetime of the connection.
+- `OSI-NET-046`: A receiver SHALL reject a peer identity rollover on an existing session unless the binding defines an authenticated rollover procedure.
+- `OSI-NET-047`: A transport implementation SHALL provide verification evidence for framing, TLS, reconnect, and malformed-record behavior.
+- `OSI-NET-048`: A receiver SHALL release transport resources only after reporting or recording the final binding fault outcome.
+
+## Interface Security
+Applicability profile: `OSI-SEC-1`
+- `OSI-SEC-015`: A security implementation SHALL bind each authenticated identity to the applicable mission role in a controlled authorization record.
+- `OSI-SEC-016`: A state-changing receiver SHALL verify the integrity mechanism before evaluating the operation parameters.
+- `OSI-SEC-017`: A receiver SHALL reject a security timestamp that has no declared time-quality relationship to session freshness.
+- `OSI-SEC-018`: A security implementation SHALL prevent an authenticated observer role from invoking state-changing operations.
+- `OSI-SEC-019`: A receiver SHALL distinguish an authorization failure from an authentication failure in auditable status output.
+- `OSI-SEC-020`: A security implementation SHALL define an explicit trust-state transition for revoked credentials.
+- `OSI-SEC-021`: A receiver SHALL reject a credential presented outside its controlled peer or endpoint scope.
+- `OSI-SEC-022`: A security implementation SHALL verify configuration updates against the intended trust decision and authorized identity.
+- `OSI-SEC-023`: A log SHALL record the authorization decision without including reusable authenticator values.
+- `OSI-SEC-024`: A security implementation SHALL maintain a controlled audit trail of trust-anchor changes.
+- `OSI-SEC-025`: A receiver SHALL fail closed for state-changing operations when the integrity verification service is unavailable.
+- `OSI-SEC-026`: A security implementation SHALL define recovery evidence for a detected integrity failure before trust is restored.
+- `OSI-SEC-027`: A receiver SHALL reject replay evidence from a session whose authenticated session identity is not retained.
+- `OSI-SEC-028`: A security implementation SHALL isolate emergency abort authorization from routine operator roles according to the mission plan.
+- `OSI-SEC-029`: A receiver SHALL report revoked trust as a security fault without disclosing credential material.
+- `OSI-SEC-030`: A security implementation SHALL verify that a trust update is authorized by the documented security authority.
+- `OSI-SEC-031`: A receiver SHALL reject a state-changing message after credential expiry even if cryptographic verification succeeds.
+- `OSI-SEC-032`: A security implementation SHALL preserve the security decision context in command acknowledgement evidence.
+- `OSI-SEC-033`: A receiver SHALL detect conflicting authorizations for the same operation and reject the request.
+- `OSI-SEC-034`: A security implementation SHALL define an auditable loss-of-trust procedure that inhibits affected state changes.
+- `OSI-SEC-035`: A configuration update SHALL remain untrusted until its integrity and authorization evidence is accepted.
+- `OSI-SEC-036`: A receiver SHALL reject a malformed authorization extension before dispatching its operation.
+- `OSI-SEC-037`: A security implementation SHALL expose the effective security profile revision for verification inspection.
+- `OSI-SEC-038`: A monitor SHALL report security-monitor loss in a manner that causes state-changing operations to inhibit where required.
+- `OSI-SEC-039`: A security implementation SHALL preserve confidentiality controls without placing secret material in message payload examples.
+- `OSI-SEC-040`: A receiver SHALL reject a replay when sequence, freshness, and session evidence disagree.
+- `OSI-SEC-041`: A security implementation SHALL define credential end-of-life evidence that prevents later reuse.
+- `OSI-SEC-042`: A receiver SHALL verify authorization against the current interface state before action dispatch.
+- `OSI-SEC-043`: A security implementation SHALL preserve source identity and authorization outcome in correlation records without reusable secrets.
+- `OSI-SEC-044`: A security implementation SHALL provide an independent verification record for every trust restoration transition.
+
+## Data and Telemetry
+Applicability profile: `OSI-DATA-1`
+- `OSI-DATA-013`: A telemetry subscription SHALL report the actual delivered parameter set as negotiated in the subscription result.
+- `OSI-DATA-014`: A receiver SHALL correlate a telemetry value with the producer identity declared in the applicable interface record.
+- `OSI-DATA-015`: A telemetry producer SHALL mark a converted value with the conversion identity and source parameter reference.
+- `OSI-DATA-016`: A receiver SHALL reject a telemetry record whose parameter identifier is outside the subscription or declared interface scope.
+- `OSI-DATA-017`: A telemetry value SHALL retain its producer sequence across filtering and aggregation operations.
+- `OSI-DATA-018`: A producer SHALL expose whether a reported aggregate represents a sample, estimate, or state report.
+- `OSI-DATA-019`: A receiver SHALL represent stale data with its quality state rather than replacing it with a default numeric value.
+- `OSI-DATA-020`: A fault record SHALL remain correlated to the parameter or interface state that triggered it.
+- `OSI-DATA-021`: A telemetry producer SHALL identify configuration changes that affect parameter validity or measurement basis.
+- `OSI-DATA-022`: A receiver SHALL exclude duplicate event records from event counter increments when their event identities match.
+- `OSI-DATA-023`: A producer SHALL include the expiration or next-update expectation for a requested telemetry stream.
+- `OSI-DATA-024`: A subscription SHALL distinguish requested delivery rate from actual delivery evidence.
+- `OSI-DATA-025`: A receiver SHALL record a gap in an ordered telemetry stream as a gap condition rather than a new valid sample.
+- `OSI-DATA-026`: A parameter SHALL expose the valid domain used to classify values in machine-readable form.
+- `OSI-DATA-027`: A producer SHALL mark values derived from interpolation as estimated in the quality record.
+- `OSI-DATA-028`: A fault clear report SHALL reference the originating fault identity and the observed clear criteria.
+- `OSI-DATA-029`: A telemetry record SHALL preserve source timestamp and receive timestamp as distinct correlation fields.
+- `OSI-DATA-030`: A receiver SHALL reject a parameter update whose unit conflicts with the controlled parameter definition.
+- `OSI-DATA-031`: A producer SHALL distinguish a no-update condition from an invalid or unavailable measurement.
+- `OSI-DATA-032`: A receiver SHALL retain the disposition of an event that has been acknowledged or superseded.
+- `OSI-DATA-033`: A producer SHALL expose data provenance for a value derived from a controlled transformation.
+- `OSI-DATA-034`: A telemetry consumer SHALL apply the value domain before any operation uses the value.
+- `OSI-DATA-035`: A producer SHALL associate each fault severity with the registered fault semantics in the controlled record.
+- `OSI-DATA-036`: A receiver SHALL detect inconsistent duplicate telemetry when two records share identity but carry different payload values.
+- `OSI-DATA-037`: A subscription update SHALL preserve the original subscription identity across configuration changes.
+- `OSI-DATA-038`: A producer SHALL identify the selected sample-time clock in each externally exchanged telemetry record.
+- `OSI-DATA-039`: A receiver SHALL reject an aggregation that omits the source set required by the parameter definition.
+- `OSI-DATA-040`: A telemetry implementation SHALL verify that display transformations preserve the underlying unit and quality state.
+- `OSI-DATA-041`: A fault report SHALL identify whether an active protective action has been observed or is only requested.
+- `OSI-DATA-042`: A telemetry implementation SHALL make parameter, quality, and configuration revisions visible in anomaly evidence.
+
+## Time and Ordering
+Applicability profile: `OSI-TIME-1`
+- `OSI-TIME-013`: A time-quality record SHALL identify the synchronization source and the applicable uncertainty state.
+- `OSI-TIME-014`: A receiver SHALL reject an externally ordered action when the required monotonic session ordering is unavailable.
+- `OSI-TIME-015`: A session rollover SHALL create an unambiguous time epoch before the retained sequence comparison resumes.
+- `OSI-TIME-016`: A timeout SHALL identify whether it begins at transmission, receipt, acceptance, or operation start.
+- `OSI-TIME-017`: A receiver SHALL use the same clock basis for deadline comparison and audit evidence in a single session.
+- `OSI-TIME-018`: A sender SHALL mark a timestamp as invalid rather than applying an assumed synchronization state.
+- `OSI-TIME-019`: A time synchronization loss SHALL remain visible until a declared synchronized state is observed or the interface is retired.
+- `OSI-TIME-020`: A command expiry conversion SHALL preserve any time-quality uncertainty in the receiver decision evidence.
+- `OSI-TIME-021`: A receiver SHALL reject a stale timestamp when the applicable validity interval has elapsed under its local clock.
+- `OSI-TIME-022`: A binding SHALL define leap-second interpretation consistently for UTC and event timestamps.
+- `OSI-TIME-023`: A receiver SHALL distinguish clock rollover from a sequence regression in session diagnostics.
+- `OSI-TIME-024`: A log SHALL preserve the original timestamp and the normalized comparison timestamp used for deadline evaluation.
+- `OSI-TIME-025`: A sender SHALL prevent retransmission metadata from changing the original command expiry.
+- `OSI-TIME-026`: A heartbeat timestamp SHALL preserve the time quality from the reporting endpoint.
+- `OSI-TIME-027`: A receiver SHALL reject an ordering value that decreases across valid messages in the same session epoch.
+- `OSI-TIME-028`: A time implementation SHALL verify that monotonic ordering remains independent of wall-clock adjustment.
+- `OSI-TIME-029`: A session restart SHALL invalidate retained absolute-deadline comparisons unless the receiver carries equivalent time context.
+- `OSI-TIME-030`: A sender SHALL expose the precision declared by the negotiated binding for externally exchanged timestamps.
+- `OSI-TIME-031`: A receiver SHALL reject a deadline whose time basis cannot be resolved under the selected binding.
+- `OSI-TIME-032`: A time-quality state SHALL change only after the configured synchronization evidence is accepted.
+- `OSI-TIME-033`: A delayed acknowledgement SHALL retain the original request deadline in command status evidence.
+- `OSI-TIME-034`: A receiver SHALL evaluate command expiry before authorization dispatch when both deadlines and authorization state are relevant.
+- `OSI-TIME-035`: A binding SHALL identify whether its precision applies to generation, transmission, or both.
+- `OSI-TIME-036`: A receiver SHALL mark out-of-order evidence with both the observed sequence and the retained sequence baseline.
+- `OSI-TIME-037`: A synchronization source change SHALL create a time-quality transition observable in subsequent records.
+- `OSI-TIME-038`: A receiver SHALL reject a timestamp with contradictory UTC and monotonic-session context.
+- `OSI-TIME-039`: A timeout configuration SHALL be inspectable as a controlled interface-record value rather than an implementation constant.
+- `OSI-TIME-040`: A time implementation SHALL provide evidence that repeated session sequences are unique within the declared epoch.
+- `OSI-TIME-041`: A receiver SHALL inhibit a time-dependent operation when uncertainty exceeds the applicable operation bound.
+- `OSI-TIME-042`: A retained timestamp SHALL remain unchanged after format conversion in verification evidence.
+
+## Command Lifecycle
+Applicability profile: `OSI-SW-CMD-1`
+- `OSI-CMD-016`: A command receiver SHALL preserve the original request identifier in every terminal status report.
+- `OSI-CMD-017`: A sender SHALL reconcile an ambiguous command by status query before issuing a new equivalent physical operation.
+- `OSI-CMD-018`: A receiver SHALL return a registered status code for an authorization failure before execution begins.
+- `OSI-CMD-019`: A cancellation request SHALL remain distinct from the cancelled disposition in status evidence.
+- `OSI-CMD-020`: A receiver SHALL reject a status transition that bypasses an allowed command lifecycle state.
+- `OSI-CMD-021`: A terminal status SHALL remain immutable after the command-specific acceptance criteria are met.
+- `OSI-CMD-022`: A sender SHALL retain the canonical command content used to correlate a retry.
+- `OSI-CMD-023`: A receiver SHALL compare canonical operation parameters before accepting a reused request identifier.
+- `OSI-CMD-024`: A command acknowledgement SHALL identify the resulting interface state rather than only a local software state.
+- `OSI-CMD-025`: A receiver SHALL report `EXPIRED` only when the command validity deadline elapsed before acceptance.
+- `OSI-CMD-026`: A sender SHALL distinguish a missing acknowledgement from a confirmed receiver rejection.
+- `OSI-CMD-027`: A receiver SHALL preserve cancellation disposition evidence until the declared retention interval ends.
+- `OSI-CMD-028`: A command SHALL include a controlled timeout source that identifies the deadline clock basis.
+- `OSI-CMD-029`: A receiver SHALL reject a cancellation request for a terminal transaction as an invalid transition.
+- `OSI-CMD-030`: A status query SHALL return no evidence of execution when no retained transaction record exists.
+- `OSI-CMD-031`: A command implementation SHALL expose whether accepted execution is synchronous or asynchronous in the command definition.
+- `OSI-CMD-032`: A receiver SHALL preserve the request authorization context for the complete transaction-retention interval.
+- `OSI-CMD-033`: A sender SHALL prevent a retry from changing the operation parameters in the canonical content.
+- `OSI-CMD-034`: A receiver SHALL reject a state-changing command whose expected state conflicts with the retained interface state.
+- `OSI-CMD-035`: A command status report SHALL identify the timestamp source and time quality for each status transition.
+- `OSI-CMD-036`: A receiver SHALL prevent two accepted request identifiers from initiating the same physical actuation when command-specific idempotence is unresolved.
+- `OSI-CMD-037`: A cancellation disposition SHALL describe the observed state rather than infer it from request acknowledgement.
+- `OSI-CMD-038`: A receiver SHALL expose a registered failure code whenever terminal status is `FAILED`.
+- `OSI-CMD-039`: A sender SHALL retain the original request identifier after any transport or session reconnection.
+- `OSI-CMD-040`: A receiver SHALL reject a status transition when the command-specific completion evidence is absent.
+- `OSI-CMD-041`: A command implementation SHALL correlate retry evidence to the original request rather than the retry message identity.
+- `OSI-CMD-042`: A receiver SHALL preserve the last accepted status if an evidence update arrives after a terminal status.
+- `OSI-CMD-043`: A status query SHALL remain read-only in the transaction state machine.
+- `OSI-CMD-044`: A command implementation SHALL expose the retained transaction record for verification without secret authorization material.
+- `OSI-CMD-045`: A receiver SHALL inhibit execution when command parameters conflict with the active compatibility record.
+
+## General and Governance
+Applicability profile: `OSI-GEN-1`
+- `OSI-GEN-041`: An implementation SHALL publish the exact edition identifier governing every normative claim it makes.
+- `OSI-GEN-042`: An implementation SHALL publish a machine-readable profile declaration that includes profile revision and supported dependencies.
+- `OSI-GEN-043`: A conformance record SHALL identify the implementation configuration as an immutable configuration identity.
+- `OSI-GEN-044`: A party SHALL compare both editions and profile revisions before initiating integration compatibility analysis.
+- `OSI-GEN-045`: An implementation SHALL reject an integration path whose required interface record is unavailable.
+- `OSI-GEN-046`: A deployment SHALL bind its active profile set to the controlled records used during verification.
+- `OSI-GEN-047`: A configuration authority SHALL preserve the provenance of every activated profile revision.
+- `OSI-GEN-048`: An implementation SHALL expose its applicability decisions for every excluded or not-applicable requirement.
+- `OSI-GEN-049`: A release SHALL identify backward-compatibility claims against specific interface records and editions.
+- `OSI-GEN-050`: A migration record SHALL identify the source configuration and the destination configuration for each interface change.
+- `OSI-GEN-051`: An implementation SHALL prevent undeclared profile combinations from entering operational state.
+- `OSI-GEN-052`: A controlled record SHALL identify the authority responsible for each published interface value.
+- `OSI-GEN-053`: A party SHALL resolve conflicting interpretations of shared values before state-changing use.
+- `OSI-GEN-054`: An implementation SHALL expose a configuration checksum or equivalent immutable identifier in verification evidence.
+- `OSI-GEN-055`: A profile dependency SHALL remain explicit even when the dependent profile is administratively substituted.
+- `OSI-GEN-056`: An implementation SHALL reject a release artifact whose provenance does not match the declared configuration.
+- `OSI-GEN-057`: A governance record SHALL identify the approval authority and effective date for each normative deviation.
+- `OSI-GEN-058`: An implementation SHALL preserve a deprecation decision until all declared dependents reach the replacement revision.
+- `OSI-GEN-059`: A release SHALL identify known interface limitations that affect interoperability or verification.
+- `OSI-GEN-060`: A deployment SHALL verify that each supported profile record is available at runtime or inhibit affected operations.
+- `OSI-GEN-061`: An implementation SHALL expose the applicable jurisdictional evidence references without embedding unnecessary confidential terms.
+- `OSI-GEN-062`: A procurement record SHALL identify support obligations for each accepted OSI edition and profile.
+- `OSI-GEN-063`: An implementation SHALL publish a liability-boundary statement that does not overstate OSI certification or authorization.
+- `OSI-GEN-064`: A machine-readable ecosystem record SHALL correlate implementation identity with support and interoperability status.
+- `OSI-GEN-065`: A configuration rollback SHALL preserve the configuration identities of the source and destination states.
+- `OSI-GEN-066`: An implementation SHALL prohibit activation of an interface record that has failed integrity verification.
+- `OSI-GEN-067`: A governance change SHALL trigger impact analysis on every profile and requirement affected by the change.
+- `OSI-GEN-068`: A release record SHALL remain bound to immutable evidence references after publication.
+- `OSI-GEN-069`: An implementation SHALL identify applicable safety and assurance profile dependencies in its conformance claim.
+- `OSI-GEN-070`: A profile declaration SHALL report no unsupported combination as available for session negotiation.
+
+## Compatibility and Negotiation
+Applicability profile: `OSI-COMPAT-1`
+- `OSI-COMPAT-009`: A negotiation SHALL compare profile revisions for exact semantic compatibility before selecting a shared profile.
+- `OSI-COMPAT-010`: A negotiation SHALL identify every dependency that is unresolved before an incompatible result is returned.
+- `OSI-COMPAT-011`: A party SHALL include the applicable interface-record revision in its compatibility request.
+- `OSI-COMPAT-012`: A receiver SHALL reject negotiation when a critical extension lacks an authority-scoped definition.
+- `OSI-COMPAT-013`: A compatibility result SHALL identify the selected profile revision and the rejected profile revisions.
+- `OSI-COMPAT-014`: A negotiation SHALL preserve the original party declarations in the resulting compatibility evidence.
+- `OSI-COMPAT-015`: A party SHALL classify an unknown mandatory field as incompatible for the declared profile.
+- `OSI-COMPAT-016`: A compatibility record SHALL remain invalid after a relevant interface-record revision changes.
+- `OSI-COMPAT-017`: A receiver SHALL reject a shared-value interpretation that differs in unit or measurement basis.
+- `OSI-COMPAT-018`: A negotiation SHALL compare validity intervals for shared values when validity affects operation semantics.
+- `OSI-COMPAT-019`: A party SHALL document the controlled fallback used when a negotiated profile variant is unavailable.
+- `OSI-COMPAT-020`: A compatibility implementation SHALL expose the deterministic result for an identical pair of declarations.
+- `OSI-COMPAT-021`: A party SHALL invalidate a negotiated capability set after a session-closing or profile-changing event.
+- `OSI-COMPAT-022`: A receiver SHALL inhibit state-changing operations until all capability disagreements are resolved.
+- `OSI-COMPAT-023`: A negotiation SHALL reject an ambiguous profile revision that cannot be resolved to one controlled record.
+- `OSI-COMPAT-024`: A compatibility result SHALL identify whether a shared value differs because of document revision or semantic value.
+- `OSI-COMPAT-025`: A party SHALL preserve profile dependencies in the compatibility record even after a profile is selected.
+- `OSI-COMPAT-026`: A negotiation SHALL reject a combined profile declaration containing an unresolved profile dependency.
+- `OSI-COMPAT-027`: A compatibility implementation SHALL verify that a fallback profile satisfies every required feature used by the operation.
+- `OSI-COMPAT-028`: A receiver SHALL return a compatibility result that distinguishes rejection from a temporary unavailable capability.
+- `OSI-COMPAT-029`: A party SHALL bind accepted negotiation evidence to the active session identifier.
+- `OSI-COMPAT-030`: A compatibility implementation SHALL detect a change to the interface record after negotiation and invalidate the session capability set.
+- `OSI-COMPAT-031`: A negotiation SHALL include an immutable reference to the authority record for each shared extension.
+- `OSI-COMPAT-032`: A party SHALL reject negotiation if edition equality is required and the editions differ.
+- `OSI-COMPAT-033`: A compatibility record SHALL expose all common profiles and all explicitly rejected profiles.
+- `OSI-COMPAT-034`: A receiver SHALL compare the remote and local profile revisions before accepting a state-changing command.
+- `OSI-COMPAT-035`: A negotiation SHALL preserve evidence that each participant supplied the required edition and record revisions.
+- `OSI-COMPAT-036`: A compatibility implementation SHALL prevent a capability fallback from redefining a mandatory OSI field or state.
+- `OSI-COMPAT-037`: A party SHALL record a reviewer authority for a manually resolved compatibility disagreement.
+- `OSI-COMPAT-038`: A compatibility result SHALL remain reproducible from the controlled declarations and negotiation procedure revision.
+
+## Verification and Validation
+Applicability profile: `OSI-VV-1`
+- `OSI-VV-019`: A verification procedure SHALL include objective pass criteria for every applicable requirement it addresses.
+- `OSI-VV-020`: A verification result SHALL identify the exact implementation configuration and applicable OSI edition.
+- `OSI-VV-021`: A test record SHALL preserve initial conditions, stimuli, measured outcomes, anomalies, and environment configuration.
+- `OSI-VV-022`: A boundary test SHALL use values derived from the controlled requirement domain rather than arbitrary implementation choices.
+- `OSI-VV-023`: A negative test SHALL demonstrate the required rejection or safe inhibition for each invalid input in scope.
+- `OSI-VV-024`: A test environment SHALL be representative of the interface profile and binding declared by the conformance claim.
+- `OSI-VV-025`: A verification procedure SHALL identify the evidence artifact for each reported pass or fail result.
+- `OSI-VV-026`: A conformance claim SHALL disclose every requirement that is excluded or marked not applicable.
+- `OSI-VV-027`: A regression suite SHALL cover interface requirements affected by a software or configuration change.
+- `OSI-VV-028`: A review finding SHALL remain linked to the requirement and evidence it concerns until disposition is recorded.
+- `OSI-VV-029`: A simulator result SHALL identify model assumptions and the boundary beyond which the result is not applicable.
+- `OSI-VV-030`: A schema validation result SHALL record the schema revision and all input artifacts evaluated by the procedure.
+- `OSI-VV-031`: A registry verification SHALL demonstrate uniqueness for profile, message, fault, and extension identifiers in scope.
+- `OSI-VV-032`: A state-machine test SHALL demonstrate rejection of every undeclared transition selected by the procedure.
+- `OSI-VV-033`: A verification procedure SHALL verify normal and fault behavior for each state-changing interface operation.
+- `OSI-VV-034`: A replay test SHALL demonstrate rejection of a repeated state-changing command under the declared deduplication context.
+- `OSI-VV-035`: A malformed-record test SHALL demonstrate rejection before dispatch or accepted processing.
+- `OSI-VV-036`: A timeout test SHALL demonstrate that the sender and receiver use the declared timeout basis consistently.
+- `OSI-VV-037`: A communication-loss test SHALL demonstrate the required safe-state or inhibited-operation response.
+- `OSI-VV-038`: A conformance statement SHALL identify the review authority and validity boundary of the evidence package.
+- `OSI-VV-039`: A verification record SHALL preserve procedure revision and reviewer identity for independent reproduction.
+- `OSI-VV-040`: A test failure SHALL remain visible until impact analysis and required re-verification are documented.
+- `OSI-VV-041`: A hardware-software integration claim SHALL include evidence for the interface states exercised on each side.
+- `OSI-VV-042`: A verification report SHALL separate observed results from analyst assumptions and inferred conclusions.
+- `OSI-VV-043`: A change-impact analysis SHALL trace affected requirements to the verification procedures that require rerun.
+- `OSI-VV-044`: A repository validation SHALL run controlled schema, registry, traceability, and simulator checks for normative changes.
+- `OSI-VV-045`: A conformance claim SHALL NOT use an internal test result for an interface configuration that differs from the claim.
+- `OSI-VV-046`: A verification artifact SHALL retain the original source data needed to reproduce the reported result.
+- `OSI-VV-047`: A reviewer SHALL verify that the evidence configuration matches the implementation under claim.
+- `OSI-VV-048`: A verification procedure SHALL identify a failed, passed, or inconclusive result for each executed requirement case.
+
+## Lifecycle Assurance
+Applicability profile: `OSI-LIFE-1`
+- `OSI-LIFE-011`: A reusable interface SHALL retain a controlled inspection record for each applicable interface subsystem.
+- `OSI-LIFE-012`: A wear assessment SHALL identify the measured quantity and the controlling acceptance criterion.
+- `OSI-LIFE-013`: A lifecycle implementation SHALL correlate remaining service cycles with measured wear and qualified load history.
+- `OSI-LIFE-014`: A calibration record SHALL link the reference artifact, procedure revision, result, and next due condition.
+- `OSI-LIFE-015`: A maintenance action SHALL identify the responsible authority and the hardware configuration on which it was performed.
+- `OSI-LIFE-016`: A contamination recovery SHALL record the assessment, treatment, post-treatment verification, and residual uncertainty.
+- `OSI-LIFE-017`: A non-conforming interface component SHALL remain excluded from affected servicing operations until disposition is approved.
+- `OSI-LIFE-018`: A lifetime limit SHALL remain enforced independently of mission application software state.
+- `OSI-LIFE-019`: A lifecycle implementation SHALL record each interface retirement disposition and final hardware state.
+- `OSI-LIFE-020`: A reusable interface SHALL prevent an untraceable hardware configuration from being declared reusable.
+- `OSI-LIFE-021`: A servicing action SHALL trigger regression verification for every affected interface requirement.
+- `OSI-LIFE-022`: A lifecycle record SHALL preserve calibration environment and measurement uncertainty evidence.
+- `OSI-LIFE-023`: A wear limit SHALL identify the independent indication used when a safety-critical limit is approached.
+- `OSI-LIFE-024`: A decommissioned interface SHALL prevent inadvertent reuse through a controlled hardware or configuration disposition.
+- `OSI-LIFE-025`: A lifecycle implementation SHALL expose the next inspection or calibration trigger in controlled evidence.
+- `OSI-LIFE-026`: A maintenance record SHALL remain correlated to the interface serial or configuration identity throughout repair.
+- `OSI-LIFE-027`: A contamination assessment SHALL remain unresolved when post-treatment verification cannot establish the controlling criterion.
+- `OSI-LIFE-028`: A lifecycle implementation SHALL retain evidence of changes to remaining service cycles after each qualified load event.
+- `OSI-LIFE-029`: A replacement component SHALL be traceable to the approved configuration before it enters service.
+- `OSI-LIFE-030`: A lifecycle release SHALL identify interfaces whose remaining life is insufficient for the declared mission phase.
+- `OSI-LIFE-031`: A controlled inspection SHALL include the measurement method and objective result for each applicable wear domain.
+- `OSI-LIFE-032`: A calibration expiration SHALL inhibit affected measurements until a valid calibration status is restored.
+- `OSI-LIFE-033`: A lifecycle implementation SHALL preserve the reason and authority for each retirement decision.
+- `OSI-LIFE-034`: A maintenance authority SHALL verify that all regression evidence is complete before release to operation.
+- `OSI-LIFE-035`: A lifecycle record SHALL remain available for the mission and regulatory retention period applicable to the claim.
+- `OSI-LIFE-036`: A hardware configuration change SHALL trigger reassessment of the affected lifecycle evidence.
+- `OSI-LIFE-037`: A residual contamination uncertainty SHALL be included in the interface fitness decision.
+- `OSI-LIFE-038`: A lifecycle implementation SHALL prevent missing service-history evidence from supporting a full-life declaration.
+- `OSI-LIFE-039`: A post-maintenance interface state SHALL identify the verified configuration and remaining qualification status.
+- `OSI-LIFE-040`: A lifecycle implementation SHALL preserve the relationship between each inspection and the interface configuration inspected.

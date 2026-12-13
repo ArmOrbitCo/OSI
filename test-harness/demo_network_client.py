@@ -84,7 +84,7 @@ def run(args: argparse.Namespace) -> dict:
                 )
 
             hello = {
-                "osi_version": "0.9.0",
+                "osi_version": "0.10.0",
                 "profile": "OSI-SW-1",
                 "message_id": "interop-python-hello",
                 "timestamp": utc_now(),
@@ -98,7 +98,7 @@ def run(args: argparse.Namespace) -> dict:
                     "vehicle_id": "client-01",
                     "endpoint_id": "service",
                     "profiles": PROFILES,
-                    "implementation_id": "osi-python-network-reference-0.9.0",
+                    "implementation_id": "osi-python-network-reference-0.10.0",
                     "maximum_record_body": 65536,
                 },
             }
@@ -128,7 +128,7 @@ def run(args: argparse.Namespace) -> dict:
             decoder = FrameDecoder(max_body=negotiated_limit)
 
             state_request = {
-                "osi_version": "0.9.0",
+                "osi_version": "0.10.0",
                 "profile": "OSI-SW-1",
                 "message_id": "interop-python-state-request",
                 "timestamp": utc_now(),

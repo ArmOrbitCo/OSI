@@ -39,6 +39,8 @@ Edition 0.9.0 additionally provides:
   cases with expected outcomes and normative requirement traceability.
 - `osi-requirement-coverage.schema.json` — the generated test-to-requirement
   mapping inventory; it deliberately does not encode verification claims.
+- `osi-verification-procedure-catalog.schema.json` — requirement-linked
+  planning outlines, explicitly marked as unexecuted and not evidence.
 - `osi-interface-control-record.schema.json` — controlled interface record
   shape, profile-specific section requirements, and structured quantitative
   limits. Run `validate_icd.py` to also check dependency closure, edition

@@ -1,7 +1,7 @@
 # Interface Security
 
 **Part:** OSI-SEC-1
-**Edition:** 0.9.0
+**Edition:** 0.10.0
 **Status:** Draft
 
 ## 1. Purpose and Boundary

@@ -1,6 +1,6 @@
 {
   "profile": "OSI-GRP-1",
-  "osi_edition": "0.9.0",
+  "osi_edition": "0.10.0",
   "family_id": "armorbitco/osi-grapple-family-a",
   "revision": "A",
   "role": "TARGET_FIXTURE",
