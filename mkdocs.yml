@@ -130,6 +130,7 @@ nav:
       - Hardened Security: specification/security/hardened-profile.md
   - Verification:
       - Verification and Validation: specification/verification/README.md
+      - Requirement Coverage: specification/verification/coverage.md
       - Test Harness: test-harness/README.md
       - Demo Simulation: test-harness/DEMO_SIMULATION.md
       - Network Interoperability: test-harness/NETWORK_INTEROP.md

@@ -8,6 +8,9 @@ This is the controlled index for normative requirement identifiers and their pri
 The machine-readable index at
 [`requirements-registry.json`](requirements-registry.json) is generated from
 the clauses and matrix below. CI verifies that it remains synchronized.
+The separate [requirement coverage report](verification/coverage.md) shows
+which registered vectors and network test cases map to each requirement; it
+does not claim that a requirement has been verified.
 
 ## General Requirements
 

@@ -24,6 +24,8 @@ jobs:
         env:
           OSI_INTEROP_REPORT_PATH: /tmp/osi-interoperability-self-test.json
       - run: python test-harness/build_requirement_registry.py --check
+      - run: python test-harness/build_requirement_coverage.py --check
+      - run: python test-harness/validate_osi.py --schema schemas/osi-requirement-coverage.schema.json specification/requirement-coverage.json
       - run: python test-harness/validate_osi.py --schema schemas/osi-core-manifest.schema.json examples/osi-core-manifest.json
       - run: python test-harness/validate_icd.py examples/osi-interface-control-record.json
       - run: python test-harness/validate_osi.py --schema schemas/osi-message.schema.json examples/osi-hello.json

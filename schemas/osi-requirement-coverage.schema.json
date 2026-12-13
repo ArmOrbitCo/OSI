@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://armorbitco.github.io/OSI/schemas/osi-requirement-coverage.schema.json",
+  "title": "OSI Requirement-to-Test Traceability Coverage",
+  "type": "object",
+  "required": ["$schema", "osi_edition", "coverage_note", "summary", "requirements"],
+  "properties": {
+    "$schema": {"const": "https://json-schema.org/draft/2020-12/schema"},
+    "osi_edition": {"const": "0.9.0"},
+    "coverage_note": {"type": "string", "minLength": 1},
+    "summary": {
+      "type": "object",
+      "required": [
+        "total_requirements",
+        "mapped_to_conformance_vectors",
+        "mapped_to_network_cases",
+        "mapped_to_any_registered_case",
+        "no_registered_case_mapped"
+      ],
+      "properties": {
+        "total_requirements": {"type": "integer", "minimum": 1},
+        "mapped_to_conformance_vectors": {"type": "integer", "minimum": 0},
+        "mapped_to_network_cases": {"type": "integer", "minimum": 0},
+        "mapped_to_any_registered_case": {"type": "integer", "minimum": 0},
+        "no_registered_case_mapped": {"type": "integer", "minimum": 0}
+      },
+      "additionalProperties": false
+    },
+    "requirements": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "statement",
+          "source",
+          "line",
+          "primary_verification_method",
+          "supplementary_verification_methods",
+          "conformance_vector_ids",
+          "network_interoperability_case_ids",
+          "mapping_status"
+        ],
+        "properties": {
+          "id": {"type": "string", "pattern": "^OSI-[A-Z]+-[0-9]{3}$"},
+          "statement": {"type": "string", "minLength": 1},
+          "source": {"type": "string", "pattern": "^specification/.+\\.md$"},
+          "line": {"type": "integer", "minimum": 1},
+          "primary_verification_method": {"enum": ["I", "A", "D", "T"]},
+          "supplementary_verification_methods": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {"enum": ["I", "A", "D", "T"]}
+          },
+          "conformance_vector_ids": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {"type": "string", "pattern": "^OSI-CV-[0-9]{3,}$"}
+          },
+          "network_interoperability_case_ids": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]{2,63}$"}
+          },
+          "mapping_status": {"enum": ["MAPPED", "NO_CASE_MAPPED"]}
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

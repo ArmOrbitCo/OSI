@@ -37,6 +37,8 @@ Edition 0.9.0 additionally provides:
   does not claim independent conformance.
 - `osi-network-interoperability-cases.schema.json` — versioned network test
   cases with expected outcomes and normative requirement traceability.
+- `osi-requirement-coverage.schema.json` — the generated test-to-requirement
+  mapping inventory; it deliberately does not encode verification claims.
 - `osi-interface-control-record.schema.json` — controlled interface record
   shape, profile-specific section requirements, and structured quantitative
   limits. Run `validate_icd.py` to also check dependency closure, edition

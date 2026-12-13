@@ -19,6 +19,7 @@ python test-harness/demo_simulator.py nominal-grapple-service \
 python test-harness/render_simulation.py /tmp/osi-demo.json \
   --output /tmp/osi-demo.html
 python test-harness/build_requirement_registry.py --check
+python test-harness/build_requirement_coverage.py --check
 python test-harness/reference_simulator.py grapple-service-release
 ```
 
@@ -43,6 +44,8 @@ python test-harness/reference_simulator.py grapple-service-release
   Go peers for a loopback TCP/TLS interoperability demonstration.
 - `build_requirement_registry.py`: generates or checks the machine-readable
   requirement traceability index.
+- `build_requirement_coverage.py`: reports which current test cases map to
+  each requirement without treating a mapping as verification evidence.
 - `network-interoperability-cases.json`: reusable TCP/TLS test cases with
   expected outcomes mapped to binding requirements.
 - `demo-scenarios.json`: editable, schema-validated scenario suite.

@@ -67,7 +67,10 @@ jobs:
           retention-days: 14
 
       - name: Verify machine-readable requirement registry
-        run: python test-harness/build_requirement_registry.py --check
+        run: |
+          python test-harness/build_requirement_registry.py --check
+          python test-harness/build_requirement_coverage.py --check
+          python test-harness/validate_osi.py --schema schemas/osi-requirement-coverage.schema.json specification/requirement-coverage.json
 
       - name: Validate command acknowledgement example
         run: python test-harness/validate_osi.py --schema schemas/osi-command-ack.schema.json examples/osi-command-ack.json
