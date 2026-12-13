@@ -204,7 +204,9 @@ OSI is under active development. Draft requirements and example records are not 
 
 OSI is intended to be developed as an open technical standard. Contributions from spacecraft manufacturers, orbital servicing providers, robotics developers, aerospace engineers, and research institutions are welcome.
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for the contribution process and review expectations.
+- [Contributing Guide](CONTRIBUTING.md)
+- [Authors](AUTHORS.md)
+- [Maintainers and governance status](MAINTAINERS.md)
 
 ## Licensing
 
