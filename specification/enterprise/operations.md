@@ -2,7 +2,7 @@
 
 **Part:** OSI-ENTERPRISE-1
 
-**Edition:** 0.8.0 Draft
+**Edition:** 0.9.0 Draft
 
 ## Scope
 
@@ -23,7 +23,7 @@ document, and support OSI implementations.
   configuration identity, profile revisions, and credential continuity.
 - `OSI-ENT-006`: Training materials SHALL identify normative obligations,
   mission-specific values, prohibited assumptions, and maintenance responsibilities.
-- `OSI-ENT-007`: Liability boundaries SHALL be documented contractually and shall
+- `OSI-ENT-007`: Liability boundaries SHALL be documented contractually and SHALL
   not be represented as an OSI safety guarantee.
 - `OSI-ENT-008`: Operational dashboards SHALL expose profile status, interface
   faults, trust state, lifecycle status, software revision, and evidence health.

@@ -1,5 +1,5 @@
 {
-  "osi_edition": "0.8.0",
+  "osi_edition": "0.9.0",
   "commands": [
     {"operation":"REQUEST_READY","authority":"mission/authorized_operator","idempotency":"IDEMPOTENT","allowed_source_states":["IDENTIFIED","READY"],"target_state":"READY","completion":"All readiness indications agree","timeout_ms":10000,"failure_response":"FAULT","cancellation":"BEFORE_EXECUTION","cancellation_disposition":"Remain in the prior non-active state","deduplication_window_ms":300000,"retry_policy":"REUSE_REQUEST_ID","payload_schema":{"type":"object","required":["request_id","expected_state"],"properties":{"request_id":{"type":"string"},"expected_state":{"enum":["IDENTIFIED","READY"]}}}},
     {"operation":"BEGIN_CAPTURE","authority":"mission/capture_authority","idempotency":"CONFLICT_RESPONSE","allowed_source_states":["READY"],"target_state":"ACTIVE","completion":"Independent capture indicators confirm mate","timeout_ms":30000,"failure_response":"RETREAT","cancellation":"NONE","cancellation_disposition":"NOT_APPLICABLE","deduplication_window_ms":300000,"retry_policy":"REUSE_REQUEST_ID","payload_schema":{"type":"object","required":["request_id","capture_profile"],"properties":{"request_id":{"type":"string"},"capture_profile":{"type":"string"}}}},

@@ -4,6 +4,8 @@ on:
   pull_request:
     paths:
       - "**/*.md"
+      - "VERSION"
+      - "specification/VERSION"
       - "mkdocs.yml"
       - "docs/**"
       - "examples/**"
@@ -37,6 +39,10 @@ jobs:
             requirements-docs.txt
             test-harness/requirements.txt
 
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.23.x"
+
       - name: Install documentation and validation dependencies
         run: |
           python -m pip install --upgrade pip
@@ -45,6 +51,23 @@ jobs:
 
       - name: Run specification tests
         run: python -m unittest discover -s test-harness/tests -v
+        env:
+          OSI_INTEROP_REPORT_PATH: /tmp/osi-interoperability-self-test.json
+
+      - name: Test Go reference server
+        run: go test ./...
+        working-directory: test-harness/reference/go-server
+
+      - name: Upload reference interoperability self-test report
+        uses: actions/upload-artifact@v4
+        with:
+          name: osi-interoperability-self-test
+          path: /tmp/osi-interoperability-self-test.json
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Verify machine-readable requirement registry
+        run: python test-harness/build_requirement_registry.py --check
 
       - name: Validate command acknowledgement example
         run: python test-harness/validate_osi.py --schema schemas/osi-command-ack.schema.json examples/osi-command-ack.json
@@ -77,7 +100,7 @@ jobs:
       - name: Create specification release archive
         run: |
           mkdir -p site/artifacts
-          tar -czf site/artifacts/OSI-specification-0.8.0.tar.gz \
+          tar -czf site/artifacts/OSI-specification-0.9.0.tar.gz \
             CHANGELOG.md \
             CONTRIBUTING.md \
             GOVERNANCE.md \

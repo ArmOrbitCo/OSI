@@ -1,7 +1,7 @@
 # Time, Ordering, and Deadlines
 
 **Part:** OSI-TIME-1
-**Edition:** 0.8.0
+**Edition:** 0.9.0
 **Status:** Draft
 
 ## 1. Purpose and Boundary

@@ -1,5 +1,5 @@
 {
-  "osi_edition": "0.8.0",
+  "osi_edition": "0.9.0",
   "vectors": [
     {"id":"OSI-CV-001","profile":"OSI-SW-1","kind":"positive","initial_state":"IDENTIFIED","stimulus":{"action":"transition","machine":"software_interface","event":"PRECONDITIONS_VALID"},"expected_state":"READY","expected_result":"COMPLETED","requirement_ids":["OSI-SW-017"]},
     {"id":"OSI-CV-002","profile":"OSI-SW-1","kind":"negative","initial_state":"UNKNOWN","stimulus":{"action":"reject_condition","condition":"state_not_ready_for_command","operation":"REQUEST_READY"},"expected_state":"UNKNOWN","expected_result":"REJECTED","requirement_ids":["OSI-SW-001","OSI-SW-017"]},

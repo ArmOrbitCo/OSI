@@ -18,6 +18,7 @@ python test-harness/demo_simulator.py nominal-grapple-service \
   --output /tmp/osi-demo.json
 python test-harness/render_simulation.py /tmp/osi-demo.json \
   --output /tmp/osi-demo.html
+python test-harness/build_requirement_registry.py --check
 python test-harness/reference_simulator.py grapple-service-release
 ```
 
@@ -38,12 +39,16 @@ python test-harness/reference_simulator.py grapple-service-release
   states, command retries, response loss, cancellation, synthetic telemetry,
   and fault scenarios.
 - `render_simulation.py`: renders simulation reports as standalone HTML.
+- `demo_network_client.py` and `reference/go-server/`: independent Python and
+  Go peers for a loopback TCP/TLS interoperability demonstration.
+- `build_requirement_registry.py`: generates or checks the machine-readable
+  requirement traceability index.
 - `demo-scenarios.json`: editable, schema-validated scenario suite.
 - `examples/reference-integration/`: indexed sample manifest, ICD, exchange
   trace, vector results, and verification recipe.
 - `command_transactions.py`: deterministic request deduplication, expiry,
   cancellation, and lifecycle behavior for command conformance tests.
-- Enterprise 0.8.0 validation includes conformance certificates and signed
+- Enterprise 0.9.0 validation includes conformance certificates and signed
   release manifests.
 
 The simulator does not implement GNC, a network listener, real hardware interfaces, or operational safety interlocks. Its traces are test artifacts only.
@@ -55,3 +60,8 @@ qualification evidence.
 
 The [Demo Simulation Guide](DEMO_SIMULATION.md) describes the included
 scenarios, report format, and safe extension points.
+
+The [Network Interoperability Guide](NETWORK_INTEROP.md) describes the
+cross-language reference pair and the reproducible implementation-trial
+procedure. Run `python test-harness/tests/test_osi.py NetworkInteropTests` to
+exercise the mutual-TLS peer exchange when Go and OpenSSL are installed.

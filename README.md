@@ -12,7 +12,7 @@ Defining how spacecraft are designed to be serviced, inspected, maintained, and 
 <img src="https://img.shields.io/badge/Status-Under%20Development-orange?style=flat-square" alt="Status"/>
 <img src="https://img.shields.io/badge/Domain-Space%20Servicing-34495e?style=flat-square" alt="Domain"/>
 <img src="https://img.shields.io/badge/Standard-Open-2ea44f?style=flat-square" alt="Open Standard"/>
-<img src="https://img.shields.io/badge/Version-0.8.0-blue?style=flat-square" alt="Version"/>
+<img src="https://img.shields.io/badge/Version-0.9.0-blue?style=flat-square" alt="Version"/>
 </p>
 
 </div>
@@ -23,7 +23,11 @@ The Open Servicing Interface (OSI) is an open, modular interface standard for co
 
 OSI establishes common interface contracts between servicing clients and compatible spacecraft, reducing integration complexity and enabling interoperability across orbital servicing systems.
 
-The standard defines the physical connections, electrical requirements, software protocols, and verification procedures necessary to build compatible servicing infrastructure.
+OSI is a specification, not a flight-ready product: its normative text defines
+the interface contracts, while schemas, conformance tests, and reference peers
+help implementers interpret and verify them. The included network peer and
+simulator are development examples only; neither controls hardware nor provides
+mission authorization or qualification evidence.
 
 **The objective is simple:** make spacecraft servicing interoperable by design.
 
@@ -63,6 +67,7 @@ OSI defines interoperable technical profiles and controlled specification docume
 - [Implementer Guide](specification/implementer-guide.md)
 - [Specification Control](specification/control.md)
 - [Requirement Verification Matrix](specification/requirements.md)
+- [Machine-Readable Requirement Registry](specification/requirements-registry.json)
 - [Integrated Core Profile](specification/core-profile.md)
 - [Scalable Grapple Interface](specification/grapple/README.md)
 - [Mechanical Interface](specification/mechanical/README.md)
@@ -74,6 +79,7 @@ OSI defines interoperable technical profiles and controlled specification docume
 - [Software Interface](specification/software/README.md)
 - [Command Lifecycle and Retry Semantics](specification/software/command-lifecycle.md)
 - [Reference Integration Package](examples/reference-integration/README.md)
+- [Cross-Language Network Interoperability Demo](test-harness/NETWORK_INTEROP.md)
 - [Identity and Capability Discovery](specification/identity/README.md)
 - [Data and Telemetry](specification/data/README.md)
 - [Time, Ordering, and Deadlines](specification/time/README.md)
@@ -194,7 +200,7 @@ osi/
 
 | Component | Status |
 |---|---|
-| Specification Edition | 0.8.0 Enterprise Readiness Draft |
+| Specification Edition | 0.9.0 Enterprise Readiness Draft |
 | Mechanical / Electrical / Operations Profiles | Draft |
 | Software Profile | Draft |
 | Verification and Validation | Draft |

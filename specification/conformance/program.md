@@ -2,7 +2,7 @@
 
 **Part:** OSI-CONF-1
 
-**Edition:** 0.8.0 Draft
+**Edition:** 0.9.0 Draft
 
 ## Scope
 
@@ -39,8 +39,8 @@ It SHALL NOT claim vehicle safety, mission approval, or regulatory compliance.
 - `OSI-CONF-008`: A certification body SHALL revoke or suspend claims for
   evidence failure, configuration change, policy violation, or compromised trust.
 - `OSI-CONF-009`: Public certificate records SHALL include status and revocation
-  reason; private evidence may remain under access control.
-- `OSI-CONF-010`: Conformance marks SHALL not be transferred to a different
+  reason; private evidence MAY remain under access control.
+- `OSI-CONF-010`: Conformance marks SHALL NOT be transferred to a different
   implementation or configuration.
 - `OSI-CONF-011`: Interoperability claims SHALL identify each peer implementation,
   configuration, vector set, and observed outcome.

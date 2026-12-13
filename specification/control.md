@@ -2,7 +2,7 @@
 
 **Applies to:** OSI specification parts
 
-**Edition:** 0.8.0
+**Edition:** 0.9.0
 **Status:** Draft
 
 ## 1. Authority and Applicability
@@ -40,7 +40,7 @@ Each requirement SHALL have one primary verification method and MAY have supplem
 
 Test procedures SHALL state configuration, preconditions, steps, expected results, and evidence to retain.
 
-The [Requirement Verification Matrix](requirements.md) is the authoritative index of requirement identifiers, primary methods, and supplementary methods. A requirement without an assigned primary method is incomplete and SHALL NOT be used to claim conformance.
+The [Requirement Verification Matrix](requirements.md) is the authoritative index of requirement identifiers, primary methods, and supplementary methods. The generated [machine-readable requirement registry](requirements-registry.json) SHALL remain synchronized with the normative clauses and matrix. A requirement without an assigned primary method is incomplete and SHALL NOT be used to claim conformance.
 
 ## 4. Document Classes and Precedence
 

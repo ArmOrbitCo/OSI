@@ -1,7 +1,7 @@
 {
-  "osi_edition": "0.8.0",
+  "osi_edition": "0.9.0",
   "implementation": "example-reference-client",
-  "configuration_id": "reference-build-0.8.0",
+  "configuration_id": "reference-build-0.9.0",
   "profile": "OSI-ID-1",
   "requirement_results": [
     {

@@ -2,7 +2,7 @@
 
 **Part:** OSI-SRV-REFUEL-1
 
-**Edition:** 0.8.0
+**Edition:** 0.9.0
 **Status:** Draft
 
 ## Scope
@@ -11,7 +11,7 @@ This profile defines controlled fluid or propellant transfer interfaces. It does
 
 ## Mandatory Requirements
 
-- `OSI-REFUEL-001`: Fluid identity, composition, contamination limits, and allowable temperature/pressure shall be declared in a controlled ICD.
+- `OSI-REFUEL-001`: Fluid identity, composition, contamination limits, and allowable temperature/pressure SHALL be declared in a controlled ICD.
 - `OSI-REFUEL-002`: The system SHALL establish positive mate, isolation, leakage-path, and deenergized states before transfer is enabled.
 - `OSI-REFUEL-003`: Transfer authorization SHALL identify commanding role, source, destination, maximum quantity, maximum rate, timeout, and stop condition.
 - `OSI-REFUEL-004`: Quantity accounting SHALL include source, delivered, residual, uncertainty, and anomaly state.

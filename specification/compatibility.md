@@ -2,7 +2,7 @@
 
 **Part:** OSI-COMPAT-1
 
-**Edition:** 0.8.0
+**Edition:** 0.9.0
 **Status:** Draft
 
 ## 1. Scope

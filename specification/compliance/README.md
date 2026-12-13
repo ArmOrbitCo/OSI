@@ -2,7 +2,7 @@
 
 **Part:** OSI-COMPLY-1
 
-**Edition:** 0.8.0 Draft
+**Edition:** 0.9.0 Draft
 
 ## Scope
 
@@ -18,7 +18,7 @@ provide legal advice or determine compliance.
   SHALL be checked against applicable export and access restrictions.
 - `OSI-COMPLY-003`: Personal or sensitive data SHALL have purpose, ownership,
   classification, access, minimization, localization, and retention controls.
-- `OSI-COMPLY-004`: Security logs SHALL not collect credentials or reusable
+- `OSI-COMPLY-004`: Security logs SHALL NOT collect credentials or reusable
   authenticators and SHALL meet agreed retention and access policies.
 - `OSI-COMPLY-005`: Public and enterprise documentation SHALL provide accessible
   text alternatives, structure, and machine-readable formats where applicable.

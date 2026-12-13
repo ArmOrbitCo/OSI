@@ -2,7 +2,7 @@
 
 **Part:** OSI-LIFE-1
 
-**Edition:** 0.8.0
+**Edition:** 0.9.0
 **Status:** Draft
 
 ## 1. Scope
@@ -19,7 +19,7 @@ This part defines lifecycle controls for reusable servicing interfaces, includin
 - `OSI-LIFE-006`: Interface maintenance SHALL be authorized, serialized, traceable to hardware configuration, and followed by regression verification.
 - `OSI-LIFE-007`: A non-conforming or untraceable interface component SHALL inhibit affected servicing operations.
 - `OSI-LIFE-008`: Retention of lifecycle evidence SHALL meet mission and applicable regulation requirements; OSI SHALL NOT set a universal retention period.
-- `OSI-LIFE-009`: A declared lifetime limit SHALL be enforced independently of mission software and shall use at least one independent indication where a safety-critical limit is approached.
+- `OSI-LIFE-009`: A declared lifetime limit SHALL be enforced independently of mission software and SHALL use at least one independent indication where a safety-critical limit is approached.
 - `OSI-LIFE-010`: Interface retirement SHALL prevent inadvertent reuse and record the reason, disposition, responsible authority, and final hardware state.
 
 ## 3. Lifecycle Record
@@ -27,7 +27,7 @@ This part defines lifecycle controls for reusable servicing interfaces, includin
 ```yaml
 osi_lifecycle:
   profile: "OSI-LIFE-1"
-  osi_edition: "0.8.0"
+  osi_edition: "0.9.0"
   inspection_plan: "controlled-document-reference"
   wear_limits: "controlled-document-reference"
   calibration_status: "controlled-document-reference"

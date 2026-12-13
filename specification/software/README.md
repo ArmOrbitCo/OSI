@@ -2,7 +2,7 @@
 
 **Part:** OSI-SW-1
 
-**Edition:** 0.8.0
+**Edition:** 0.9.0
 **Status:** Draft
 
 ## 1. Scope
@@ -87,7 +87,7 @@ UNKNOWN -> DISCOVERING -> INCOMPATIBLE
 - `OSI-SW-022`: Receivers SHALL detect and reject replayed commands using authenticated session context, sequence state, or an equivalent documented mechanism.
 - `OSI-SW-023`: Timestamp interpretation, clock source, accuracy, validity interval, and behavior when time quality is insufficient SHALL be defined by the binding.
 - `OSI-SW-024`: Endpoint identifiers, message types, fault codes, extensions, and profile negotiation values SHALL use controlled registries or be explicitly scoped to a bilateral ICD.
-- `OSI-SW-025`: The envelope SHALL support an optional `extensions` object whose keys are authority-scoped identifiers and whose values contain a `critical` flag and an extension `value`.
+- `OSI-SW-025`: The envelope SHALL support an OPTIONAL `extensions` object whose keys are authority-scoped identifiers and whose values contain a `critical` flag and an extension `value`.
 - `OSI-SW-026`: A receiver SHALL ignore an unknown non-critical extension and reject an unknown critical extension before processing the message's operation.
 - `OSI-SW-027`: Command processing SHALL implement the transaction lifecycle and retry rules in [Command Lifecycle](command-lifecycle.md).
 - `OSI-SW-028`: `COMMAND_CANCEL` SHALL refer to an existing `request_id` and SHALL be authorized against the current interface state.
@@ -104,7 +104,7 @@ The following is illustrative only; actual field encoding and authentication are
 
 ```json
 {
-  "osi_version": "0.8.0",
+  "osi_version": "0.9.0",
   "profile": "OSI-SW-1",
   "message_id": "example-message-42",
   "timestamp": "2026-12-12T18:38:01Z",

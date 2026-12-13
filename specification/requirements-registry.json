@@ -1,0 +1,4592 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "osi_edition": "0.9.0",
+  "source": "Generated from specification requirement clauses and verification matrix.",
+  "requirements": [
+    {
+      "id": "OSI-ASSURE-001",
+      "source": "specification/assurance/enterprise.md",
+      "line": 14,
+      "statement": "A safety-critical implementation SHALL publish a documented software/hardware safety classification and assurance argument.",
+      "part": "Enterprise Assurance",
+      "part_path": "specification/assurance/enterprise.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": [
+        "A"
+      ]
+    },
+    {
+      "id": "OSI-ASSURE-002",
+      "source": "specification/assurance/enterprise.md",
+      "line": 16,
+      "statement": "The assurance case SHALL identify hazards, failure modes, controls, evidence, residual risk, assumptions, and independent review.",
+      "part": "Enterprise Assurance",
+      "part_path": "specification/assurance/enterprise.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": [
+        "A"
+      ]
+    },
+    {
+      "id": "OSI-ASSURE-003",
+      "source": "specification/assurance/enterprise.md",
+      "line": 18,
+      "statement": "Software SHALL have reproducible build instructions and configuration identity, including compiler/toolchain provenance where relevant.",
+      "part": "Enterprise Assurance",
+      "part_path": "specification/assurance/enterprise.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": [
+        "T"
+      ]
+    },
+    {
+      "id": "OSI-ASSURE-004",
+      "source": "specification/assurance/enterprise.md",
+      "line": 20,
+      "statement": "Releases SHALL publish an SBOM in CycloneDX or SPDX format.",
+      "part": "Enterprise Assurance",
+      "part_path": "specification/assurance/enterprise.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": [
+        "T"
+      ]
+    },
+    {
+      "id": "OSI-ASSURE-005",
+      "source": "specification/assurance/enterprise.md",
+      "line": 21,
+      "statement": "Supply-chain provenance SHALL identify source commit, build system, builder identity, materials, attestation, and artifact digest.",
+      "part": "Enterprise Assurance",
+      "part_path": "specification/assurance/enterprise.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": [
+        "T"
+      ]
+    },
+    {
+      "id": "OSI-ASSURE-006",
+      "source": "specification/assurance/enterprise.md",
+      "line": 23,
+      "statement": "Release artifacts SHALL be cryptographically signed and verifiable against a published trust policy.",
+      "part": "Enterprise Assurance",
+      "part_path": "specification/assurance/enterprise.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": [
+        "T"
+      ]
+    },
+    {
+      "id": "OSI-ASSURE-007",
+      "source": "specification/assurance/enterprise.md",
+      "line": 25,
+      "statement": "Dependencies SHALL be inventoried, vulnerability-scanned, pinned or cryptographically resolved, and reviewed for policy exceptions.",
+      "part": "Enterprise Assurance",
+      "part_path": "specification/assurance/enterprise.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": [
+        "T"
+      ]
+    },
+    {
+      "id": "OSI-ASSURE-008",
+      "source": "specification/assurance/enterprise.md",
+      "line": 27,
+      "statement": "Threat modeling SHALL cover spoofing, tampering, repudiation, information disclosure, denial of service, and elevation of privilege.",
+      "part": "Enterprise Assurance",
+      "part_path": "specification/assurance/enterprise.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": [
+        "A"
+      ]
+    },
+    {
+      "id": "OSI-ASSURE-009",
+      "source": "specification/assurance/enterprise.md",
+      "line": 29,
+      "statement": "Security findings SHALL be triaged, assigned, tested, remediated or accepted with authority and due date, and publicly disclosed according to an advisory policy.",
+      "part": "Enterprise Assurance",
+      "part_path": "specification/assurance/enterprise.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": [
+        "T"
+      ]
+    },
+    {
+      "id": "OSI-ASSURE-010",
+      "source": "specification/assurance/enterprise.md",
+      "line": 32,
+      "statement": "Independent audit evidence SHALL identify scope, team, methodology, findings, exceptions, retest, and approver.",
+      "part": "Enterprise Assurance",
+      "part_path": "specification/assurance/enterprise.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": [
+        "A"
+      ]
+    },
+    {
+      "id": "OSI-ASSURE-011",
+      "source": "specification/assurance/enterprise.md",
+      "line": 34,
+      "statement": "A critical security or safety change SHALL trigger impact analysis and full applicable regression verification.",
+      "part": "Enterprise Assurance",
+      "part_path": "specification/assurance/enterprise.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": [
+        "T"
+      ]
+    },
+    {
+      "id": "OSI-ASSURE-012",
+      "source": "specification/assurance/enterprise.md",
+      "line": 36,
+      "statement": "Audit records SHALL resist unauthorized modification and retain source, time, author, reviewer, outcome, and evidence references.",
+      "part": "Enterprise Assurance",
+      "part_path": "specification/assurance/enterprise.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": [
+        "T"
+      ]
+    },
+    {
+      "id": "OSI-CMD-001",
+      "source": "specification/software/command-lifecycle.md",
+      "line": 49,
+      "statement": "Each state-changing transaction SHALL have a `request_id` unique within the receiver's declared deduplication-retention window.",
+      "part": "Command Lifecycle",
+      "part_path": "specification/software/command-lifecycle.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": [
+        "T"
+      ]
+    },
+    {
+      "id": "OSI-CMD-002",
+      "source": "specification/software/command-lifecycle.md",
+      "line": 51,
+      "statement": "A retry SHALL use the original `request_id` and identical canonical command content; a retry SHALL NOT be interpreted as a new actuation.",
+      "part": "Command Lifecycle",
+      "part_path": "specification/software/command-lifecycle.md",
+      "primary_verification_method": "T",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-CMD-003",
+      "source": "specification/software/command-lifecycle.md",
+      "line": 53,
+      "statement": "A receiver SHALL return the retained transaction status when the same request identifier and canonical command content are received again.",
+      "part": "Command Lifecycle",
+      "part_path": "specification/software/command-lifecycle.md",
+      "primary_verification_method": "T",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-CMD-004",
+      "source": "specification/software/command-lifecycle.md",
+      "line": 55,
+      "statement": "A receiver SHALL reject a request identifier reused with different canonical command content without modifying the original transaction.",
+      "part": "Command Lifecycle",
+      "part_path": "specification/software/command-lifecycle.md",
+      "primary_verification_method": "T",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-CMD-005",
+      "source": "specification/software/command-lifecycle.md",
+      "line": 57,
+      "statement": "A receiver SHALL reject an expired command before execution and SHALL report `EXPIRED` distinctly from `REJECTED`.",
+      "part": "Command Lifecycle",
+      "part_path": "specification/software/command-lifecycle.md",
+      "primary_verification_method": "T",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-CMD-006",
+      "source": "specification/software/command-lifecycle.md",
+      "line": 59,
+      "statement": "A command timeout at the sender SHALL NOT imply that the receiver stopped or rolled back execution.",
+      "part": "Command Lifecycle",
+      "part_path": "specification/software/command-lifecycle.md",
+      "primary_verification_method": "T",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-CMD-007",
+      "source": "specification/software/command-lifecycle.md",
+      "line": 61,
+      "statement": "A sender SHALL query or reconcile an ambiguous command outcome before issuing a new request that could cause the same physical effect.",
+      "part": "Command Lifecycle",
+      "part_path": "specification/software/command-lifecycle.md",
+      "primary_verification_method": "T",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-CMD-008",
+      "source": "specification/software/command-lifecycle.md",
+      "line": 63,
+      "statement": "A command definition SHALL declare whether it is cancellable, when cancellation is permitted, and the observable disposition required before returning `CANCELLED`.",
+      "part": "Command Lifecycle",
+      "part_path": "specification/software/command-lifecycle.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": [
+        "T"
+      ]
+    },
+    {
+      "id": "OSI-CMD-009",
+      "source": "specification/software/command-lifecycle.md",
+      "line": 66,
+      "statement": "A cancellation request SHALL identify the original `request_id` and SHALL NOT itself imply that the operation was stopped.",
+      "part": "Command Lifecycle",
+      "part_path": "specification/software/command-lifecycle.md",
+      "primary_verification_method": "T",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-CMD-010",
+      "source": "specification/software/command-lifecycle.md",
+      "line": 68,
+      "statement": "A receiver SHALL report `CANCEL_PENDING` when execution MAY still be active after cancellation is requested.",
+      "part": "Command Lifecycle",
+      "part_path": "specification/software/command-lifecycle.md",
+      "primary_verification_method": "T",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-CMD-011",
+      "source": "specification/software/command-lifecycle.md",
+      "line": 70,
+      "statement": "A receiver SHALL preserve the final transaction outcome and command identity for at least the declared deduplication-retention window.",
+      "part": "Command Lifecycle",
+      "part_path": "specification/software/command-lifecycle.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": [
+        "T"
+      ]
+    },
+    {
+      "id": "OSI-CMD-012",
+      "source": "specification/software/command-lifecycle.md",
+      "line": 72,
+      "statement": "A status query SHALL be read-only and SHALL return `UNKNOWN` rather than infer a successful or failed operation when no retained record exists.",
+      "part": "Command Lifecycle",
+      "part_path": "specification/software/command-lifecycle.md",
+      "primary_verification_method": "T",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-CMD-013",
+      "source": "specification/software/command-lifecycle.md",
+      "line": 74,
+      "statement": "A command acknowledgement SHALL include the request identifier, status, receiver timestamp and time quality, and resulting or current interface state; terminal failures SHALL include a registered failure code.",
+      "part": "Command Lifecycle",
+      "part_path": "specification/software/command-lifecycle.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": [
+        "T"
+      ]
+    },
+    {
+      "id": "OSI-CMD-014",
+      "source": "specification/software/command-lifecycle.md",
+      "line": 77,
+      "statement": "A receiver SHALL reject a status transition not allowed by the controlled command transaction state machine.",
+      "part": "Command Lifecycle",
+      "part_path": "specification/software/command-lifecycle.md",
+      "primary_verification_method": "T",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-CMD-015",
+      "source": "specification/software/command-lifecycle.md",
+      "line": 79,
+      "statement": "A receiver SHALL NOT report `COMPLETED` or `CANCELLED` until the command-specific acceptance criteria or cancellation disposition are observed.",
+      "part": "Command Lifecycle",
+      "part_path": "specification/software/command-lifecycle.md",
+      "primary_verification_method": "T",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-COMPAT-001",
+      "source": "specification/compatibility.md",
+      "line": 14,
+      "statement": "Each party SHALL provide an OSI edition, profile identifier, profile revision, and applicable interface-record revision for negotiation.",
+      "part": "Compatibility",
+      "part_path": "specification/compatibility.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-COMPAT-002",
+      "source": "specification/compatibility.md",
+      "line": 15,
+      "statement": "The implementation SHALL resolve all declared profile dependencies before accepting a session or a state-changing command.",
+      "part": "Compatibility",
+      "part_path": "specification/compatibility.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": [
+        "T"
+      ]
+    },
+    {
+      "id": "OSI-COMPAT-003",
+      "source": "specification/compatibility.md",
+      "line": 16,
+      "statement": "Shared values SHALL compare for semantic value, unit, measurement basis, uncertainty, validity interval, and document revision.",
+      "part": "Compatibility",
+      "part_path": "specification/compatibility.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": [
+        "A"
+      ]
+    },
+    {
+      "id": "OSI-COMPAT-004",
+      "source": "specification/compatibility.md",
+      "line": 17,
+      "statement": "Pre-0.1 incompatibility SHALL be treated as incompatible unless the two revisions are exactly equal.",
+      "part": "Compatibility",
+      "part_path": "specification/compatibility.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": [
+        "T"
+      ]
+    },
+    {
+      "id": "OSI-COMPAT-005",
+      "source": "specification/compatibility.md",
+      "line": 18,
+      "statement": "An implementation SHALL reject negotiation when the remote declares an unknown profile, unknown mandatory field, critical extension, or ambiguous revision.",
+      "part": "Compatibility",
+      "part_path": "specification/compatibility.md",
+      "primary_verification_method": "T",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-COMPAT-006",
+      "source": "specification/compatibility.md",
+      "line": 19,
+      "statement": "Negotiation SHALL produce an explicit record containing common profiles, rejected profiles, interface-record references, and compatibility result.",
+      "part": "Compatibility",
+      "part_path": "specification/compatibility.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": [
+        "T"
+      ]
+    },
+    {
+      "id": "OSI-COMPAT-007",
+      "source": "specification/compatibility.md",
+      "line": 20,
+      "statement": "Capability disagreement SHALL inhibit state-changing operations until the disagreement is resolved through a controlled ICD or a compatible negotiation fallback.",
+      "part": "Compatibility",
+      "part_path": "specification/compatibility.md",
+      "primary_verification_method": "T",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-COMPAT-008",
+      "source": "specification/compatibility.md",
+      "line": 21,
+      "statement": "A compatibility result SHALL remain bound to the session and SHALL be invalidated when any relevant profile or interface-record revision changes.",
+      "part": "Compatibility",
+      "part_path": "specification/compatibility.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": [
+        "T"
+      ]
+    },
+    {
+      "id": "OSI-COMPLY-001",
+      "source": "specification/compliance/README.md",
+      "line": 15,
+      "statement": "An implementation SHALL identify applicable export-control classification and responsible authority before controlled transfer.",
+      "part": "Compliance",
+      "part_path": "specification/compliance/README.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-COMPLY-002",
+      "source": "specification/compliance/README.md",
+      "line": 17,
+      "statement": "Technology, credentials, evidence, and source distributions SHALL be checked against applicable export and access restrictions.",
+      "part": "Compliance",
+      "part_path": "specification/compliance/README.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": [
+        "A"
+      ]
+    },
+    {
+      "id": "OSI-COMPLY-003",
+      "source": "specification/compliance/README.md",
+      "line": 19,
+      "statement": "Personal or sensitive data SHALL have purpose, ownership, classification, access, minimization, localization, and retention controls.",
+      "part": "Compliance",
+      "part_path": "specification/compliance/README.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-COMPLY-004",
+      "source": "specification/compliance/README.md",
+      "line": 21,
+      "statement": "Security logs SHALL NOT collect credentials or reusable authenticators and SHALL meet agreed retention and access policies.",
+      "part": "Compliance",
+      "part_path": "specification/compliance/README.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": [
+        "T"
+      ]
+    },
+    {
+      "id": "OSI-COMPLY-005",
+      "source": "specification/compliance/README.md",
+      "line": 23,
+      "statement": "Public and enterprise documentation SHALL provide accessible text alternatives, structure, and machine-readable formats where applicable.",
+      "part": "Compliance",
+      "part_path": "specification/compliance/README.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": [
+        "T"
+      ]
+    },
+    {
+      "id": "OSI-COMPLY-006",
+      "source": "specification/compliance/README.md",
+      "line": 25,
+      "statement": "An organization SHALL define records retention, legal hold, deletion, backup, export, and evidence-preservation rules.",
+      "part": "Compliance",
+      "part_path": "specification/compliance/README.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-COMPLY-007",
+      "source": "specification/compliance/README.md",
+      "line": 27,
+      "statement": "Jurisdiction-specific legal review SHALL identify applicable safety, aviation, launch, communications, spectrum, environment, privacy, and procurement obligations.",
+      "part": "Compliance",
+      "part_path": "specification/compliance/README.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": [
+        "A"
+      ]
+    },
+    {
+      "id": "OSI-COMPLY-008",
+      "source": "specification/compliance/README.md",
+      "line": 30,
+      "statement": "Subprocessors and hosted conformance services SHALL disclose location, access, subcontractors, incident notification, and audit scope.",
+      "part": "Compliance",
+      "part_path": "specification/compliance/README.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-COMPLY-009",
+      "source": "specification/compliance/README.md",
+      "line": 32,
+      "statement": "Audit evidence SHALL identify data origin, integrity, access history, retention, reviewer, and authorized release status.",
+      "part": "Compliance",
+      "part_path": "specification/compliance/README.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": [
+        "T"
+      ]
+    },
+    {
+      "id": "OSI-COMPLY-010",
+      "source": "specification/compliance/README.md",
+      "line": 34,
+      "statement": "Contractual or mission controls SHALL take precedence only through the precedence rules in the specification control document.",
+      "part": "Compliance",
+      "part_path": "specification/compliance/README.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-CONF-001",
+      "source": "specification/conformance/program.md",
+      "line": 24,
+      "statement": "A conformance claim SHALL identify edition, profiles, implementation, configuration, test lab, evidence package, deviations, and validity period.",
+      "part": "Conformance Program",
+      "part_path": "specification/conformance/program.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-CONF-002",
+      "source": "specification/conformance/program.md",
+      "line": 27,
+      "statement": "Test vectors SHALL be immutable, versioned, and traceable to normative requirement identifiers.",
+      "part": "Conformance Program",
+      "part_path": "specification/conformance/program.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": [
+        "T"
+      ]
+    },
+    {
+      "id": "OSI-CONF-003",
+      "source": "specification/conformance/program.md",
+      "line": 29,
+      "statement": "A laboratory SHALL publish scope, independence, tooling, qualification, and conflict-of-interest procedures.",
+      "part": "Conformance Program",
+      "part_path": "specification/conformance/program.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-CONF-004",
+      "source": "specification/conformance/program.md",
+      "line": 31,
+      "statement": "The lab SHALL verify evidence authenticity, configuration identity, procedure revision, environment, and reviewer identity.",
+      "part": "Conformance Program",
+      "part_path": "specification/conformance/program.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": [
+        "T"
+      ]
+    },
+    {
+      "id": "OSI-CONF-005",
+      "source": "specification/conformance/program.md",
+      "line": 33,
+      "statement": "A certificate SHALL bind software, hardware, firmware, ICD, and profile revisions that affect the conformance claim.",
+      "part": "Conformance Program",
+      "part_path": "specification/conformance/program.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": [
+        "T"
+      ]
+    },
+    {
+      "id": "OSI-CONF-006",
+      "source": "specification/conformance/program.md",
+      "line": 35,
+      "statement": "Deviations SHALL identify requirement, rationale, hazard, compensating control, approver, and expiration or remediation.",
+      "part": "Conformance Program",
+      "part_path": "specification/conformance/program.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": [
+        "A"
+      ]
+    },
+    {
+      "id": "OSI-CONF-007",
+      "source": "specification/conformance/program.md",
+      "line": 37,
+      "statement": "Any result affecting safety or security SHALL require independent technical review.",
+      "part": "Conformance Program",
+      "part_path": "specification/conformance/program.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": [
+        "A"
+      ]
+    },
+    {
+      "id": "OSI-CONF-008",
+      "source": "specification/conformance/program.md",
+      "line": 39,
+      "statement": "A certification body SHALL revoke or suspend claims for evidence failure, configuration change, policy violation, or compromised trust.",
+      "part": "Conformance Program",
+      "part_path": "specification/conformance/program.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": [
+        "T"
+      ]
+    },
+    {
+      "id": "OSI-CONF-009",
+      "source": "specification/conformance/program.md",
+      "line": 41,
+      "statement": "Public certificate records SHALL include status and revocation reason; private evidence MAY remain under access control.",
+      "part": "Conformance Program",
+      "part_path": "specification/conformance/program.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-CONF-010",
+      "source": "specification/conformance/program.md",
+      "line": 43,
+      "statement": "Conformance marks SHALL NOT be transferred to a different implementation or configuration.",
+      "part": "Conformance Program",
+      "part_path": "specification/conformance/program.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-CONF-011",
+      "source": "specification/conformance/program.md",
+      "line": 45,
+      "statement": "Interoperability claims SHALL identify each peer implementation, configuration, vector set, and observed outcome.",
+      "part": "Conformance Program",
+      "part_path": "specification/conformance/program.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": [
+        "T"
+      ]
+    },
+    {
+      "id": "OSI-CONF-012",
+      "source": "specification/conformance/program.md",
+      "line": 47,
+      "statement": "Plugfest participation SHALL use isolated secrets and SHALL publish only authorized environmental and interface evidence.",
+      "part": "Conformance Program",
+      "part_path": "specification/conformance/program.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": [
+        "T"
+      ]
+    },
+    {
+      "id": "OSI-CORE-001",
+      "source": "specification/core-profile.md",
+      "line": 45,
+      "statement": "An OSI-CORE-1 declaration SHALL include all required profiles and compatible revisions listed in Section 2.",
+      "part": "Core Profile",
+      "part_path": "specification/core-profile.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-CORE-002",
+      "source": "specification/core-profile.md",
+      "line": 46,
+      "statement": "Before operation, both parties SHALL validate matching endpoint identity, profile dependency closure, grapple family/revision, electrical ICD revision, and operational limits.",
+      "part": "Core Profile",
+      "part_path": "specification/core-profile.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": [
+        "T"
+      ]
+    },
+    {
+      "id": "OSI-CORE-003",
+      "source": "specification/core-profile.md",
+      "line": 47,
+      "statement": "No state-changing message SHALL be accepted before authenticated session establishment, profile negotiation, valid time quality, and authorization.",
+      "part": "Core Profile",
+      "part_path": "specification/core-profile.md",
+      "primary_verification_method": "T",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-CORE-004",
+      "source": "specification/core-profile.md",
+      "line": 48,
+      "statement": "The servicing sequence SHALL NOT transfer grapple load before the `LOCKED` state is independently confirmed under OSI-GRP-1.",
+      "part": "Core Profile",
+      "part_path": "specification/core-profile.md",
+      "primary_verification_method": "T",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-CORE-005",
+      "source": "specification/core-profile.md",
+      "line": 49,
+      "statement": "Auxiliary power SHALL remain disabled until grapple lock, electrical mate, isolation, mission authorization, and applicable load checks are confirmed.",
+      "part": "Core Profile",
+      "part_path": "specification/core-profile.md",
+      "primary_verification_method": "T",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-CORE-006",
+      "source": "specification/core-profile.md",
+      "line": 50,
+      "statement": "Before enabling an operation, the mission SHALL verify that all profile records identify consistent values, units, revisions, safe states, and fault responses.",
+      "part": "Core Profile",
+      "part_path": "specification/core-profile.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": [
+        "A"
+      ]
+    },
+    {
+      "id": "OSI-CORE-007",
+      "source": "specification/core-profile.md",
+      "line": 51,
+      "statement": "A fault in identity, security, time quality, grapple indication, electrical protection, or environmental validity SHALL inhibit dependent operations and invoke the mission-defined response.",
+      "part": "Core Profile",
+      "part_path": "specification/core-profile.md",
+      "primary_verification_method": "T",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-CORE-008",
+      "source": "specification/core-profile.md",
+      "line": 52,
+      "statement": "The core profile SHALL define an end-to-end safe disposition for loss of communication at every servicing phase.",
+      "part": "Core Profile",
+      "part_path": "specification/core-profile.md",
+      "primary_verification_method": "T",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-CORE-009",
+      "source": "specification/core-profile.md",
+      "line": 53,
+      "statement": "An implementation SHALL record the configuration and evidence associated with each state transition and power-state change.",
+      "part": "Core Profile",
+      "part_path": "specification/core-profile.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": [
+        "T"
+      ]
+    },
+    {
+      "id": "OSI-CORE-010",
+      "source": "specification/core-profile.md",
+      "line": 54,
+      "statement": "A conformance claim SHALL identify the exact core-profile revision and every component profile revision; conformance to individual parts alone is not core-profile conformance.",
+      "part": "Core Profile",
+      "part_path": "specification/core-profile.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-CORE-011",
+      "source": "specification/core-profile.md",
+      "line": 55,
+      "statement": "A core-profile ICD SHALL contain the approved values for every required geometry, load, power, timing, security, and environmental limit; unresolved `TBD` values inhibit operational use.",
+      "part": "Core Profile",
+      "part_path": "specification/core-profile.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-CORE-012",
+      "source": "specification/core-profile.md",
+      "line": 56,
+      "statement": "An implementation SHALL verify nominal, boundary, fault, abort, and recovery paths using the profile-specific verification methods before making a core-profile conformance claim.",
+      "part": "Core Profile",
+      "part_path": "specification/core-profile.md",
+      "primary_verification_method": "T",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-CORE-013",
+      "source": "specification/core-profile.md",
+      "line": 57,
+      "statement": "The core-profile manifest SHALL identify the selected software transport binding; when `OSI-ETH-TCP-1` is selected, it SHALL also be declared in the profile set.",
+      "part": "Core Profile",
+      "part_path": "specification/core-profile.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-DATA-001",
+      "source": "specification/data/README.md",
+      "line": 38,
+      "statement": "Each published parameter SHALL have a stable identifier, data type, unit or `NONE`, valid range or enumerated domain, source, and update semantics.",
+      "part": "Data",
+      "part_path": "specification/data/README.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-DATA-002",
+      "source": "specification/data/README.md",
+      "line": 39,
+      "statement": "Every telemetry value SHALL include quality, sample time, producer identity, sequence, and configuration identity.",
+      "part": "Data",
+      "part_path": "specification/data/README.md",
+      "primary_verification_method": "T",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-DATA-003",
+      "source": "specification/data/README.md",
+      "line": 40,
+      "statement": "A consumer SHALL NOT interpret `INVALID`, `STALE`, `NOT_AVAILABLE`, or `NOT_APPLICABLE` values as valid measurements.",
+      "part": "Data",
+      "part_path": "specification/data/README.md",
+      "primary_verification_method": "T",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-DATA-004",
+      "source": "specification/data/README.md",
+      "line": 41,
+      "statement": "A producer SHALL distinguish a sampled value, a state report, and an event.",
+      "part": "Data",
+      "part_path": "specification/data/README.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": [
+        "T"
+      ]
+    },
+    {
+      "id": "OSI-DATA-005",
+      "source": "specification/data/README.md",
+      "line": 42,
+      "statement": "Event records SHALL include event identity, source, occurrence time, sequence, and disposition where applicable.",
+      "part": "Data",
+      "part_path": "specification/data/README.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": [
+        "T"
+      ]
+    },
+    {
+      "id": "OSI-DATA-006",
+      "source": "specification/data/README.md",
+      "line": 43,
+      "statement": "Fault records SHALL include stable fault code, severity, source, detection time, interface state, protective action, and clear criteria.",
+      "part": "Data",
+      "part_path": "specification/data/README.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": [
+        "T"
+      ]
+    },
+    {
+      "id": "OSI-DATA-007",
+      "source": "specification/data/README.md",
+      "line": 44,
+      "statement": "Parameter identifiers and fault codes SHALL be namespaced to their issuing authority and SHALL NOT be reassigned to a different meaning.",
+      "part": "Data",
+      "part_path": "specification/data/README.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": [
+        "T"
+      ]
+    },
+    {
+      "id": "OSI-DATA-008",
+      "source": "specification/data/README.md",
+      "line": 45,
+      "statement": "A parameter definition SHALL state update rate or event trigger, expected latency, and behavior when the producer cannot update it.",
+      "part": "Data",
+      "part_path": "specification/data/README.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": [
+        "A",
+        "T"
+      ]
+    },
+    {
+      "id": "OSI-DATA-009",
+      "source": "specification/data/README.md",
+      "line": 46,
+      "statement": "A subscription or telemetry request SHALL state requested parameters, rate or event condition, expiry, and resource limits.",
+      "part": "Data",
+      "part_path": "specification/data/README.md",
+      "primary_verification_method": "T",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-DATA-010",
+      "source": "specification/data/README.md",
+      "line": 47,
+      "statement": "Units and value domains SHALL be machine-readable or explicitly mapped in the controlled interface record; display text alone is insufficient.",
+      "part": "Data",
+      "part_path": "specification/data/README.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": [
+        "T"
+      ]
+    },
+    {
+      "id": "OSI-DATA-011",
+      "source": "specification/data/README.md",
+      "line": 48,
+      "statement": "An implementation SHALL indicate when a value is produced by estimation, filtering, conversion, or aggregation.",
+      "part": "Data",
+      "part_path": "specification/data/README.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": [
+        "T"
+      ]
+    },
+    {
+      "id": "OSI-DATA-012",
+      "source": "specification/data/README.md",
+      "line": 49,
+      "statement": "A receiver SHALL detect duplicate or out-of-order events and SHALL NOT represent a duplicate as a new event.",
+      "part": "Data",
+      "part_path": "specification/data/README.md",
+      "primary_verification_method": "T",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-ECO-001",
+      "source": "specification/ecosystem/README.md",
+      "line": 13,
+      "statement": "The project SHALL maintain one or more versioned reference implementations for approved transport and core profile behaviors.",
+      "part": "Ecosystem",
+      "part_path": "specification/ecosystem/README.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": [
+        "T"
+      ]
+    },
+    {
+      "id": "OSI-ECO-002",
+      "source": "specification/ecosystem/README.md",
+      "line": 15,
+      "statement": "Reference implementations SHALL declare support limits and SHALL NOT be represented as flight-qualified or certified.",
+      "part": "Ecosystem",
+      "part_path": "specification/ecosystem/README.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-ECO-003",
+      "source": "specification/ecosystem/README.md",
+      "line": 17,
+      "statement": "SDKs SHALL preserve wire, registry, timestamp, authentication, and error semantics for declared language bindings.",
+      "part": "Ecosystem",
+      "part_path": "specification/ecosystem/README.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": [
+        "T"
+      ]
+    },
+    {
+      "id": "OSI-ECO-004",
+      "source": "specification/ecosystem/README.md",
+      "line": 19,
+      "statement": "Hardware implementers SHALL publish interface-control drawings, environmental limitations, lifecycle data, and conformance claims.",
+      "part": "Ecosystem",
+      "part_path": "specification/ecosystem/README.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": [
+        "T"
+      ]
+    },
+    {
+      "id": "OSI-ECO-005",
+      "source": "specification/ecosystem/README.md",
+      "line": 21,
+      "statement": "Neutral plugfest infrastructure SHALL support positive, negative, replay, malformed, communication-loss, and independent-implementation cases.",
+      "part": "Ecosystem",
+      "part_path": "specification/ecosystem/README.md",
+      "primary_verification_method": "T",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-ECO-006",
+      "source": "specification/ecosystem/README.md",
+      "line": 23,
+      "statement": "Public conformance badge status SHALL be machine-readable and SHALL resolve to exact implementation, edition, profile, lab, and certificate.",
+      "part": "Ecosystem",
+      "part_path": "specification/ecosystem/README.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": [
+        "T"
+      ]
+    },
+    {
+      "id": "OSI-ECO-007",
+      "source": "specification/ecosystem/README.md",
+      "line": 25,
+      "statement": "An ecosystem registry SHALL record implementations, maintainers, versions, support status, dependencies, and known issues.",
+      "part": "Ecosystem",
+      "part_path": "specification/ecosystem/README.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-ECO-008",
+      "source": "specification/ecosystem/README.md",
+      "line": 27,
+      "statement": "Tooling SHALL use signed or integrity-checked package and registry artifacts where supported.",
+      "part": "Ecosystem",
+      "part_path": "specification/ecosystem/README.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": [
+        "T"
+      ]
+    },
+    {
+      "id": "OSI-ECO-009",
+      "source": "specification/ecosystem/README.md",
+      "line": 29,
+      "statement": "The roadmap SHALL identify proposed, accepted, implementation, candidate, ratified, deprecated, and retired states.",
+      "part": "Ecosystem",
+      "part_path": "specification/ecosystem/README.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-ECO-010",
+      "source": "specification/ecosystem/README.md",
+      "line": 31,
+      "statement": "Ecosystem reviews SHALL include multiple independent implementations before a profile becomes 1.0 ratification candidate.",
+      "part": "Ecosystem",
+      "part_path": "specification/ecosystem/README.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": [
+        "T"
+      ]
+    },
+    {
+      "id": "OSI-ELEC-001",
+      "source": "specification/electrical/README.md",
+      "line": 25,
+      "statement": "The interface SHALL declare whether it is `DATA_ONLY`, `POWER_ONLY`, `DATA_AND_POWER`, or `NO_ELECTRICAL_SERVICE`.",
+      "part": "Electrical",
+      "part_path": "specification/electrical/README.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-ELEC-002",
+      "source": "specification/electrical/README.md",
+      "line": 26,
+      "statement": "Every electrical contact SHALL have a documented function and current direction.",
+      "part": "Electrical",
+      "part_path": "specification/electrical/README.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": [
+        "T"
+      ]
+    },
+    {
+      "id": "OSI-ELEC-003",
+      "source": "specification/electrical/README.md",
+      "line": 27,
+      "statement": "Pin, connector, and harness mappings SHALL be published before integration.",
+      "part": "Electrical",
+      "part_path": "specification/electrical/README.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-ELEC-004",
+      "source": "specification/electrical/README.md",
+      "line": 28,
+      "statement": "Nominal voltage, allowable voltage range, nominal current, and fault current SHALL be declared.",
+      "part": "Electrical",
+      "part_path": "specification/electrical/README.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": [
+        "A",
+        "T"
+      ]
+    },
+    {
+      "id": "OSI-ELEC-005",
+      "source": "specification/electrical/README.md",
+      "line": 29,
+      "statement": "Ground topology SHALL identify chassis ground, signal ground, and isolated ground domains.",
+      "part": "Electrical",
+      "part_path": "specification/electrical/README.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": [
+        "A",
+        "T"
+      ]
+    },
+    {
+      "id": "OSI-ELEC-006",
+      "source": "specification/electrical/README.md",
+      "line": 30,
+      "statement": "Power transfer SHALL remain inactive until a valid mate and isolation check is completed.",
+      "part": "Electrical",
+      "part_path": "specification/electrical/README.md",
+      "primary_verification_method": "T",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-ELEC-007",
+      "source": "specification/electrical/README.md",
+      "line": 31,
+      "statement": "Overcurrent, overvoltage, undervoltage, reverse-polarity, and thermal faults SHALL be detectable or protected.",
+      "part": "Electrical",
+      "part_path": "specification/electrical/README.md",
+      "primary_verification_method": "A",
+      "supplementary_verification_methods": [
+        "T"
+      ]
+    },
+    {
+      "id": "OSI-ELEC-008",
+      "source": "specification/electrical/README.md",
+      "line": 32,
+      "statement": "The interface SHALL prevent unintended high-energy transfer during engagement or disengagement.",
+      "part": "Electrical",
+      "part_path": "specification/electrical/README.md",
+      "primary_verification_method": "T",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-ELEC-009",
+      "source": "specification/electrical/README.md",
+      "line": 33,
+      "statement": "Electrical hazards SHALL be identified in the interface safety analysis.",
+      "part": "Electrical",
+      "part_path": "specification/electrical/README.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": [
+        "A"
+      ]
+    },
+    {
+      "id": "OSI-ELEC-010",
+      "source": "specification/electrical/README.md",
+      "line": 34,
+      "statement": "The interface SHALL define a loss of mate, loss of isolation, and loss of communication response.",
+      "part": "Electrical",
+      "part_path": "specification/electrical/README.md",
+      "primary_verification_method": "A",
+      "supplementary_verification_methods": [
+        "T"
+      ]
+    },
+    {
+      "id": "OSI-ELEC-011",
+      "source": "specification/electrical/README.md",
+      "line": 35,
+      "statement": "Stored energy SHALL be isolated or discharged within a documented safe interval after fault detection.",
+      "part": "Electrical",
+      "part_path": "specification/electrical/README.md",
+      "primary_verification_method": "A",
+      "supplementary_verification_methods": [
+        "T"
+      ]
+    },
+    {
+      "id": "OSI-ELEC-012",
+      "source": "specification/electrical/README.md",
+      "line": 36,
+      "statement": "Electrical state transitions SHALL require either an authorized command and verified feedback or an independently authorized safe action.",
+      "part": "Electrical",
+      "part_path": "specification/electrical/README.md",
+      "primary_verification_method": "T",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-ELEC-013",
+      "source": "specification/electrical/README.md",
+      "line": 37,
+      "statement": "A protection device SHALL NOT be defeated solely to enable servicing operation.",
+      "part": "Electrical",
+      "part_path": "specification/electrical/README.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": [
+        "T"
+      ]
+    },
+    {
+      "id": "OSI-ELEC-014",
+      "source": "specification/electrical/README.md",
+      "line": 38,
+      "statement": "The interface SHALL declare touch voltage, touch current, insulation, creepage, and environmental constraints as applicable.",
+      "part": "Electrical",
+      "part_path": "specification/electrical/README.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": [
+        "A"
+      ]
+    },
+    {
+      "id": "OSI-ELEC-015",
+      "source": "specification/electrical/README.md",
+      "line": 39,
+      "statement": "The interface definition SHALL identify every contact, shield, return, chassis bond, unused pin, and signal direction using a controlled pin map.",
+      "part": "Electrical",
+      "part_path": "specification/electrical/README.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": [
+        "T"
+      ]
+    },
+    {
+      "id": "OSI-ELEC-016",
+      "source": "specification/electrical/README.md",
+      "line": 40,
+      "statement": "The interface definition SHALL specify operating, transient, fault, and de-energized limits, including source/sink direction, tolerance, duration, and measurement reference.",
+      "part": "Electrical",
+      "part_path": "specification/electrical/README.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": [
+        "A",
+        "T"
+      ]
+    },
+    {
+      "id": "OSI-ELEC-017",
+      "source": "specification/electrical/README.md",
+      "line": 41,
+      "statement": "Where power is transferred, the interface SHALL define mate detection, pre-charge or inrush control where needed, enable interlocks, current limiting, disconnect conditions, and discharge behavior.",
+      "part": "Electrical",
+      "part_path": "specification/electrical/README.md",
+      "primary_verification_method": "T",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-ELEC-018",
+      "source": "specification/electrical/README.md",
+      "line": 42,
+      "statement": "Where data signals are present, the interface definition SHALL specify the electrical layer, signaling mode, signal levels, timing, termination, isolation, and connector contact assignments.",
+      "part": "Electrical",
+      "part_path": "specification/electrical/README.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": [
+        "A",
+        "T"
+      ]
+    },
+    {
+      "id": "OSI-ELEC-019",
+      "source": "specification/electrical/README.md",
+      "line": 43,
+      "statement": "The design SHALL evaluate conducted and radiated emissions, susceptibility, crosstalk, grounding, and bonding for all declared operating modes.",
+      "part": "Electrical",
+      "part_path": "specification/electrical/README.md",
+      "primary_verification_method": "A",
+      "supplementary_verification_methods": [
+        "T"
+      ]
+    },
+    {
+      "id": "OSI-ELEC-020",
+      "source": "specification/electrical/README.md",
+      "line": 44,
+      "statement": "A loss of mate, protection trip, or invalid electrical state SHALL transition to a declared safe electrical state and SHALL NOT automatically re-energize without the defined authorization and checks.",
+      "part": "Electrical",
+      "part_path": "specification/electrical/README.md",
+      "primary_verification_method": "T",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-ELEC-021",
+      "source": "specification/electrical/core-profile.md",
+      "line": 29,
+      "statement": "A conforming implementation SHALL declare OSI-ELEC-CORE-1 and SHALL support both data service and auxiliary-power service.",
+      "part": "Electrical Core",
+      "part_path": "specification/electrical/core-profile.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-ELEC-022",
+      "source": "specification/electrical/core-profile.md",
+      "line": 30,
+      "statement": "The ICD SHALL identify the voltage class boundary selected for the mission; until OSI approves a common numeric boundary, the implementation SHALL NOT claim numeric low-voltage interoperability from this profile alone.",
+      "part": "Electrical Core",
+      "part_path": "specification/electrical/core-profile.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": [
+        "A"
+      ]
+    },
+    {
+      "id": "OSI-ELEC-023",
+      "source": "specification/electrical/core-profile.md",
+      "line": 31,
+      "statement": "The ICD SHALL define connector family, keying, contact numbering, pin assignment, signal direction, contact sequencing, and mating-cycle limits.",
+      "part": "Electrical Core",
+      "part_path": "specification/electrical/core-profile.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": [
+        "T"
+      ]
+    },
+    {
+      "id": "OSI-ELEC-024",
+      "source": "specification/electrical/core-profile.md",
+      "line": 32,
+      "statement": "Auxiliary-power records SHALL state nominal and allowable voltage, current limit, inrush, ripple/noise, transient, fault, grounding, isolation, and discharge limits.",
+      "part": "Electrical Core",
+      "part_path": "specification/electrical/core-profile.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": [
+        "A",
+        "T"
+      ]
+    },
+    {
+      "id": "OSI-ELEC-025",
+      "source": "specification/electrical/core-profile.md",
+      "line": 33,
+      "statement": "Power SHALL remain de-energized during approach and initial contact and SHALL only be enabled after mate, isolation, and authorization checks pass.",
+      "part": "Electrical Core",
+      "part_path": "specification/electrical/core-profile.md",
+      "primary_verification_method": "T",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-ELEC-026",
+      "source": "specification/electrical/core-profile.md",
+      "line": 34,
+      "statement": "Data connectivity SHALL be available without enabling auxiliary power where the electrical design supports independent data contacts.",
+      "part": "Electrical Core",
+      "part_path": "specification/electrical/core-profile.md",
+      "primary_verification_method": "T",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-ELEC-027",
+      "source": "specification/electrical/core-profile.md",
+      "line": 35,
+      "statement": "The ICD SHALL identify the loads powered by the auxiliary service and their startup, steady-state, and fault demand.",
+      "part": "Electrical Core",
+      "part_path": "specification/electrical/core-profile.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": [
+        "A",
+        "T"
+      ]
+    },
+    {
+      "id": "OSI-ELEC-028",
+      "source": "specification/electrical/core-profile.md",
+      "line": 36,
+      "statement": "The interface SHALL report power state, measured voltage/current where instrumented, protection status, and any reason that enablement is inhibited.",
+      "part": "Electrical Core",
+      "part_path": "specification/electrical/core-profile.md",
+      "primary_verification_method": "T",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-ELEC-029",
+      "source": "specification/electrical/core-profile.md",
+      "line": 37,
+      "statement": "Loss of mate, isolation, or control validity SHALL disable auxiliary power according to the mission-approved safe response.",
+      "part": "Electrical Core",
+      "part_path": "specification/electrical/core-profile.md",
+      "primary_verification_method": "T",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-ELEC-030",
+      "source": "specification/electrical/core-profile.md",
+      "line": 38,
+      "statement": "Compatibility verification SHALL cover pin-map agreement, polarity, contact sequencing, protection thresholds, isolation, and load behavior.",
+      "part": "Electrical Core",
+      "part_path": "specification/electrical/core-profile.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": [
+        "T"
+      ]
+    },
+    {
+      "id": "OSI-ENT-001",
+      "source": "specification/enterprise/operations.md",
+      "line": 14,
+      "statement": "An enterprise offer SHALL identify edition, profiles, configuration, certification status, support level, and known limitations.",
+      "part": "Enterprise Operations",
+      "part_path": "specification/enterprise/operations.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-ENT-002",
+      "source": "specification/enterprise/operations.md",
+      "line": 16,
+      "statement": "Procurement language SHALL distinguish conformance, safety, mission authorization, certification, and regulatory compliance.",
+      "part": "Enterprise Operations",
+      "part_path": "specification/enterprise/operations.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-ENT-003",
+      "source": "specification/enterprise/operations.md",
+      "line": 18,
+      "statement": "A deployment SHALL publish architecture, interfaces, trust boundaries, failover, observability, capacity, and recovery assumptions.",
+      "part": "Enterprise Operations",
+      "part_path": "specification/enterprise/operations.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-ENT-004",
+      "source": "specification/enterprise/operations.md",
+      "line": 20,
+      "statement": "A support contract SHALL define response severity, acknowledgement, workaround, fix, escalation, maintenance, and end-of-life commitments.",
+      "part": "Enterprise Operations",
+      "part_path": "specification/enterprise/operations.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": [
+        "T"
+      ]
+    },
+    {
+      "id": "OSI-ENT-005",
+      "source": "specification/enterprise/operations.md",
+      "line": 22,
+      "statement": "Migration SHALL preserve interface records, evidence, configuration identity, profile revisions, and credential continuity.",
+      "part": "Enterprise Operations",
+      "part_path": "specification/enterprise/operations.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": [
+        "T"
+      ]
+    },
+    {
+      "id": "OSI-ENT-006",
+      "source": "specification/enterprise/operations.md",
+      "line": 24,
+      "statement": "Training materials SHALL identify normative obligations, mission-specific values, prohibited assumptions, and maintenance responsibilities.",
+      "part": "Enterprise Operations",
+      "part_path": "specification/enterprise/operations.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-ENT-007",
+      "source": "specification/enterprise/operations.md",
+      "line": 26,
+      "statement": "Liability boundaries SHALL be documented contractually and SHALL not be represented as an OSI safety guarantee.",
+      "part": "Enterprise Operations",
+      "part_path": "specification/enterprise/operations.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-ENT-008",
+      "source": "specification/enterprise/operations.md",
+      "line": 28,
+      "statement": "Operational dashboards SHALL expose profile status, interface faults, trust state, lifecycle status, software revision, and evidence health.",
+      "part": "Enterprise Operations",
+      "part_path": "specification/enterprise/operations.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": [
+        "T"
+      ]
+    },
+    {
+      "id": "OSI-ENT-009",
+      "source": "specification/enterprise/operations.md",
+      "line": 30,
+      "statement": "Backward compatibility SHALL be demonstrated for supported configurations or explicitly documented as a migration break.",
+      "part": "Enterprise Operations",
+      "part_path": "specification/enterprise/operations.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": [
+        "T"
+      ]
+    },
+    {
+      "id": "OSI-ENT-010",
+      "source": "specification/enterprise/operations.md",
+      "line": 32,
+      "statement": "Operational incident handling SHALL preserve forensic evidence, notify affected parties, apply controlled remediation, and record disposition.",
+      "part": "Enterprise Operations",
+      "part_path": "specification/enterprise/operations.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": [
+        "T"
+      ]
+    },
+    {
+      "id": "OSI-ENV-001",
+      "source": "specification/environment/README.md",
+      "line": 27,
+      "statement": "Each flight interface SHALL have a controlled environmental applicability matrix covering every domain listed in this profile.",
+      "part": "Environment",
+      "part_path": "specification/environment/README.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-ENV-002",
+      "source": "specification/environment/README.md",
+      "line": 28,
+      "statement": "Every applicable environment SHALL declare operational limits, qualification limits, exposure duration, margin basis, and verification evidence.",
+      "part": "Environment",
+      "part_path": "specification/environment/README.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": [
+        "A"
+      ]
+    },
+    {
+      "id": "OSI-ENV-003",
+      "source": "specification/environment/README.md",
+      "line": 29,
+      "statement": "A mission SHALL identify contamination-sensitive surfaces, allowable contaminant classes, measurement method, and pre-/post-servicing acceptance criteria.",
+      "part": "Environment",
+      "part_path": "specification/environment/README.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": [
+        "T"
+      ]
+    },
+    {
+      "id": "OSI-ENV-004",
+      "source": "specification/environment/README.md",
+      "line": 30,
+      "statement": "Materials and lubricants within the interface SHALL have controlled identity, location, operating range, and compatibility evidence.",
+      "part": "Environment",
+      "part_path": "specification/environment/README.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": [
+        "A"
+      ]
+    },
+    {
+      "id": "OSI-ENV-005",
+      "source": "specification/environment/README.md",
+      "line": 31,
+      "statement": "Ventable or trapped volumes SHALL be identified with vent direction, pressure conditions, and servicing hazards.",
+      "part": "Environment",
+      "part_path": "specification/environment/README.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": [
+        "A",
+        "T"
+      ]
+    },
+    {
+      "id": "OSI-ENV-006",
+      "source": "specification/environment/README.md",
+      "line": 32,
+      "statement": "Thermal limits SHALL identify sensor locations, uncertainty, transient response, and protective actions for out-of-limit conditions.",
+      "part": "Environment",
+      "part_path": "specification/environment/README.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": [
+        "A",
+        "T"
+      ]
+    },
+    {
+      "id": "OSI-ENV-007",
+      "source": "specification/environment/README.md",
+      "line": 33,
+      "statement": "Electrical bonding, isolation, and charge-control paths SHALL be defined for all permitted mating and separation states.",
+      "part": "Environment",
+      "part_path": "specification/environment/README.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": [
+        "T"
+      ]
+    },
+    {
+      "id": "OSI-ENV-008",
+      "source": "specification/environment/README.md",
+      "line": 34,
+      "statement": "Environmental changes affecting capture, alignment, structural limits, connector contact, sealing, or data performance SHALL be included in compatibility analysis.",
+      "part": "Environment",
+      "part_path": "specification/environment/README.md",
+      "primary_verification_method": "A",
+      "supplementary_verification_methods": [
+        "T"
+      ]
+    },
+    {
+      "id": "OSI-ENV-009",
+      "source": "specification/environment/README.md",
+      "line": 35,
+      "statement": "A non-applicable environmental domain SHALL be explicitly justified in the controlled interface record.",
+      "part": "Environment",
+      "part_path": "specification/environment/README.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-ENV-010",
+      "source": "specification/environment/README.md",
+      "line": 36,
+      "statement": "Qualification evidence SHALL identify article configuration, test exposure, pre-/post-test inspection, anomalies, and accepted limits.",
+      "part": "Environment",
+      "part_path": "specification/environment/README.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": [
+        "T"
+      ]
+    },
+    {
+      "id": "OSI-ENV-011",
+      "source": "specification/environment/README.md",
+      "line": 37,
+      "statement": "The servicing mission SHALL define controls for contamination transfer between servicing client, interface, and serviced vehicle.",
+      "part": "Environment",
+      "part_path": "specification/environment/README.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": [
+        "A",
+        "T"
+      ]
+    },
+    {
+      "id": "OSI-ENV-012",
+      "source": "specification/environment/README.md",
+      "line": 38,
+      "statement": "Post-mission disposal and passivation constraints affecting the interface SHALL be documented in the mission interface record.",
+      "part": "Environment",
+      "part_path": "specification/environment/README.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": [
+        "A"
+      ]
+    },
+    {
+      "id": "OSI-GEN-001",
+      "source": "specification/README.md",
+      "line": 103,
+      "statement": "Each implementation SHALL declare the OSI edition and every supported profile.",
+      "part": "Core",
+      "part_path": "specification/README.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-GEN-002",
+      "source": "specification/README.md",
+      "line": 104,
+      "statement": "An implementation SHALL reject unsupported or ambiguous profile versions without initiating a state-changing operation.",
+      "part": "Core",
+      "part_path": "specification/README.md",
+      "primary_verification_method": "T",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-GEN-003",
+      "source": "specification/README.md",
+      "line": 105,
+      "statement": "Each implementation SHALL provide the interface records required by every declared profile.",
+      "part": "Core",
+      "part_path": "specification/README.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-GEN-004",
+      "source": "specification/README.md",
+      "line": 106,
+      "statement": "The parties SHALL resolve interface-record incompatibilities before integration or operational use.",
+      "part": "Core",
+      "part_path": "specification/README.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": [
+        "A"
+      ]
+    },
+    {
+      "id": "OSI-GEN-005",
+      "source": "specification/README.md",
+      "line": 107,
+      "statement": "The mission SHALL identify and control hazards for rendezvous, approach, capture, mating, servicing, separation, and post-separation phases.",
+      "part": "Core",
+      "part_path": "specification/README.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": [
+        "A"
+      ]
+    },
+    {
+      "id": "OSI-GEN-006",
+      "source": "specification/README.md",
+      "line": 108,
+      "statement": "The mission SHALL define the safe disposition of the interface for every operational phase.",
+      "part": "Core",
+      "part_path": "specification/README.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": [
+        "A"
+      ]
+    },
+    {
+      "id": "OSI-GEN-007",
+      "source": "specification/README.md",
+      "line": 109,
+      "statement": "A loss of communication, ambiguous command, or invalid interface state SHALL inhibit affected state-changing operations.",
+      "part": "Core",
+      "part_path": "specification/README.md",
+      "primary_verification_method": "T",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-GEN-008",
+      "source": "specification/README.md",
+      "line": 110,
+      "statement": "Hazard analysis SHALL account for stored mechanical, electrical, thermal, and propulsion energy relevant to servicing.",
+      "part": "Core",
+      "part_path": "specification/README.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": [
+        "A"
+      ]
+    },
+    {
+      "id": "OSI-GEN-009",
+      "source": "specification/README.md",
+      "line": 111,
+      "statement": "The mission SHALL define collision-avoidance and abort criteria independently of the OSI command path.",
+      "part": "Core",
+      "part_path": "specification/README.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": [
+        "A"
+      ]
+    },
+    {
+      "id": "OSI-GEN-010",
+      "source": "specification/README.md",
+      "line": 112,
+      "statement": "Safety-critical software functions SHALL have a documented safety classification and traceable assurance activity.",
+      "part": "Core",
+      "part_path": "specification/README.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-GEN-011",
+      "source": "specification/README.md",
+      "line": 113,
+      "statement": "An implementation SHALL report interface faults using the fault information defined by the software profile.",
+      "part": "Core",
+      "part_path": "specification/README.md",
+      "primary_verification_method": "T",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-GEN-012",
+      "source": "specification/README.md",
+      "line": 114,
+      "statement": "An extension SHALL NOT alter the meaning or behavior of a mandatory OSI field, state, or operation.",
+      "part": "Core",
+      "part_path": "specification/README.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": [
+        "A"
+      ]
+    },
+    {
+      "id": "OSI-GEN-013",
+      "source": "specification/README.md",
+      "line": 115,
+      "statement": "A conformance statement SHALL identify every unmet, excluded, or deviated requirement.",
+      "part": "Core",
+      "part_path": "specification/README.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-GEN-014",
+      "source": "specification/README.md",
+      "line": 116,
+      "statement": "OSI conformance SHALL NOT be represented as mission authorization, safety approval, or certification by NASA or another authority.",
+      "part": "Core",
+      "part_path": "specification/README.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-GEN-015",
+      "source": "specification/README.md",
+      "line": 117,
+      "statement": "Published physical quantities SHALL use SI units or include an explicit conversion and uncertainty.",
+      "part": "Core",
+      "part_path": "specification/README.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-GEN-016",
+      "source": "specification/README.md",
+      "line": 118,
+      "statement": "An implementation SHALL NOT infer unspecified interface values from examples or reference implementations.",
+      "part": "Core",
+      "part_path": "specification/README.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-GEN-017",
+      "source": "specification/README.md",
+      "line": 119,
+      "statement": "An interface identifier SHALL NOT be reassigned to a different interface meaning within a controlled profile.",
+      "part": "Core",
+      "part_path": "specification/README.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-GEN-018",
+      "source": "specification/README.md",
+      "line": 120,
+      "statement": "An implementation declaring `OSI-SW-1` SHALL also declare compatible revisions of `OSI-ID-1`, `OSI-DATA-1`, `OSI-TIME-1`, and `OSI-SEC-1`.",
+      "part": "Core",
+      "part_path": "specification/README.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-GEN-019",
+      "source": "specification/README.md",
+      "line": 121,
+      "statement": "An implementation declaring `OSI-OPS-1` SHALL also declare compatible revisions of `OSI-ID-1`, `OSI-TIME-1`, and `OSI-SEC-1`.",
+      "part": "Core",
+      "part_path": "specification/README.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-GEN-020",
+      "source": "specification/README.md",
+      "line": 122,
+      "statement": "Flight hardware declaring `OSI-MECH-1` or `OSI-ELEC-1` SHALL declare `OSI-ENV-1`, whose record SHALL identify each environmental domain as applicable or justified `NOT_APPLICABLE`.",
+      "part": "Core",
+      "part_path": "specification/README.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-GEN-021",
+      "source": "specification/README.md",
+      "line": 123,
+      "statement": "A value shared by multiple profile records SHALL have the same value, unit, validity, and document revision in every record that references it.",
+      "part": "Core",
+      "part_path": "specification/README.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": [
+        "A"
+      ]
+    },
+    {
+      "id": "OSI-GEN-022",
+      "source": "specification/README.md",
+      "line": 124,
+      "statement": "An extension SHALL use an authority-scoped identifier and SHALL NOT redefine a mandatory OSI field, state, requirement, or operation.",
+      "part": "Core",
+      "part_path": "specification/README.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-GEN-023",
+      "source": "specification/README.md",
+      "line": 125,
+      "statement": "An implementation declaring `OSI-GRP-1` SHALL declare compatible `OSI-MECH-1`, `OSI-OPS-1`, `OSI-ID-1`, `OSI-DATA-1`, `OSI-TIME-1`, `OSI-SEC-1`, `OSI-ENV-1`, and `OSI-VV-1` profiles.",
+      "part": "Core",
+      "part_path": "specification/README.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-GEN-024",
+      "source": "specification/README.md",
+      "line": 126,
+      "statement": "An implementation declaring `OSI-ELEC-CORE-1` SHALL declare compatible `OSI-ELEC-1`, `OSI-ID-1`, `OSI-TIME-1`, `OSI-SEC-1`, `OSI-ENV-1`, and `OSI-VV-1` profiles.",
+      "part": "Core",
+      "part_path": "specification/README.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-GEN-025",
+      "source": "specification/README.md",
+      "line": 127,
+      "statement": "An implementation declaring `OSI-ETH-TCP-1` SHALL declare compatible `OSI-SW-1`, `OSI-ID-1`, `OSI-DATA-1`, `OSI-TIME-1`, `OSI-SEC-1`, and `OSI-VV-1` profiles.",
+      "part": "Core",
+      "part_path": "specification/README.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-GEN-026",
+      "source": "specification/README.md",
+      "line": 128,
+      "statement": "An implementation declaring a servicing profile SHALL declare compatible revisions of its required profile dependencies through `OSI-COMPAT-1`.",
+      "part": "Core",
+      "part_path": "specification/README.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": [
+        "T"
+      ]
+    },
+    {
+      "id": "OSI-GEN-027",
+      "source": "specification/README.md",
+      "line": 129,
+      "statement": "An implementation declaring `OSI-LIFE-1` SHALL preserve configuration identity and lifecycle evidence across integration, maintenance, and retirement.",
+      "part": "Core",
+      "part_path": "specification/README.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": [
+        "T"
+      ]
+    },
+    {
+      "id": "OSI-GEN-028",
+      "source": "specification/README.md",
+      "line": 130,
+      "statement": "An implementation declaring `OSI-SEC-HARD-1` SHALL satisfy `OSI-SEC-1` and its trust-rollover, incident-recovery, and degraded-trust requirements.",
+      "part": "Core",
+      "part_path": "specification/README.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": [
+        "T"
+      ]
+    },
+    {
+      "id": "OSI-GEN-029",
+      "source": "specification/README.md",
+      "line": 131,
+      "statement": "An implementation declaring `OSI-SRV-REFUEL-1` SHALL satisfy applicable mechanical, electrical, operations, environment, lifecycle, security, data, time, and verification profiles.",
+      "part": "Core",
+      "part_path": "specification/README.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": [
+        "T"
+      ]
+    },
+    {
+      "id": "OSI-GEN-030",
+      "source": "specification/README.md",
+      "line": 132,
+      "statement": "An implementation declaring `OSI-SRV-PAYLOAD-1` SHALL satisfy applicable mechanical, electrical, operations, environment, lifecycle, security, data, time, and verification profiles.",
+      "part": "Core",
+      "part_path": "specification/README.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": [
+        "T"
+      ]
+    },
+    {
+      "id": "OSI-GEN-031",
+      "source": "specification/README.md",
+      "line": 133,
+      "statement": "An implementation declaring `OSI-SRV-INSPECT-1` SHALL satisfy applicable mechanical, operations, environment, security, data, time, and verification profiles.",
+      "part": "Core",
+      "part_path": "specification/README.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": [
+        "T"
+      ]
+    },
+    {
+      "id": "OSI-GEN-032",
+      "source": "specification/README.md",
+      "line": 134,
+      "statement": "An implementation declaring `OSI-SRV-MANIP-1` SHALL satisfy applicable mechanical, electrical, operations, environment, lifecycle, security, data, time, and verification profiles.",
+      "part": "Core",
+      "part_path": "specification/README.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": [
+        "T"
+      ]
+    },
+    {
+      "id": "OSI-GEN-033",
+      "source": "specification/README.md",
+      "line": 135,
+      "statement": "An implementation declaring `OSI-GOV-1` SHALL publish governance decisions, conflicts, appeals, and release authority.",
+      "part": "Core",
+      "part_path": "specification/README.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-GEN-034",
+      "source": "specification/README.md",
+      "line": 136,
+      "statement": "An implementation declaring `OSI-CONF-1` SHALL bind conformance claims to exact implementation, configuration, edition, profiles, evidence, laboratory, and validity.",
+      "part": "Core",
+      "part_path": "specification/README.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": [
+        "T"
+      ]
+    },
+    {
+      "id": "OSI-GEN-035",
+      "source": "specification/README.md",
+      "line": 137,
+      "statement": "An implementation declaring `OSI-REL-1` SHALL publish immutable release artifacts, support status, errata, deprecation, and known issues.",
+      "part": "Core",
+      "part_path": "specification/README.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": [
+        "T"
+      ]
+    },
+    {
+      "id": "OSI-GEN-036",
+      "source": "specification/README.md",
+      "line": 138,
+      "statement": "An implementation declaring `OSI-ASSURE-1` SHALL publish applicable assurance, SBOM, provenance, signature, threat-model, audit, and remediation evidence.",
+      "part": "Core",
+      "part_path": "specification/README.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": [
+        "A",
+        "T"
+      ]
+    },
+    {
+      "id": "OSI-GEN-037",
+      "source": "specification/README.md",
+      "line": 139,
+      "statement": "An implementation declaring `OSI-COMPLY-1` SHALL identify applicable jurisdictional review and evidence retention controls.",
+      "part": "Core",
+      "part_path": "specification/README.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": [
+        "A"
+      ]
+    },
+    {
+      "id": "OSI-GEN-038",
+      "source": "specification/README.md",
+      "line": 140,
+      "statement": "An implementation declaring `OSI-ENTERPRISE-1` SHALL publish procurement, support, migration, incident, observability, and liability boundaries.",
+      "part": "Core",
+      "part_path": "specification/README.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-GEN-039",
+      "source": "specification/README.md",
+      "line": 141,
+      "statement": "An implementation declaring `OSI-ECO-1` SHALL maintain machine-readable implementation, support, interoperability, and limitation records.",
+      "part": "Core",
+      "part_path": "specification/README.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": [
+        "T"
+      ]
+    },
+    {
+      "id": "OSI-GEN-040",
+      "source": "specification/README.md",
+      "line": 142,
+      "statement": "An implementation declaring `OSI-SW-CMD-1` SHALL also declare compatible `OSI-SW-1`, `OSI-ID-1`, `OSI-TIME-1`, `OSI-SEC-1`, and `OSI-VV-1` profiles.",
+      "part": "Core",
+      "part_path": "specification/README.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": [
+        "T"
+      ]
+    },
+    {
+      "id": "OSI-GOV-001",
+      "source": "specification/governance/enterprise-charter.md",
+      "line": 15,
+      "statement": "The project SHALL maintain a public governance charter, role roster, term schedule, conflict register, and decision record.",
+      "part": "Enterprise Charter",
+      "part_path": "specification/governance/enterprise-charter.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-GOV-002",
+      "source": "specification/governance/enterprise-charter.md",
+      "line": 17,
+      "statement": "Voting bodies SHALL publish membership, eligibility, quorum, voting rules, abstentions, objections, and appeals.",
+      "part": "Enterprise Charter",
+      "part_path": "specification/governance/enterprise-charter.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-GOV-003",
+      "source": "specification/governance/enterprise-charter.md",
+      "line": 19,
+      "statement": "No organization SHALL hold unilateral authority over normative requirement, conformance, or release decisions.",
+      "part": "Enterprise Charter",
+      "part_path": "specification/governance/enterprise-charter.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-GOV-004",
+      "source": "specification/governance/enterprise-charter.md",
+      "line": 21,
+      "statement": "Conflicted members SHALL disclose and recuse from affected votes.",
+      "part": "Enterprise Charter",
+      "part_path": "specification/governance/enterprise-charter.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-GOV-005",
+      "source": "specification/governance/enterprise-charter.md",
+      "line": 22,
+      "statement": "Safety, security, and patent objections SHALL receive documented technical and legal disposition.",
+      "part": "Enterprise Charter",
+      "part_path": "specification/governance/enterprise-charter.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": [
+        "A"
+      ]
+    },
+    {
+      "id": "OSI-GOV-006",
+      "source": "specification/governance/enterprise-charter.md",
+      "line": 24,
+      "statement": "Standards, patent, trademark, and conformance decisions SHALL be separately recorded and auditable.",
+      "part": "Enterprise Charter",
+      "part_path": "specification/governance/enterprise-charter.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-GOV-007",
+      "source": "specification/governance/enterprise-charter.md",
+      "line": 26,
+      "statement": "Appeals SHALL be reviewed by a body independent of the original decision body.",
+      "part": "Enterprise Charter",
+      "part_path": "specification/governance/enterprise-charter.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-GOV-008",
+      "source": "specification/governance/enterprise-charter.md",
+      "line": 28,
+      "statement": "Release authority SHALL verify review completion before approval.",
+      "part": "Enterprise Charter",
+      "part_path": "specification/governance/enterprise-charter.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-GOV-009",
+      "source": "specification/governance/enterprise-charter.md",
+      "line": 29,
+      "statement": "Governance records SHALL include an immutable source reference, timestamp, authority, outcome, and implementation date.",
+      "part": "Enterprise Charter",
+      "part_path": "specification/governance/enterprise-charter.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": [
+        "T"
+      ]
+    },
+    {
+      "id": "OSI-GOV-010",
+      "source": "specification/governance/enterprise-charter.md",
+      "line": 31,
+      "statement": "Leadership succession, emergency operations, and dormant authority SHALL be documented.",
+      "part": "Enterprise Charter",
+      "part_path": "specification/governance/enterprise-charter.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-GRP-001",
+      "source": "specification/grapple/README.md",
+      "line": 49,
+      "statement": "Each target/end-effector pair SHALL declare a grapple family identifier, revision, client/target role, and controlling ICD.",
+      "part": "Grapple",
+      "part_path": "specification/grapple/README.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-GRP-002",
+      "source": "specification/grapple/README.md",
+      "line": 50,
+      "statement": "The ICD SHALL define target and tool coordinate frames, datum realization, units, and vehicle-frame transformations.",
+      "part": "Grapple",
+      "part_path": "specification/grapple/README.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-GRP-003",
+      "source": "specification/grapple/README.md",
+      "line": 51,
+      "statement": "The ICD SHALL define all interface geometry, tolerances, material/contact surfaces, and configuration revisions needed to assess mate compatibility.",
+      "part": "Grapple",
+      "part_path": "specification/grapple/README.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": [
+        "A"
+      ]
+    },
+    {
+      "id": "OSI-GRP-004",
+      "source": "specification/grapple/README.md",
+      "line": 52,
+      "statement": "The ICD SHALL define capture and release envelopes in relative position and attitude, including the method and uncertainty used to assess the envelope.",
+      "part": "Grapple",
+      "part_path": "specification/grapple/README.md",
+      "primary_verification_method": "A",
+      "supplementary_verification_methods": [
+        "T"
+      ]
+    },
+    {
+      "id": "OSI-GRP-005",
+      "source": "specification/grapple/README.md",
+      "line": 53,
+      "statement": "The ICD SHALL define approach direction, keep-out volumes, contact surfaces, permitted approach velocities, and abort boundaries.",
+      "part": "Grapple",
+      "part_path": "specification/grapple/README.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": [
+        "A",
+        "T"
+      ]
+    },
+    {
+      "id": "OSI-GRP-006",
+      "source": "specification/grapple/README.md",
+      "line": 54,
+      "statement": "The ICD SHALL define force and moment limits, sign convention, load combinations, duration, safety factors or equivalent basis, and verification evidence for every grapple state.",
+      "part": "Grapple",
+      "part_path": "specification/grapple/README.md",
+      "primary_verification_method": "A",
+      "supplementary_verification_methods": [
+        "T"
+      ]
+    },
+    {
+      "id": "OSI-GRP-007",
+      "source": "specification/grapple/README.md",
+      "line": 55,
+      "statement": "A system SHALL distinguish `CONTACT`, `CAPTURED`, and `LOCKED`; it SHALL NOT infer a later state from an earlier indication or a command acknowledgement.",
+      "part": "Grapple",
+      "part_path": "specification/grapple/README.md",
+      "primary_verification_method": "T",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-GRP-008",
+      "source": "specification/grapple/README.md",
+      "line": 56,
+      "statement": "Transition to `LOCKED` SHALL require independent evidence from at least two separately identified indications or one indication plus an approved independent verification method.",
+      "part": "Grapple",
+      "part_path": "specification/grapple/README.md",
+      "primary_verification_method": "T",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-GRP-009",
+      "source": "specification/grapple/README.md",
+      "line": 57,
+      "statement": "Load transfer SHALL be inhibited until `LOCKED` is confirmed and the applicable load envelope is active.",
+      "part": "Grapple",
+      "part_path": "specification/grapple/README.md",
+      "primary_verification_method": "T",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-GRP-010",
+      "source": "specification/grapple/README.md",
+      "line": 58,
+      "statement": "A client SHALL monitor or otherwise limit loads to the applicable state-dependent envelope and SHALL define response to limit exceedance.",
+      "part": "Grapple",
+      "part_path": "specification/grapple/README.md",
+      "primary_verification_method": "A",
+      "supplementary_verification_methods": [
+        "T"
+      ]
+    },
+    {
+      "id": "OSI-GRP-011",
+      "source": "specification/grapple/README.md",
+      "line": 59,
+      "statement": "The target fixture SHALL remain mechanically retained without target-side power unless the ICD declares an active target mechanism and its safe-loss behavior.",
+      "part": "Grapple",
+      "part_path": "specification/grapple/README.md",
+      "primary_verification_method": "A",
+      "supplementary_verification_methods": [
+        "T"
+      ]
+    },
+    {
+      "id": "OSI-GRP-012",
+      "source": "specification/grapple/README.md",
+      "line": 60,
+      "statement": "The design SHALL define capture behavior for loss of client power, communication, or actuator command at `CONTACT`, `CAPTURED`, `LOCKED`, and `LOAD_TRANSFER`.",
+      "part": "Grapple",
+      "part_path": "specification/grapple/README.md",
+      "primary_verification_method": "T",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-GRP-013",
+      "source": "specification/grapple/README.md",
+      "line": 61,
+      "statement": "Release SHALL require an authorized command, `RELEASE_READY` preconditions, acceptable load state, and positive release confirmation.",
+      "part": "Grapple",
+      "part_path": "specification/grapple/README.md",
+      "primary_verification_method": "T",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-GRP-014",
+      "source": "specification/grapple/README.md",
+      "line": 62,
+      "statement": "A failed or partial capture SHALL inhibit load transfer and provide a mission-approved retreat or contingency response.",
+      "part": "Grapple",
+      "part_path": "specification/grapple/README.md",
+      "primary_verification_method": "T",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-GRP-015",
+      "source": "specification/grapple/README.md",
+      "line": 63,
+      "statement": "A release failure, unexpected release, or conflicting retention indication SHALL enter `FAULT` and inhibit normal servicing transitions.",
+      "part": "Grapple",
+      "part_path": "specification/grapple/README.md",
+      "primary_verification_method": "T",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-GRP-016",
+      "source": "specification/grapple/README.md",
+      "line": 64,
+      "statement": "The ICD SHALL define prohibited target protrusions, keep-out zones, thermal/environmental constraints, contamination controls, and inspection criteria.",
+      "part": "Grapple",
+      "part_path": "specification/grapple/README.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": [
+        "A"
+      ]
+    },
+    {
+      "id": "OSI-GRP-017",
+      "source": "specification/grapple/README.md",
+      "line": 65,
+      "statement": "The ICD SHALL define target-fixture wear, damage, contamination, and reject criteria before flight and after servicing.",
+      "part": "Grapple",
+      "part_path": "specification/grapple/README.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": [
+        "T"
+      ]
+    },
+    {
+      "id": "OSI-GRP-018",
+      "source": "specification/grapple/README.md",
+      "line": 66,
+      "statement": "Every state transition and load-state change SHALL be recorded with time quality, source, indication evidence, and configuration identity.",
+      "part": "Grapple",
+      "part_path": "specification/grapple/README.md",
+      "primary_verification_method": "T",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-GRP-019",
+      "source": "specification/grapple/README.md",
+      "line": 67,
+      "statement": "Release and retreat SHALL NOT produce an uncontrolled object, fragment, or stored-energy release.",
+      "part": "Grapple",
+      "part_path": "specification/grapple/README.md",
+      "primary_verification_method": "A",
+      "supplementary_verification_methods": [
+        "T"
+      ]
+    },
+    {
+      "id": "OSI-GRP-020",
+      "source": "specification/grapple/README.md",
+      "line": 68,
+      "statement": "Client/target compatibility SHALL be checked against the exact family, revision, geometry record, and load envelope before an operation is authorized.",
+      "part": "Grapple",
+      "part_path": "specification/grapple/README.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-ID-001",
+      "source": "specification/identity/README.md",
+      "line": 32,
+      "statement": "Each endpoint SHALL have a stable authority, vehicle, and endpoint identifier, with each identifier's issuing authority recorded.",
+      "part": "Identity",
+      "part_path": "specification/identity/README.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-ID-002",
+      "source": "specification/identity/README.md",
+      "line": 33,
+      "statement": "A session identifier SHALL be unique within the issuing endpoint's retention window and SHALL NOT be reused to resume an expired session.",
+      "part": "Identity",
+      "part_path": "specification/identity/README.md",
+      "primary_verification_method": "A",
+      "supplementary_verification_methods": [
+        "T"
+      ]
+    },
+    {
+      "id": "OSI-ID-003",
+      "source": "specification/identity/README.md",
+      "line": 34,
+      "statement": "Each `HELLO` SHALL advertise the sender identity, OSI edition, implementation configuration, and supported profile identifiers with their revisions.",
+      "part": "Identity",
+      "part_path": "specification/identity/README.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": [
+        "T"
+      ]
+    },
+    {
+      "id": "OSI-ID-004",
+      "source": "specification/identity/README.md",
+      "line": 35,
+      "statement": "The receiver SHALL validate identifier syntax, edition support, profile dependencies, and advertised capabilities before accepting a session.",
+      "part": "Identity",
+      "part_path": "specification/identity/README.md",
+      "primary_verification_method": "T",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-ID-005",
+      "source": "specification/identity/README.md",
+      "line": 36,
+      "statement": "`HELLO_ACK` SHALL identify the selected profile set, session identifier, rejection reason when applicable, and capability differences from the proposed session.",
+      "part": "Identity",
+      "part_path": "specification/identity/README.md",
+      "primary_verification_method": "T",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-ID-006",
+      "source": "specification/identity/README.md",
+      "line": 37,
+      "statement": "A session SHALL enter `ESTABLISHED` only after both endpoints acknowledge the same selected profile set and session identifier.",
+      "part": "Identity",
+      "part_path": "specification/identity/README.md",
+      "primary_verification_method": "T",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-ID-007",
+      "source": "specification/identity/README.md",
+      "line": 38,
+      "statement": "Discovery failure, timeout, identity mismatch, or unsupported mandatory capability SHALL leave the interface unable to execute state-changing commands.",
+      "part": "Identity",
+      "part_path": "specification/identity/README.md",
+      "primary_verification_method": "T",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-ID-008",
+      "source": "specification/identity/README.md",
+      "line": 39,
+      "statement": "An implementation SHALL distinguish configured identity from identity received over the link and report any mismatch as a fault.",
+      "part": "Identity",
+      "part_path": "specification/identity/README.md",
+      "primary_verification_method": "T",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-ID-009",
+      "source": "specification/identity/README.md",
+      "line": 40,
+      "statement": "Capability advertisements SHALL distinguish supported, enabled, unavailable, and not-applicable functions.",
+      "part": "Identity",
+      "part_path": "specification/identity/README.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": [
+        "T"
+      ]
+    },
+    {
+      "id": "OSI-ID-010",
+      "source": "specification/identity/README.md",
+      "line": 41,
+      "statement": "An implementation SHALL provide a controlled capability record even when it does not support runtime discovery.",
+      "part": "Identity",
+      "part_path": "specification/identity/README.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-INSPECT-001",
+      "source": "specification/servicing/inspection.md",
+      "line": 14,
+      "statement": "Inspection SHALL declare sensor type, pose reference, field of view, resolution basis, uncertainty, and environmental conditions.",
+      "part": "Inspection",
+      "part_path": "specification/servicing/inspection.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-INSPECT-002",
+      "source": "specification/servicing/inspection.md",
+      "line": 15,
+      "statement": "Approach and sensing windows SHALL define keep-out volumes, observation limits, and abort boundaries.",
+      "part": "Inspection",
+      "part_path": "specification/servicing/inspection.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": [
+        "T"
+      ]
+    },
+    {
+      "id": "OSI-INSPECT-003",
+      "source": "specification/servicing/inspection.md",
+      "line": 16,
+      "statement": "Data acquisition SHALL identify sensor, geometry, timing, calibration state, data quality, and controlled image or measurement record.",
+      "part": "Inspection",
+      "part_path": "specification/servicing/inspection.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": [
+        "T"
+      ]
+    },
+    {
+      "id": "OSI-INSPECT-004",
+      "source": "specification/servicing/inspection.md",
+      "line": 17,
+      "statement": "Illumination or active sensing SHALL remain within the target and vehicle environmental limits.",
+      "part": "Inspection",
+      "part_path": "specification/servicing/inspection.md",
+      "primary_verification_method": "A",
+      "supplementary_verification_methods": [
+        "T"
+      ]
+    },
+    {
+      "id": "OSI-INSPECT-005",
+      "source": "specification/servicing/inspection.md",
+      "line": 18,
+      "statement": "Inspection actions SHALL NOT alter the target or initiate servicing unless explicitly authorized under a separate profile.",
+      "part": "Inspection",
+      "part_path": "specification/servicing/inspection.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": [
+        "T"
+      ]
+    },
+    {
+      "id": "OSI-INSPECT-006",
+      "source": "specification/servicing/inspection.md",
+      "line": 19,
+      "statement": "Lost sensor, timing, navigation, or communication data SHALL inhibit proximity motion and report the affected mission evidence.",
+      "part": "Inspection",
+      "part_path": "specification/servicing/inspection.md",
+      "primary_verification_method": "T",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-LIFE-001",
+      "source": "specification/lifecycle/README.md",
+      "line": 14,
+      "statement": "A reusable interface SHALL declare a controlled inspection schedule and the conditions that trigger unplanned inspection.",
+      "part": "Lifecycle",
+      "part_path": "specification/lifecycle/README.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-LIFE-002",
+      "source": "specification/lifecycle/README.md",
+      "line": 15,
+      "statement": "Mechanical, electrical, optical, thermal, and sealing wear limits SHALL be identified against a measurement method and acceptance criterion.",
+      "part": "Lifecycle",
+      "part_path": "specification/lifecycle/README.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": [
+        "A",
+        "T"
+      ]
+    },
+    {
+      "id": "OSI-LIFE-003",
+      "source": "specification/lifecycle/README.md",
+      "line": 16,
+      "statement": "Remaining service cycles SHALL be derived from measured wear, qualified load history, and approved damage accumulation rules.",
+      "part": "Lifecycle",
+      "part_path": "specification/lifecycle/README.md",
+      "primary_verification_method": "A",
+      "supplementary_verification_methods": [
+        "T"
+      ]
+    },
+    {
+      "id": "OSI-LIFE-004",
+      "source": "specification/lifecycle/README.md",
+      "line": 17,
+      "statement": "A calibration record SHALL identify reference artifact, date, environment, uncertainty, procedure, and next calibration due condition.",
+      "part": "Lifecycle",
+      "part_path": "specification/lifecycle/README.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": [
+        "T"
+      ]
+    },
+    {
+      "id": "OSI-LIFE-005",
+      "source": "specification/lifecycle/README.md",
+      "line": 18,
+      "statement": "Contamination recovery SHALL define assessment criteria, accepted cleaning or bakeout process, post-process verification, and remaining contamination uncertainty.",
+      "part": "Lifecycle",
+      "part_path": "specification/lifecycle/README.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": [
+        "T"
+      ]
+    },
+    {
+      "id": "OSI-LIFE-006",
+      "source": "specification/lifecycle/README.md",
+      "line": 19,
+      "statement": "Interface maintenance SHALL be authorized, serialized, traceable to hardware configuration, and followed by regression verification.",
+      "part": "Lifecycle",
+      "part_path": "specification/lifecycle/README.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": [
+        "T"
+      ]
+    },
+    {
+      "id": "OSI-LIFE-007",
+      "source": "specification/lifecycle/README.md",
+      "line": 20,
+      "statement": "A non-conforming or untraceable interface component SHALL inhibit affected servicing operations.",
+      "part": "Lifecycle",
+      "part_path": "specification/lifecycle/README.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": [
+        "T"
+      ]
+    },
+    {
+      "id": "OSI-LIFE-008",
+      "source": "specification/lifecycle/README.md",
+      "line": 21,
+      "statement": "Retention of lifecycle evidence SHALL meet mission and applicable regulation requirements; OSI SHALL NOT set a universal retention period.",
+      "part": "Lifecycle",
+      "part_path": "specification/lifecycle/README.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-LIFE-009",
+      "source": "specification/lifecycle/README.md",
+      "line": 22,
+      "statement": "A declared lifetime limit SHALL be enforced independently of mission software and SHALL use at least one independent indication where a safety-critical limit is approached.",
+      "part": "Lifecycle",
+      "part_path": "specification/lifecycle/README.md",
+      "primary_verification_method": "A",
+      "supplementary_verification_methods": [
+        "T"
+      ]
+    },
+    {
+      "id": "OSI-LIFE-010",
+      "source": "specification/lifecycle/README.md",
+      "line": 23,
+      "statement": "Interface retirement SHALL prevent inadvertent reuse and record the reason, disposition, responsible authority, and final hardware state.",
+      "part": "Lifecycle",
+      "part_path": "specification/lifecycle/README.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": [
+        "T"
+      ]
+    },
+    {
+      "id": "OSI-MANIP-001",
+      "source": "specification/servicing/manipulation.md",
+      "line": 14,
+      "statement": "Tool identity, interface datum, mass properties, degrees of freedom, force/torque envelope, and lifecycle state SHALL be recorded.",
+      "part": "Manipulation",
+      "part_path": "specification/servicing/manipulation.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-MANIP-002",
+      "source": "specification/servicing/manipulation.md",
+      "line": 15,
+      "statement": "Tool engagement SHALL require independent latch confirmation and a controlled disengagement sequence.",
+      "part": "Manipulation",
+      "part_path": "specification/servicing/manipulation.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": [
+        "T"
+      ]
+    },
+    {
+      "id": "OSI-MANIP-003",
+      "source": "specification/servicing/manipulation.md",
+      "line": 16,
+      "statement": "Force and torque limits SHALL account for robot, tool, target, and structural uncertainty.",
+      "part": "Manipulation",
+      "part_path": "specification/servicing/manipulation.md",
+      "primary_verification_method": "A",
+      "supplementary_verification_methods": [
+        "T"
+      ]
+    },
+    {
+      "id": "OSI-MANIP-004",
+      "source": "specification/servicing/manipulation.md",
+      "line": 17,
+      "statement": "Manipulation authorization SHALL define workspace, motion limit, stopping distance, command role, and timeout.",
+      "part": "Manipulation",
+      "part_path": "specification/servicing/manipulation.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": [
+        "T"
+      ]
+    },
+    {
+      "id": "OSI-MANIP-005",
+      "source": "specification/servicing/manipulation.md",
+      "line": 18,
+      "statement": "Tool exchange SHALL define tool loss, partial engagement, unexpected motion, control-loss, and abort behavior.",
+      "part": "Manipulation",
+      "part_path": "specification/servicing/manipulation.md",
+      "primary_verification_method": "A",
+      "supplementary_verification_methods": [
+        "T"
+      ]
+    },
+    {
+      "id": "OSI-MANIP-006",
+      "source": "specification/servicing/manipulation.md",
+      "line": 19,
+      "statement": "Tool-actuated functions SHALL remain inhibited until the tool, target interface, and required interlocks agree.",
+      "part": "Manipulation",
+      "part_path": "specification/servicing/manipulation.md",
+      "primary_verification_method": "T",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-MECH-001",
+      "source": "specification/mechanical/README.md",
+      "line": 36,
+      "statement": "The interface SHALL provide a unique identifier, edition, and interface class.",
+      "part": "Mechanical",
+      "part_path": "specification/mechanical/README.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-MECH-002",
+      "source": "specification/mechanical/README.md",
+      "line": 37,
+      "statement": "The coordinate frame SHALL be documented from a traceable physical datum.",
+      "part": "Mechanical",
+      "part_path": "specification/mechanical/README.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-MECH-003",
+      "source": "specification/mechanical/README.md",
+      "line": 38,
+      "statement": "The positive engagement direction SHALL be identified.",
+      "part": "Mechanical",
+      "part_path": "specification/mechanical/README.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-MECH-004",
+      "source": "specification/mechanical/README.md",
+      "line": 39,
+      "statement": "The alignment and capture envelope SHALL be defined independently from structural load limits.",
+      "part": "Mechanical",
+      "part_path": "specification/mechanical/README.md",
+      "primary_verification_method": "A",
+      "supplementary_verification_methods": [
+        "T"
+      ]
+    },
+    {
+      "id": "OSI-MECH-005",
+      "source": "specification/mechanical/README.md",
+      "line": 40,
+      "statement": "Keep-out volumes SHALL be specified for every moving interface element.",
+      "part": "Mechanical",
+      "part_path": "specification/mechanical/README.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": [
+        "A"
+      ]
+    },
+    {
+      "id": "OSI-MECH-006",
+      "source": "specification/mechanical/README.md",
+      "line": 41,
+      "statement": "Structural attachment interfaces SHALL declare load directions and allowable load conditions.",
+      "part": "Mechanical",
+      "part_path": "specification/mechanical/README.md",
+      "primary_verification_method": "A",
+      "supplementary_verification_methods": [
+        "T"
+      ]
+    },
+    {
+      "id": "OSI-MECH-007",
+      "source": "specification/mechanical/README.md",
+      "line": 42,
+      "statement": "A mechanical interface SHALL include a documented disengagement method.",
+      "part": "Mechanical",
+      "part_path": "specification/mechanical/README.md",
+      "primary_verification_method": "D",
+      "supplementary_verification_methods": [
+        "T"
+      ]
+    },
+    {
+      "id": "OSI-MECH-008",
+      "source": "specification/mechanical/README.md",
+      "line": 43,
+      "statement": "Mating features SHALL expose no uncontrolled sharp edges within the published engagement envelope.",
+      "part": "Mechanical",
+      "part_path": "specification/mechanical/README.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": [
+        "T"
+      ]
+    },
+    {
+      "id": "OSI-MECH-009",
+      "source": "specification/mechanical/README.md",
+      "line": 44,
+      "statement": "Interface materials SHALL declare outgassing or contamination constraints where flight hardware is affected.",
+      "part": "Mechanical",
+      "part_path": "specification/mechanical/README.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": [
+        "A"
+      ]
+    },
+    {
+      "id": "OSI-MECH-010",
+      "source": "specification/mechanical/README.md",
+      "line": 45,
+      "statement": "The capture and approach envelope SHALL define approach direction, entry volume, permitted motion, and abort boundary.",
+      "part": "Mechanical",
+      "part_path": "specification/mechanical/README.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": [
+        "A",
+        "T"
+      ]
+    },
+    {
+      "id": "OSI-MECH-011",
+      "source": "specification/mechanical/README.md",
+      "line": 46,
+      "statement": "Relative motion SHALL NOT cause collision within a published keep-out volume before structural capture is confirmed.",
+      "part": "Mechanical",
+      "part_path": "specification/mechanical/README.md",
+      "primary_verification_method": "A",
+      "supplementary_verification_methods": [
+        "T"
+      ]
+    },
+    {
+      "id": "OSI-MECH-012",
+      "source": "specification/mechanical/README.md",
+      "line": 47,
+      "statement": "Capture confirmation SHALL require independent evidence from position, state, or mechanism indications.",
+      "part": "Mechanical",
+      "part_path": "specification/mechanical/README.md",
+      "primary_verification_method": "T",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-MECH-013",
+      "source": "specification/mechanical/README.md",
+      "line": 48,
+      "statement": "Structural loads SHALL be constrained against maximum predicted relative mass, inertia, velocity, and control uncertainty.",
+      "part": "Mechanical",
+      "part_path": "specification/mechanical/README.md",
+      "primary_verification_method": "A",
+      "supplementary_verification_methods": [
+        "T"
+      ]
+    },
+    {
+      "id": "OSI-MECH-014",
+      "source": "specification/mechanical/README.md",
+      "line": 49,
+      "statement": "The interface SHALL provide a controlled separation sequence that does not release uncontrolled debris or stored energy.",
+      "part": "Mechanical",
+      "part_path": "specification/mechanical/README.md",
+      "primary_verification_method": "D",
+      "supplementary_verification_methods": [
+        "T"
+      ]
+    },
+    {
+      "id": "OSI-MECH-015",
+      "source": "specification/mechanical/README.md",
+      "line": 50,
+      "statement": "The interface SHALL define a passive state that does not require spacecraft power or command continuity.",
+      "part": "Mechanical",
+      "part_path": "specification/mechanical/README.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": [
+        "T"
+      ]
+    },
+    {
+      "id": "OSI-MECH-016",
+      "source": "specification/mechanical/README.md",
+      "line": 51,
+      "statement": "The interface definition SHALL specify all mating geometry, datum dimensions, tolerances, units, and coordinate transformations needed to assess compatibility.",
+      "part": "Mechanical",
+      "part_path": "specification/mechanical/README.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": [
+        "A"
+      ]
+    },
+    {
+      "id": "OSI-MECH-017",
+      "source": "specification/mechanical/README.md",
+      "line": 52,
+      "statement": "The interface definition SHALL state the approach, alignment, capture, and release envelopes, including allowable relative position and attitude errors where applicable.",
+      "part": "Mechanical",
+      "part_path": "specification/mechanical/README.md",
+      "primary_verification_method": "A",
+      "supplementary_verification_methods": [
+        "T"
+      ]
+    },
+    {
+      "id": "OSI-MECH-018",
+      "source": "specification/mechanical/README.md",
+      "line": 53,
+      "statement": "Structural limits SHALL identify load and moment components, sign convention, limit/ultimate or equivalent basis, load combinations, and the analysis or test evidence establishing each limit.",
+      "part": "Mechanical",
+      "part_path": "specification/mechanical/README.md",
+      "primary_verification_method": "A",
+      "supplementary_verification_methods": [
+        "T"
+      ]
+    },
+    {
+      "id": "OSI-MECH-019",
+      "source": "specification/mechanical/README.md",
+      "line": 54,
+      "statement": "The interface definition SHALL specify applicable thermal, vacuum, radiation, contamination, lubrication, and material compatibility constraints.",
+      "part": "Mechanical",
+      "part_path": "specification/mechanical/README.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": [
+        "A",
+        "T"
+      ]
+    },
+    {
+      "id": "OSI-MECH-020",
+      "source": "specification/mechanical/README.md",
+      "line": 55,
+      "statement": "Every mechanically detectable state SHALL have defined indication, validity, and fault criteria, including disagreement behavior between indicators.",
+      "part": "Mechanical",
+      "part_path": "specification/mechanical/README.md",
+      "primary_verification_method": "T",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-MECH-021",
+      "source": "specification/mechanical/README.md",
+      "line": 56,
+      "statement": "The interface definition SHALL identify inspection features, acceptance criteria, wear limits, and any required post-mating inspection.",
+      "part": "Mechanical",
+      "part_path": "specification/mechanical/README.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": [
+        "T"
+      ]
+    },
+    {
+      "id": "OSI-NET-001",
+      "source": "specification/software/bindings/ethernet-tcp.md",
+      "line": 50,
+      "statement": "A binding endpoint SHALL implement IP/Ethernet, TCP, TLS 1.3, the record framing in this document, UTF-8, and JSON as an ordered stack.",
+      "part": "Ethernet/TCP Binding",
+      "part_path": "specification/software/bindings/ethernet-tcp.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": [
+        "T"
+      ]
+    },
+    {
+      "id": "OSI-NET-002",
+      "source": "specification/software/bindings/ethernet-tcp.md",
+      "line": 51,
+      "statement": "A record SHALL use a four-octet unsigned network-byte-order body length and contain exactly one JSON object.",
+      "part": "Ethernet/TCP Binding",
+      "part_path": "specification/software/bindings/ethernet-tcp.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": [
+        "T"
+      ]
+    },
+    {
+      "id": "OSI-NET-003",
+      "source": "specification/software/bindings/ethernet-tcp.md",
+      "line": 52,
+      "statement": "A receiver SHALL reject a zero-length or greater-than-1,048,576-octet body before allocating a body buffer.",
+      "part": "Ethernet/TCP Binding",
+      "part_path": "specification/software/bindings/ethernet-tcp.md",
+      "primary_verification_method": "T",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-NET-004",
+      "source": "specification/software/bindings/ethernet-tcp.md",
+      "line": 53,
+      "statement": "The negotiated record maximum SHALL default to 65,536 octets and SHALL NOT exceed the hard maximum.",
+      "part": "Ethernet/TCP Binding",
+      "part_path": "specification/software/bindings/ethernet-tcp.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": [
+        "T"
+      ]
+    },
+    {
+      "id": "OSI-NET-005",
+      "source": "specification/software/bindings/ethernet-tcp.md",
+      "line": 54,
+      "statement": "A receiver SHALL handle partial headers, partial bodies, and multiple consecutive records without relying on TCP segment boundaries.",
+      "part": "Ethernet/TCP Binding",
+      "part_path": "specification/software/bindings/ethernet-tcp.md",
+      "primary_verification_method": "T",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-NET-006",
+      "source": "specification/software/bindings/ethernet-tcp.md",
+      "line": 55,
+      "statement": "A connection SHALL complete TLS 1.3 mutual authentication before OSI application messages are accepted.",
+      "part": "Ethernet/TCP Binding",
+      "part_path": "specification/software/bindings/ethernet-tcp.md",
+      "primary_verification_method": "T",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-NET-007",
+      "source": "specification/software/bindings/ethernet-tcp.md",
+      "line": 56,
+      "statement": "TLS 1.3 early data SHALL be disabled.",
+      "part": "Ethernet/TCP Binding",
+      "part_path": "specification/software/bindings/ethernet-tcp.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": [
+        "T"
+      ]
+    },
+    {
+      "id": "OSI-NET-008",
+      "source": "specification/software/bindings/ethernet-tcp.md",
+      "line": 57,
+      "statement": "Certificate identity SHALL be checked against the configured OSI endpoint identity and mission trust policy.",
+      "part": "Ethernet/TCP Binding",
+      "part_path": "specification/software/bindings/ethernet-tcp.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": [
+        "T"
+      ]
+    },
+    {
+      "id": "OSI-NET-009",
+      "source": "specification/software/bindings/ethernet-tcp.md",
+      "line": 58,
+      "statement": "An endpoint SHALL close or inhibit the session on certificate, integrity, protocol, or peer-identity validation failure.",
+      "part": "Ethernet/TCP Binding",
+      "part_path": "specification/software/bindings/ethernet-tcp.md",
+      "primary_verification_method": "T",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-NET-010",
+      "source": "specification/software/bindings/ethernet-tcp.md",
+      "line": 59,
+      "statement": "OSI session negotiation SHALL complete before state-changing commands are accepted.",
+      "part": "Ethernet/TCP Binding",
+      "part_path": "specification/software/bindings/ethernet-tcp.md",
+      "primary_verification_method": "T",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-NET-011",
+      "source": "specification/software/bindings/ethernet-tcp.md",
+      "line": 60,
+      "statement": "A new TCP connection SHALL establish a new session identifier and SHALL NOT automatically replay pending state-changing commands.",
+      "part": "Ethernet/TCP Binding",
+      "part_path": "specification/software/bindings/ethernet-tcp.md",
+      "primary_verification_method": "T",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-NET-012",
+      "source": "specification/software/bindings/ethernet-tcp.md",
+      "line": 61,
+      "statement": "Listener addresses, port, allowed peers, record maximum, heartbeat interval, and timeout values SHALL be controlled by the ICD.",
+      "part": "Ethernet/TCP Binding",
+      "part_path": "specification/software/bindings/ethernet-tcp.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-NET-013",
+      "source": "specification/software/bindings/ethernet-tcp.md",
+      "line": 62,
+      "statement": "TCP keepalive SHALL NOT substitute for application-level OSI heartbeat and fault behavior.",
+      "part": "Ethernet/TCP Binding",
+      "part_path": "specification/software/bindings/ethernet-tcp.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": [
+        "T"
+      ]
+    },
+    {
+      "id": "OSI-NET-014",
+      "source": "specification/software/bindings/ethernet-tcp.md",
+      "line": 63,
+      "statement": "A binding implementation SHALL provide tests for fragmented records, coalesced records, invalid lengths, invalid UTF-8, malformed JSON, TLS failure, and reconnect behavior.",
+      "part": "Ethernet/TCP Binding",
+      "part_path": "specification/software/bindings/ethernet-tcp.md",
+      "primary_verification_method": "T",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-NET-015",
+      "source": "specification/software/bindings/ethernet-tcp.md",
+      "line": 64,
+      "statement": "Endpoints SHALL advertise `payload.maximum_record_body` in `HELLO` when configured; `HELLO_ACK.payload.maximum_record_body` SHALL be the minimum endpoint and ICD limit, with 65,536 octets used when a value is absent.",
+      "part": "Ethernet/TCP Binding",
+      "part_path": "specification/software/bindings/ethernet-tcp.md",
+      "primary_verification_method": "T",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-NET-016",
+      "source": "specification/software/bindings/ethernet-tcp.md",
+      "line": 65,
+      "statement": "A receiver SHALL reject JSON objects containing duplicate member names.",
+      "part": "Ethernet/TCP Binding",
+      "part_path": "specification/software/bindings/ethernet-tcp.md",
+      "primary_verification_method": "T",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-NET-017",
+      "source": "specification/software/bindings/ethernet-tcp.md",
+      "line": 66,
+      "statement": "The mission security plan SHALL define a deterministic mapping from each authenticated certificate identity to one configured OSI endpoint identifier, and a receiver SHALL reject messages whose `source` does not match the authenticated peer.",
+      "part": "Ethernet/TCP Binding",
+      "part_path": "specification/software/bindings/ethernet-tcp.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": [
+        "T"
+      ]
+    },
+    {
+      "id": "OSI-NET-018",
+      "source": "specification/software/bindings/ethernet-tcp.md",
+      "line": 67,
+      "statement": "An endpoint SHALL send `HELLO` with sequence `1`, increment each subsequent per-direction session sequence by exactly one without wrap, and close the connection on a repeated, skipped, or regressing sequence before processing that message.",
+      "part": "Ethernet/TCP Binding",
+      "part_path": "specification/software/bindings/ethernet-tcp.md",
+      "primary_verification_method": "T",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-OPS-001",
+      "source": "specification/operations/README.md",
+      "line": 39,
+      "statement": "Each mission SHALL define an approved operational state machine using this part's phases or document equivalent states and their mapping.",
+      "part": "Operations",
+      "part_path": "specification/operations/README.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-OPS-002",
+      "source": "specification/operations/README.md",
+      "line": 40,
+      "statement": "Each transition SHALL specify its entry conditions, authorizing role, required evidence, timeout, and failure response.",
+      "part": "Operations",
+      "part_path": "specification/operations/README.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": [
+        "T"
+      ]
+    },
+    {
+      "id": "OSI-OPS-003",
+      "source": "specification/operations/README.md",
+      "line": 41,
+      "statement": "The mission SHALL define navigation validity criteria and uncertainty limits for every phase in which relative motion is permitted.",
+      "part": "Operations",
+      "part_path": "specification/operations/README.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": [
+        "A"
+      ]
+    },
+    {
+      "id": "OSI-OPS-004",
+      "source": "specification/operations/README.md",
+      "line": 42,
+      "statement": "The mission SHALL define hold points and retreat/abort boundaries before proximity operations begin.",
+      "part": "Operations",
+      "part_path": "specification/operations/README.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": [
+        "A"
+      ]
+    },
+    {
+      "id": "OSI-OPS-005",
+      "source": "specification/operations/README.md",
+      "line": 43,
+      "statement": "Approach SHALL be inhibited when required navigation, communication, target-state, or authorization inputs are invalid or stale.",
+      "part": "Operations",
+      "part_path": "specification/operations/README.md",
+      "primary_verification_method": "T",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-OPS-006",
+      "source": "specification/operations/README.md",
+      "line": 44,
+      "statement": "Command authority and abort authority SHALL be separately identified; an abort command SHALL NOT depend solely on the servicing data interface.",
+      "part": "Operations",
+      "part_path": "specification/operations/README.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": [
+        "T"
+      ]
+    },
+    {
+      "id": "OSI-OPS-007",
+      "source": "specification/operations/README.md",
+      "line": 45,
+      "statement": "The mission SHALL define collision-avoidance maneuver authority, decision latency, required resources, and communication-loss behavior.",
+      "part": "Operations",
+      "part_path": "specification/operations/README.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": [
+        "A",
+        "T"
+      ]
+    },
+    {
+      "id": "OSI-OPS-008",
+      "source": "specification/operations/README.md",
+      "line": 46,
+      "statement": "Capture SHALL NOT be declared until the mechanical mate criteria and independent confirmation evidence defined by the mechanical profile are satisfied.",
+      "part": "Operations",
+      "part_path": "specification/operations/README.md",
+      "primary_verification_method": "T",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-OPS-009",
+      "source": "specification/operations/README.md",
+      "line": 47,
+      "statement": "Load transfer or power transfer SHALL NOT begin until the applicable mechanical and electrical interlocks report valid states.",
+      "part": "Operations",
+      "part_path": "specification/operations/README.md",
+      "primary_verification_method": "T",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-OPS-010",
+      "source": "specification/operations/README.md",
+      "line": 48,
+      "statement": "Servicing actions SHALL be inhibited unless the required target state, interface state, and mission authorization are confirmed.",
+      "part": "Operations",
+      "part_path": "specification/operations/README.md",
+      "primary_verification_method": "T",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-OPS-011",
+      "source": "specification/operations/README.md",
+      "line": 49,
+      "statement": "Separation SHALL require a declared release authority, a completed pre-release checklist, and confirmation that no prohibited energy or data path remains.",
+      "part": "Operations",
+      "part_path": "specification/operations/README.md",
+      "primary_verification_method": "T",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-OPS-012",
+      "source": "specification/operations/README.md",
+      "line": 50,
+      "statement": "The mission SHALL define a safe response for loss of navigation, loss of command, loss of telemetry, target anomaly, and unexpected relative motion for each phase.",
+      "part": "Operations",
+      "part_path": "specification/operations/README.md",
+      "primary_verification_method": "T",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-OPS-013",
+      "source": "specification/operations/README.md",
+      "line": 51,
+      "statement": "Abort logic SHALL NOT depend on the same single sensor, command path, or software function whose failure initiates the abort.",
+      "part": "Operations",
+      "part_path": "specification/operations/README.md",
+      "primary_verification_method": "A",
+      "supplementary_verification_methods": [
+        "T"
+      ]
+    },
+    {
+      "id": "OSI-OPS-014",
+      "source": "specification/operations/README.md",
+      "line": 52,
+      "statement": "Operational state, authorization, relative-motion status, mate state, and active fault state SHALL be recorded with a common time basis or a declared time-correlation error.",
+      "part": "Operations",
+      "part_path": "specification/operations/README.md",
+      "primary_verification_method": "T",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-OPS-015",
+      "source": "specification/operations/README.md",
+      "line": 53,
+      "statement": "A transition to `SAFE` SHALL identify which mechanisms, electrical circuits, propulsion functions, and communication links remain enabled.",
+      "part": "Operations",
+      "part_path": "specification/operations/README.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": [
+        "T"
+      ]
+    },
+    {
+      "id": "OSI-OPS-016",
+      "source": "specification/operations/README.md",
+      "line": 54,
+      "statement": "The mission SHALL define a contingency plan for incomplete capture, partial mate, unexpected release, and failure to achieve separation.",
+      "part": "Operations",
+      "part_path": "specification/operations/README.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": [
+        "A",
+        "T"
+      ]
+    },
+    {
+      "id": "OSI-OPS-017",
+      "source": "specification/operations/README.md",
+      "line": 55,
+      "statement": "An autonomous transition SHALL be bounded by an approved mission rule and SHALL be reported to the other vehicle when communications permit.",
+      "part": "Operations",
+      "part_path": "specification/operations/README.md",
+      "primary_verification_method": "T",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-OPS-018",
+      "source": "specification/operations/README.md",
+      "line": 56,
+      "statement": "Before operations, the mission SHALL verify that interface-specific operational limits are consistent across both vehicles' controlled interface documents.",
+      "part": "Operations",
+      "part_path": "specification/operations/README.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": [
+        "A"
+      ]
+    },
+    {
+      "id": "OSI-PAYLOAD-001",
+      "source": "specification/servicing/payload.md",
+      "line": 14,
+      "statement": "The payload interface SHALL declare mass properties, center of gravity, retention envelope, datum, and handling constraints.",
+      "part": "Payload Exchange",
+      "part_path": "specification/servicing/payload.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-PAYLOAD-002",
+      "source": "specification/servicing/payload.md",
+      "line": 15,
+      "statement": "Transfer SHALL require positive retention indication and independent mate, load, and alignment evidence.",
+      "part": "Payload Exchange",
+      "part_path": "specification/servicing/payload.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": [
+        "T"
+      ]
+    },
+    {
+      "id": "OSI-PAYLOAD-003",
+      "source": "specification/servicing/payload.md",
+      "line": 16,
+      "statement": "Payload release SHALL require release authority and an independently confirmed safe body-relative disposition.",
+      "part": "Payload Exchange",
+      "part_path": "specification/servicing/payload.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": [
+        "T"
+      ]
+    },
+    {
+      "id": "OSI-PAYLOAD-004",
+      "source": "specification/servicing/payload.md",
+      "line": 17,
+      "statement": "Payload identity, revision, owner, and authorization SHALL be recorded across transfer.",
+      "part": "Payload Exchange",
+      "part_path": "specification/servicing/payload.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": [
+        "T"
+      ]
+    },
+    {
+      "id": "OSI-PAYLOAD-005",
+      "source": "specification/servicing/payload.md",
+      "line": 18,
+      "statement": "Electrical, thermal, optical, and data isolation SHALL be controlled independently of mechanical retention.",
+      "part": "Payload Exchange",
+      "part_path": "specification/servicing/payload.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": [
+        "T"
+      ]
+    },
+    {
+      "id": "OSI-PAYLOAD-006",
+      "source": "specification/servicing/payload.md",
+      "line": 19,
+      "statement": "The interface SHALL define partial transfer, dropped-payload prevention, unexpected release, and post-release inspection behavior.",
+      "part": "Payload Exchange",
+      "part_path": "specification/servicing/payload.md",
+      "primary_verification_method": "A",
+      "supplementary_verification_methods": [
+        "T"
+      ]
+    },
+    {
+      "id": "OSI-REFUEL-001",
+      "source": "specification/servicing/refueling.md",
+      "line": 14,
+      "statement": "Fluid identity, composition, contamination limits, and allowable temperature/pressure SHALL be declared in a controlled ICD.",
+      "part": "Refueling",
+      "part_path": "specification/servicing/refueling.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-REFUEL-002",
+      "source": "specification/servicing/refueling.md",
+      "line": 15,
+      "statement": "The system SHALL establish positive mate, isolation, leakage-path, and deenergized states before transfer is enabled.",
+      "part": "Refueling",
+      "part_path": "specification/servicing/refueling.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": [
+        "T"
+      ]
+    },
+    {
+      "id": "OSI-REFUEL-003",
+      "source": "specification/servicing/refueling.md",
+      "line": 16,
+      "statement": "Transfer authorization SHALL identify commanding role, source, destination, maximum quantity, maximum rate, timeout, and stop condition.",
+      "part": "Refueling",
+      "part_path": "specification/servicing/refueling.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": [
+        "T"
+      ]
+    },
+    {
+      "id": "OSI-REFUEL-004",
+      "source": "specification/servicing/refueling.md",
+      "line": 17,
+      "statement": "Quantity accounting SHALL include source, delivered, residual, uncertainty, and anomaly state.",
+      "part": "Refueling",
+      "part_path": "specification/servicing/refueling.md",
+      "primary_verification_method": "A",
+      "supplementary_verification_methods": [
+        "T"
+      ]
+    },
+    {
+      "id": "OSI-REFUEL-005",
+      "source": "specification/servicing/refueling.md",
+      "line": 18,
+      "statement": "Leak detection or an equivalent independent hazard control SHALL remain active throughout transfer and controlled shutdown.",
+      "part": "Refueling",
+      "part_path": "specification/servicing/refueling.md",
+      "primary_verification_method": "T",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-REFUEL-006",
+      "source": "specification/servicing/refueling.md",
+      "line": 19,
+      "statement": "The system SHALL inhibit transfer for incompatible fluid, pressure, temperature, mate, or authorization state.",
+      "part": "Refueling",
+      "part_path": "specification/servicing/refueling.md",
+      "primary_verification_method": "T",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-REFUEL-007",
+      "source": "specification/servicing/refueling.md",
+      "line": 20,
+      "statement": "Emergency stop SHALL isolate hazardous energy and fluid paths by the mission-approved safe disposition.",
+      "part": "Refueling",
+      "part_path": "specification/servicing/refueling.md",
+      "primary_verification_method": "D",
+      "supplementary_verification_methods": [
+        "T"
+      ]
+    },
+    {
+      "id": "OSI-REFUEL-008",
+      "source": "specification/servicing/refueling.md",
+      "line": 21,
+      "statement": "The ICD SHALL define nominal, partial, trapped-fluid, leak, loss-of-communication, and abort sequences.",
+      "part": "Refueling",
+      "part_path": "specification/servicing/refueling.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": [
+        "T"
+      ]
+    },
+    {
+      "id": "OSI-REL-001",
+      "source": "specification/lifecycle/releases.md",
+      "line": 14,
+      "statement": "A release SHALL declare maturity as DRAFT, RELEASE-CANDIDATE, RATIFIED, or RETIRED.",
+      "part": "Release Lifecycle",
+      "part_path": "specification/lifecycle/releases.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-REL-002",
+      "source": "specification/lifecycle/releases.md",
+      "line": 16,
+      "statement": "Semantic versioning SHALL apply as MAJOR for incompatible requirements, MINOR for compatible additions, and PATCH for interpretation-only corrections.",
+      "part": "Release Lifecycle",
+      "part_path": "specification/lifecycle/releases.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-REL-003",
+      "source": "specification/lifecycle/releases.md",
+      "line": 19,
+      "statement": "Major and minor versions SHALL publish migration and compatibility guides before release.",
+      "part": "Release Lifecycle",
+      "part_path": "specification/lifecycle/releases.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-REL-004",
+      "source": "specification/lifecycle/releases.md",
+      "line": 21,
+      "statement": "A pre-1.0 release SHALL state that incompatible change remains possible and SHALL NOT imply 1.0 ratification.",
+      "part": "Release Lifecycle",
+      "part_path": "specification/lifecycle/releases.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-REL-005",
+      "source": "specification/lifecycle/releases.md",
+      "line": 23,
+      "statement": "A deprecated identifier SHALL remain reserved and SHALL retain a migration target and retirement date.",
+      "part": "Release Lifecycle",
+      "part_path": "specification/lifecycle/releases.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-REL-006",
+      "source": "specification/lifecycle/releases.md",
+      "line": 25,
+      "statement": "Errata SHALL be immutable, numbered, dated, and traceable to affected requirements and releases.",
+      "part": "Release Lifecycle",
+      "part_path": "specification/lifecycle/releases.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-REL-007",
+      "source": "specification/lifecycle/releases.md",
+      "line": 27,
+      "statement": "A supported release SHALL publish support start, end, LTS status, maintenance owner, and escalation channel.",
+      "part": "Release Lifecycle",
+      "part_path": "specification/lifecycle/releases.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-REL-008",
+      "source": "specification/lifecycle/releases.md",
+      "line": 29,
+      "statement": "Security advisories SHALL identify affected profile, configuration, severity, exploit preconditions, mitigations, fixed release, and disclosure date.",
+      "part": "Release Lifecycle",
+      "part_path": "specification/lifecycle/releases.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": [
+        "T"
+      ]
+    },
+    {
+      "id": "OSI-REL-009",
+      "source": "specification/lifecycle/releases.md",
+      "line": 31,
+      "statement": "Published releases SHALL include source tag, changelog, SBOM, provenance, signatures, verification instructions, and artifact hashes.",
+      "part": "Release Lifecycle",
+      "part_path": "specification/lifecycle/releases.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": [
+        "T"
+      ]
+    },
+    {
+      "id": "OSI-REL-010",
+      "source": "specification/lifecycle/releases.md",
+      "line": 33,
+      "statement": "A release artifact SHALL be immutable; correction requires a new patch, tag, and superseded-artifact notice.",
+      "part": "Release Lifecycle",
+      "part_path": "specification/lifecycle/releases.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-REL-011",
+      "source": "specification/lifecycle/releases.md",
+      "line": 35,
+      "statement": "LTS policies SHALL define defect support, security support, schema support, test-harness support, and end-of-life transitions.",
+      "part": "Release Lifecycle",
+      "part_path": "specification/lifecycle/releases.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-REL-012",
+      "source": "specification/lifecycle/releases.md",
+      "line": 37,
+      "statement": "Withdrawal SHALL preserve history and prevent reuse of withdrawn requirement identifiers or conformance marks.",
+      "part": "Release Lifecycle",
+      "part_path": "specification/lifecycle/releases.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-SEC-001",
+      "source": "specification/security/README.md",
+      "line": 32,
+      "statement": "A security plan SHALL identify protected assets, trust boundaries, threat assumptions, mission roles, and required security properties for every declared profile.",
+      "part": "Security",
+      "part_path": "specification/security/README.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": [
+        "A"
+      ]
+    },
+    {
+      "id": "OSI-SEC-002",
+      "source": "specification/security/README.md",
+      "line": 33,
+      "statement": "An endpoint SHALL authenticate peer identity before accepting state-changing commands.",
+      "part": "Security",
+      "part_path": "specification/security/README.md",
+      "primary_verification_method": "T",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-SEC-003",
+      "source": "specification/security/README.md",
+      "line": 34,
+      "statement": "State-changing messages SHALL be protected against unauthorized modification and replay using a mission-approved mechanism.",
+      "part": "Security",
+      "part_path": "specification/security/README.md",
+      "primary_verification_method": "A",
+      "supplementary_verification_methods": [
+        "T"
+      ]
+    },
+    {
+      "id": "OSI-SEC-004",
+      "source": "specification/security/README.md",
+      "line": 35,
+      "statement": "Authorization SHALL be checked for each state-changing operation against authenticated identity, assigned role, current state, and command parameters.",
+      "part": "Security",
+      "part_path": "specification/security/README.md",
+      "primary_verification_method": "T",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-SEC-005",
+      "source": "specification/security/README.md",
+      "line": 36,
+      "statement": "A failure to authenticate, verify integrity, or establish freshness SHALL fail closed for state-changing operations.",
+      "part": "Security",
+      "part_path": "specification/security/README.md",
+      "primary_verification_method": "T",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-SEC-006",
+      "source": "specification/security/README.md",
+      "line": 37,
+      "statement": "Emergency abort behavior SHALL have an explicitly analyzed security and availability design; it SHALL NOT silently bypass authentication or safety policy.",
+      "part": "Security",
+      "part_path": "specification/security/README.md",
+      "primary_verification_method": "A",
+      "supplementary_verification_methods": [
+        "T"
+      ]
+    },
+    {
+      "id": "OSI-SEC-007",
+      "source": "specification/security/README.md",
+      "line": 38,
+      "statement": "Credential provisioning, ownership, rotation, revocation, recovery, and end-of-life destruction SHALL be defined by the mission security plan.",
+      "part": "Security",
+      "part_path": "specification/security/README.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": [
+        "A"
+      ]
+    },
+    {
+      "id": "OSI-SEC-008",
+      "source": "specification/security/README.md",
+      "line": 39,
+      "statement": "An endpoint SHALL reject revoked, expired, unknown, or out-of-scope credentials and report the failure without revealing secret material.",
+      "part": "Security",
+      "part_path": "specification/security/README.md",
+      "primary_verification_method": "T",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-SEC-009",
+      "source": "specification/security/README.md",
+      "line": 40,
+      "statement": "Security logs SHALL record identity, operation, authorization result, time quality, and outcome without storing credentials or reusable authenticators.",
+      "part": "Security",
+      "part_path": "specification/security/README.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": [
+        "T"
+      ]
+    },
+    {
+      "id": "OSI-SEC-010",
+      "source": "specification/security/README.md",
+      "line": 41,
+      "statement": "An implementation SHALL define recovery behavior for loss of trust service, credential compromise, integrity failure, and security-monitor failure.",
+      "part": "Security",
+      "part_path": "specification/security/README.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": [
+        "T"
+      ]
+    },
+    {
+      "id": "OSI-SEC-011",
+      "source": "specification/security/README.md",
+      "line": 42,
+      "statement": "Confidentiality SHALL be applied when required by mission data classification; the selected mechanism and protected data scope SHALL be documented.",
+      "part": "Security",
+      "part_path": "specification/security/README.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": [
+        "A",
+        "T"
+      ]
+    },
+    {
+      "id": "OSI-SEC-012",
+      "source": "specification/security/README.md",
+      "line": 43,
+      "statement": "Security controls SHALL be verified against malformed, replayed, unauthorized, revoked, and integrity-failed messages.",
+      "part": "Security",
+      "part_path": "specification/security/README.md",
+      "primary_verification_method": "T",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-SEC-013",
+      "source": "specification/security/README.md",
+      "line": 44,
+      "statement": "A software or configuration update affecting trust decisions SHALL be authenticated, integrity-checked, authorized, and auditable.",
+      "part": "Security",
+      "part_path": "specification/security/README.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": [
+        "T"
+      ]
+    },
+    {
+      "id": "OSI-SEC-014",
+      "source": "specification/security/README.md",
+      "line": 45,
+      "statement": "Resource exhaustion controls SHALL bound message size, session count, retry rate, and unauthenticated work according to the transport binding.",
+      "part": "Security",
+      "part_path": "specification/security/README.md",
+      "primary_verification_method": "A",
+      "supplementary_verification_methods": [
+        "T"
+      ]
+    },
+    {
+      "id": "OSI-SECH-001",
+      "source": "specification/security/hardened-profile.md",
+      "line": 14,
+      "statement": "A hardened implementation SHALL publish the approved algorithm, suite, key type, minimum strength, and cryptographic protocol revision in its security record.",
+      "part": "Hardened Security",
+      "part_path": "specification/security/hardened-profile.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-SECH-002",
+      "source": "specification/security/hardened-profile.md",
+      "line": 15,
+      "statement": "Trust anchors SHALL support staged rotation with overlap, activation, revocation, rollback, and end-of-life states.",
+      "part": "Hardened Security",
+      "part_path": "specification/security/hardened-profile.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": [
+        "T"
+      ]
+    },
+    {
+      "id": "OSI-SECH-003",
+      "source": "specification/security/hardened-profile.md",
+      "line": 16,
+      "statement": "Credential compromise SHALL cause immediate revocation of affected identities and bounded propagation to peer trust stores.",
+      "part": "Hardened Security",
+      "part_path": "specification/security/hardened-profile.md",
+      "primary_verification_method": "T",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-SECH-004",
+      "source": "specification/security/hardened-profile.md",
+      "line": 17,
+      "statement": "Algorithm deprecation SHALL produce a secure migration window and SHALL be logged without accepting deprecated algorithms for state-changing commands after the window.",
+      "part": "Hardened Security",
+      "part_path": "specification/security/hardened-profile.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": [
+        "T"
+      ]
+    },
+    {
+      "id": "OSI-SECH-005",
+      "source": "specification/security/hardened-profile.md",
+      "line": 18,
+      "statement": "The security plan SHALL define independent abort and safety availability behavior for loss of trust service and security-monitor failure.",
+      "part": "Hardened Security",
+      "part_path": "specification/security/hardened-profile.md",
+      "primary_verification_method": "A",
+      "supplementary_verification_methods": [
+        "T"
+      ]
+    },
+    {
+      "id": "OSI-SECH-006",
+      "source": "specification/security/hardened-profile.md",
+      "line": 19,
+      "statement": "Security degradation SHALL fail closed for state-changing operations unless the mission-approved design explicitly preserves an independently authorized safety function.",
+      "part": "Hardened Security",
+      "part_path": "specification/security/hardened-profile.md",
+      "primary_verification_method": "T",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-SECH-007",
+      "source": "specification/security/hardened-profile.md",
+      "line": 20,
+      "statement": "A compromise investigation SHALL preserve sequence, authorization, time-quality, configuration, and anomaly evidence without retaining reusable authenticators.",
+      "part": "Hardened Security",
+      "part_path": "specification/security/hardened-profile.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": [
+        "T"
+      ]
+    },
+    {
+      "id": "OSI-SECH-008",
+      "source": "specification/security/hardened-profile.md",
+      "line": 21,
+      "statement": "Trust-store or security-policy updates SHALL be authenticated, integrity-protected, authorized, atomic, auditable, and regression-tested.",
+      "part": "Hardened Security",
+      "part_path": "specification/security/hardened-profile.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": [
+        "T"
+      ]
+    },
+    {
+      "id": "OSI-SECH-009",
+      "source": "specification/security/hardened-profile.md",
+      "line": 22,
+      "statement": "Emergency or recovery credentials SHALL have shortest practical lifetime, narrow scope, explicit activation, monitored use, and automatic revocation.",
+      "part": "Hardened Security",
+      "part_path": "specification/security/hardened-profile.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": [
+        "T"
+      ]
+    },
+    {
+      "id": "OSI-SECH-010",
+      "source": "specification/security/hardened-profile.md",
+      "line": 23,
+      "statement": "Interoperability SHALL NOT require exporting private keys, pre-shared secret material, or a single vendor trust system.",
+      "part": "Hardened Security",
+      "part_path": "specification/security/hardened-profile.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-SW-001",
+      "source": "specification/software/README.md",
+      "line": 66,
+      "statement": "A receiver SHALL validate the OSI edition and profile before processing a command.",
+      "part": "Software",
+      "part_path": "specification/software/README.md",
+      "primary_verification_method": "T",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-SW-002",
+      "source": "specification/software/README.md",
+      "line": 67,
+      "statement": "A command SHALL include a unique request identifier and the expected interface state.",
+      "part": "Software",
+      "part_path": "specification/software/README.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": [
+        "T"
+      ]
+    },
+    {
+      "id": "OSI-SW-003",
+      "source": "specification/software/README.md",
+      "line": 68,
+      "statement": "A receiver SHALL return `ACCEPTED`, `REJECTED`, or `EXECUTING`.",
+      "part": "Software",
+      "part_path": "specification/software/README.md",
+      "primary_verification_method": "T",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-SW-004",
+      "source": "specification/software/README.md",
+      "line": 69,
+      "statement": "State-changing commands SHALL be idempotent or provide a conflict response.",
+      "part": "Software",
+      "part_path": "specification/software/README.md",
+      "primary_verification_method": "T",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-SW-005",
+      "source": "specification/software/README.md",
+      "line": 70,
+      "statement": "A heartbeat timeout SHALL place the interface into `SAFE` unless the mission profile requires a faster transition.",
+      "part": "Software",
+      "part_path": "specification/software/README.md",
+      "primary_verification_method": "T",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-SW-006",
+      "source": "specification/software/README.md",
+      "line": 71,
+      "statement": "Fault information SHALL include a fault identifier, severity, source, and timestamp.",
+      "part": "Software",
+      "part_path": "specification/software/README.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": [
+        "T"
+      ]
+    },
+    {
+      "id": "OSI-SW-007",
+      "source": "specification/software/README.md",
+      "line": 72,
+      "statement": "Repeated or stale commands SHALL NOT cause a second physical actuation.",
+      "part": "Software",
+      "part_path": "specification/software/README.md",
+      "primary_verification_method": "T",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-SW-008",
+      "source": "specification/software/README.md",
+      "line": 73,
+      "statement": "Interface commands SHALL include authorization, expected state, and operational timeout information.",
+      "part": "Software",
+      "part_path": "specification/software/README.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": [
+        "T"
+      ]
+    },
+    {
+      "id": "OSI-SW-009",
+      "source": "specification/software/README.md",
+      "line": 74,
+      "statement": "The receiver SHALL validate command provenance and sequence integrity before a state-changing action.",
+      "part": "Software",
+      "part_path": "specification/software/README.md",
+      "primary_verification_method": "T",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-SW-010",
+      "source": "specification/software/README.md",
+      "line": 75,
+      "statement": "A heartbeat or watchdog SHALL cover only communication liveness and SHALL NOT replace independent safety interlocks.",
+      "part": "Software",
+      "part_path": "specification/software/README.md",
+      "primary_verification_method": "A",
+      "supplementary_verification_methods": [
+        "T"
+      ]
+    },
+    {
+      "id": "OSI-SW-011",
+      "source": "specification/software/README.md",
+      "line": 76,
+      "statement": "Each state transition SHALL generate or publish auditable evidence containing source, time, sequence, and outcome.",
+      "part": "Software",
+      "part_path": "specification/software/README.md",
+      "primary_verification_method": "T",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-SW-012",
+      "source": "specification/software/README.md",
+      "line": 77,
+      "statement": "Telemetry SHALL identify interface mate state, command authorization, fault state, and safe-state status.",
+      "part": "Software",
+      "part_path": "specification/software/README.md",
+      "primary_verification_method": "T",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-SW-013",
+      "source": "specification/software/README.md",
+      "line": 78,
+      "statement": "The implementation SHALL define behavior for stale, duplicate, out-of-order, malformed, replayed, or unsupported messages.",
+      "part": "Software",
+      "part_path": "specification/software/README.md",
+      "primary_verification_method": "T",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-SW-014",
+      "source": "specification/software/README.md",
+      "line": 79,
+      "statement": "Fault recovery SHALL require explicit confirmation except for actions specifically defined as fail-safe.",
+      "part": "Software",
+      "part_path": "specification/software/README.md",
+      "primary_verification_method": "T",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-SW-015",
+      "source": "specification/software/README.md",
+      "line": 80,
+      "statement": "Software configuration and protocol versions SHALL be reportable for verification and anomaly correlation.",
+      "part": "Software",
+      "part_path": "specification/software/README.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": [
+        "T"
+      ]
+    },
+    {
+      "id": "OSI-SW-016",
+      "source": "specification/software/README.md",
+      "line": 81,
+      "statement": "The transport binding SHALL define message framing, serialization, maximum sizes, error detection, timeout behavior, and session establishment.",
+      "part": "Software",
+      "part_path": "specification/software/README.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": [
+        "T"
+      ]
+    },
+    {
+      "id": "OSI-SW-017",
+      "source": "specification/software/README.md",
+      "line": 82,
+      "statement": "`HELLO` and `HELLO_ACK` SHALL negotiate a mutually supported profile before any state-changing command is accepted.",
+      "part": "Software",
+      "part_path": "specification/software/README.md",
+      "primary_verification_method": "T",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-SW-018",
+      "source": "specification/software/README.md",
+      "line": 83,
+      "statement": "`COMMAND` SHALL identify the requested operation, request identifier, expected current state, authorization context, expiry or timeout, and required parameters.",
+      "part": "Software",
+      "part_path": "specification/software/README.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": [
+        "T"
+      ]
+    },
+    {
+      "id": "OSI-SW-019",
+      "source": "specification/software/README.md",
+      "line": 84,
+      "statement": "`COMMAND_ACK` SHALL distinguish `ACCEPTED`, `REJECTED`, `EXECUTING`, `COMPLETED`, `FAILED`, `CANCEL_PENDING`, `CANCELLED`, `EXPIRED`, and `UNKNOWN`, and SHALL correlate the disposition to the request identifier.",
+      "part": "Software",
+      "part_path": "specification/software/README.md",
+      "primary_verification_method": "T",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-SW-020",
+      "source": "specification/software/README.md",
+      "line": 85,
+      "statement": "Each command type SHALL define whether it is idempotent, its allowed source states, target states, completion criteria, timeout, and failure response.",
+      "part": "Software",
+      "part_path": "specification/software/README.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": [
+        "T"
+      ]
+    },
+    {
+      "id": "OSI-SW-021",
+      "source": "specification/software/README.md",
+      "line": 86,
+      "statement": "Each implementation SHALL enforce an agreed message-authentication and integrity mechanism for state-changing commands; the binding SHALL define credential provisioning, rotation, revocation, and failure behavior without exposing secret material in messages or logs.",
+      "part": "Software",
+      "part_path": "specification/software/README.md",
+      "primary_verification_method": "A",
+      "supplementary_verification_methods": [
+        "T"
+      ]
+    },
+    {
+      "id": "OSI-SW-022",
+      "source": "specification/software/README.md",
+      "line": 87,
+      "statement": "Receivers SHALL detect and reject replayed commands using authenticated session context, sequence state, or an equivalent documented mechanism.",
+      "part": "Software",
+      "part_path": "specification/software/README.md",
+      "primary_verification_method": "T",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-SW-023",
+      "source": "specification/software/README.md",
+      "line": 88,
+      "statement": "Timestamp interpretation, clock source, accuracy, validity interval, and behavior when time quality is insufficient SHALL be defined by the binding.",
+      "part": "Software",
+      "part_path": "specification/software/README.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": [
+        "T"
+      ]
+    },
+    {
+      "id": "OSI-SW-024",
+      "source": "specification/software/README.md",
+      "line": 89,
+      "statement": "Endpoint identifiers, message types, fault codes, extensions, and profile negotiation values SHALL use controlled registries or be explicitly scoped to a bilateral ICD.",
+      "part": "Software",
+      "part_path": "specification/software/README.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": [
+        "T"
+      ]
+    },
+    {
+      "id": "OSI-SW-025",
+      "source": "specification/software/README.md",
+      "line": 90,
+      "statement": "The envelope SHALL support an OPTIONAL `extensions` object whose keys are authority-scoped identifiers and whose values contain a `critical` flag and an extension `value`.",
+      "part": "Software",
+      "part_path": "specification/software/README.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": [
+        "T"
+      ]
+    },
+    {
+      "id": "OSI-SW-026",
+      "source": "specification/software/README.md",
+      "line": 91,
+      "statement": "A receiver SHALL ignore an unknown non-critical extension and reject an unknown critical extension before processing the message's operation.",
+      "part": "Software",
+      "part_path": "specification/software/README.md",
+      "primary_verification_method": "T",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-SW-027",
+      "source": "specification/software/README.md",
+      "line": 92,
+      "statement": "Command processing SHALL implement the transaction lifecycle and retry rules in [Command Lifecycle](command-lifecycle.md).",
+      "part": "Software",
+      "part_path": "specification/software/README.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": [
+        "T"
+      ]
+    },
+    {
+      "id": "OSI-SW-028",
+      "source": "specification/software/README.md",
+      "line": 93,
+      "statement": "`COMMAND_CANCEL` SHALL refer to an existing `request_id` and SHALL be authorized against the current interface state.",
+      "part": "Software",
+      "part_path": "specification/software/README.md",
+      "primary_verification_method": "T",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-SW-029",
+      "source": "specification/software/README.md",
+      "line": 94,
+      "statement": "Command status requests SHALL be read-only and reports SHALL correlate to the original `request_id`.",
+      "part": "Software",
+      "part_path": "specification/software/README.md",
+      "primary_verification_method": "T",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-SW-030",
+      "source": "specification/software/README.md",
+      "line": 95,
+      "statement": "A sender SHALL NOT infer non-execution from a transport timeout or missing acknowledgement.",
+      "part": "Software",
+      "part_path": "specification/software/README.md",
+      "primary_verification_method": "T",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-TIME-001",
+      "source": "specification/time/README.md",
+      "line": 24,
+      "statement": "Every externally exchanged timestamp SHALL identify its time basis and SHALL be interpretable under the selected binding.",
+      "part": "Time",
+      "part_path": "specification/time/README.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": [
+        "T"
+      ]
+    },
+    {
+      "id": "OSI-TIME-002",
+      "source": "specification/time/README.md",
+      "line": 25,
+      "statement": "A timestamp used for ordering or expiration SHALL include or reference a time-quality record.",
+      "part": "Time",
+      "part_path": "specification/time/README.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": [
+        "T"
+      ]
+    },
+    {
+      "id": "OSI-TIME-003",
+      "source": "specification/time/README.md",
+      "line": 26,
+      "statement": "Each endpoint SHALL provide a monotonic session counter or equivalent ordering value that does not decrease within a session.",
+      "part": "Time",
+      "part_path": "specification/time/README.md",
+      "primary_verification_method": "T",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-TIME-004",
+      "source": "specification/time/README.md",
+      "line": 27,
+      "statement": "A sender SHALL NOT represent an unsynchronized or invalid clock value as a valid UTC time.",
+      "part": "Time",
+      "part_path": "specification/time/README.md",
+      "primary_verification_method": "T",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-TIME-005",
+      "source": "specification/time/README.md",
+      "line": 28,
+      "statement": "A receiver SHALL evaluate command expiry using its local monotonic clock after converting the sender's expiry under the declared time-quality limits.",
+      "part": "Time",
+      "part_path": "specification/time/README.md",
+      "primary_verification_method": "A",
+      "supplementary_verification_methods": [
+        "T"
+      ]
+    },
+    {
+      "id": "OSI-TIME-006",
+      "source": "specification/time/README.md",
+      "line": 29,
+      "statement": "If time uncertainty exceeds the applicable command or operation bound, the receiver SHALL reject or inhibit the affected time-dependent action.",
+      "part": "Time",
+      "part_path": "specification/time/README.md",
+      "primary_verification_method": "T",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-TIME-007",
+      "source": "specification/time/README.md",
+      "line": 30,
+      "statement": "A binding SHALL define UTC precision, leap-second behavior, clock rollover, synchronization source, maximum stated uncertainty, and loss-of-synchronization behavior.",
+      "part": "Time",
+      "part_path": "specification/time/README.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": [
+        "T"
+      ]
+    },
+    {
+      "id": "OSI-TIME-008",
+      "source": "specification/time/README.md",
+      "line": 31,
+      "statement": "Messages SHALL carry an ordering value that allows duplicate and out-of-order detection independent of timestamp resolution.",
+      "part": "Time",
+      "part_path": "specification/time/README.md",
+      "primary_verification_method": "T",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-TIME-009",
+      "source": "specification/time/README.md",
+      "line": 32,
+      "statement": "A session restart SHALL establish a new session identifier or an unambiguous counter epoch before sequence values are reused.",
+      "part": "Time",
+      "part_path": "specification/time/README.md",
+      "primary_verification_method": "T",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-TIME-010",
+      "source": "specification/time/README.md",
+      "line": 33,
+      "statement": "Logs and evidence SHALL retain the original timestamp, time quality, monotonic value when available, and correlation method.",
+      "part": "Time",
+      "part_path": "specification/time/README.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": [
+        "T"
+      ]
+    },
+    {
+      "id": "OSI-TIME-011",
+      "source": "specification/time/README.md",
+      "line": 34,
+      "statement": "Timeout values SHALL specify whether they are measured from transmission, receipt, acceptance, or operation start.",
+      "part": "Time",
+      "part_path": "specification/time/README.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": [
+        "T"
+      ]
+    },
+    {
+      "id": "OSI-TIME-012",
+      "source": "specification/time/README.md",
+      "line": 35,
+      "statement": "An endpoint SHALL NOT extend a command's expiry solely because communication was delayed or retransmitted.",
+      "part": "Time",
+      "part_path": "specification/time/README.md",
+      "primary_verification_method": "T",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-VV-001",
+      "source": "specification/verification/README.md",
+      "line": 20,
+      "statement": "Each conformance claim SHALL identify the exact OSI edition, declared profiles, implementation configuration, and applicable requirements.",
+      "part": "Verification",
+      "part_path": "specification/verification/README.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-VV-002",
+      "source": "specification/verification/README.md",
+      "line": 21,
+      "statement": "Each applicable requirement SHALL be linked to one or more verification procedures and objective acceptance criteria before conformance is claimed.",
+      "part": "Verification",
+      "part_path": "specification/verification/README.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-VV-003",
+      "source": "specification/verification/README.md",
+      "line": 22,
+      "statement": "Verification evidence SHALL identify its source, date, configuration, procedure revision, result, reviewer, and requirement identifiers.",
+      "part": "Verification",
+      "part_path": "specification/verification/README.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-VV-004",
+      "source": "specification/verification/README.md",
+      "line": 23,
+      "statement": "Test evidence SHALL record initial conditions, stimuli, measured results, pass/fail criteria, anomalies, and test environment.",
+      "part": "Verification",
+      "part_path": "specification/verification/README.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": [
+        "T"
+      ]
+    },
+    {
+      "id": "OSI-VV-005",
+      "source": "specification/verification/README.md",
+      "line": 24,
+      "statement": "Analysis evidence SHALL identify assumptions, input sources, method, uncertainty, margins, and independent review status.",
+      "part": "Verification",
+      "part_path": "specification/verification/README.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": [
+        "A"
+      ]
+    },
+    {
+      "id": "OSI-VV-006",
+      "source": "specification/verification/README.md",
+      "line": 25,
+      "statement": "Inspection evidence SHALL identify the artifact, serial or configuration identity, revision, inspection method, and finding.",
+      "part": "Verification",
+      "part_path": "specification/verification/README.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-VV-007",
+      "source": "specification/verification/README.md",
+      "line": 26,
+      "statement": "Verification SHALL exercise normal, boundary, invalid-input, and fault behavior applicable to each requirement.",
+      "part": "Verification",
+      "part_path": "specification/verification/README.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": [
+        "T"
+      ]
+    },
+    {
+      "id": "OSI-VV-008",
+      "source": "specification/verification/README.md",
+      "line": 27,
+      "statement": "Integrated verification SHALL include interface discovery, profile negotiation, state transitions, mate indication, power interlocks where applicable, command acknowledgement, fault reporting, communication loss, and safe-state response.",
+      "part": "Verification",
+      "part_path": "specification/verification/README.md",
+      "primary_verification_method": "T",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-VV-009",
+      "source": "specification/verification/README.md",
+      "line": 28,
+      "statement": "Verification SHALL demonstrate rejection of stale, duplicate, out-of-order, malformed, unauthenticated, and replayed state-changing commands.",
+      "part": "Verification",
+      "part_path": "specification/verification/README.md",
+      "primary_verification_method": "T",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-VV-010",
+      "source": "specification/verification/README.md",
+      "line": 29,
+      "statement": "Verification SHALL include mission-approved approach, capture, load transfer, servicing, separation, retreat, and abort cases where those operations are within the declared claim.",
+      "part": "Verification",
+      "part_path": "specification/verification/README.md",
+      "primary_verification_method": "T",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-VV-011",
+      "source": "specification/verification/README.md",
+      "line": 30,
+      "statement": "Any software, hardware, or configuration change affecting an interface requirement SHALL undergo documented impact analysis and regression verification.",
+      "part": "Verification",
+      "part_path": "specification/verification/README.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": [
+        "A",
+        "T"
+      ]
+    },
+    {
+      "id": "OSI-VV-012",
+      "source": "specification/verification/README.md",
+      "line": 31,
+      "statement": "An anomaly or failed test SHALL remain visible in the evidence package until disposition and any required re-verification are recorded.",
+      "part": "Verification",
+      "part_path": "specification/verification/README.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-VV-013",
+      "source": "specification/verification/README.md",
+      "line": 32,
+      "statement": "A conformance statement SHALL list all unmet, excluded, not-applicable, and deviated requirements with rationale and authority.",
+      "part": "Verification",
+      "part_path": "specification/verification/README.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-VV-014",
+      "source": "specification/verification/README.md",
+      "line": 33,
+      "statement": "A conformance statement SHALL NOT imply OSI certification, mission authorization, or approval by NASA or any other standards body.",
+      "part": "Verification",
+      "part_path": "specification/verification/README.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-VV-015",
+      "source": "specification/verification/README.md",
+      "line": 34,
+      "statement": "Every controlled JSON Schema SHALL validate as Draft 2020-12 and every published example governed by that schema SHALL pass validation.",
+      "part": "Verification",
+      "part_path": "specification/verification/README.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": [
+        "T"
+      ]
+    },
+    {
+      "id": "OSI-VV-016",
+      "source": "specification/verification/README.md",
+      "line": 35,
+      "statement": "Profile, message, fault, and state-machine registries SHALL have unique identifiers and resolvable profile dependencies and state transitions.",
+      "part": "Verification",
+      "part_path": "specification/verification/README.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": [
+        "T"
+      ]
+    },
+    {
+      "id": "OSI-VV-017",
+      "source": "specification/verification/README.md",
+      "line": 36,
+      "statement": "The reference simulator SHALL demonstrate declared nominal and fault transitions and SHALL reject undeclared state transitions.",
+      "part": "Verification",
+      "part_path": "specification/verification/README.md",
+      "primary_verification_method": "T",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-VV-018",
+      "source": "specification/verification/README.md",
+      "line": 37,
+      "statement": "The repository validation workflow SHALL run schema, registry, traceability, and simulator tests on every proposed normative change.",
+      "part": "Verification",
+      "part_path": "specification/verification/README.md",
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": [
+        "T"
+      ]
+    }
+  ]
+}

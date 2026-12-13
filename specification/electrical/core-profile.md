@@ -1,6 +1,6 @@
 # OSI Core Electrical Profile
 
-**Profile:** OSI-ELEC-CORE-1 | **Edition:** 0.8.0 | **Status:** Draft
+**Profile:** OSI-ELEC-CORE-1 | **Edition:** 0.9.0 | **Status:** Draft
 
 ## 1. Purpose
 
@@ -26,16 +26,16 @@ The `DEENERGIZED`, `MATE_CHECK`, `ISOLATION_CHECK`, `STANDBY`, `ENABLED`, and `F
 
 ## 4. Requirements
 
-- `OSI-ELEC-021`: A conforming implementation shall declare OSI-ELEC-CORE-1 and shall support both data service and auxiliary-power service.
-- `OSI-ELEC-022`: The ICD shall identify the voltage class boundary selected for the mission; until OSI approves a common numeric boundary, the implementation shall not claim numeric low-voltage interoperability from this profile alone.
-- `OSI-ELEC-023`: The ICD shall define connector family, keying, contact numbering, pin assignment, signal direction, contact sequencing, and mating-cycle limits.
-- `OSI-ELEC-024`: Auxiliary-power records shall state nominal and allowable voltage, current limit, inrush, ripple/noise, transient, fault, grounding, isolation, and discharge limits.
-- `OSI-ELEC-025`: Power shall remain de-energized during approach and initial contact and shall only be enabled after mate, isolation, and authorization checks pass.
-- `OSI-ELEC-026`: Data connectivity shall be available without enabling auxiliary power where the electrical design supports independent data contacts.
-- `OSI-ELEC-027`: The ICD shall identify the loads powered by the auxiliary service and their startup, steady-state, and fault demand.
-- `OSI-ELEC-028`: The interface shall report power state, measured voltage/current where instrumented, protection status, and any reason that enablement is inhibited.
-- `OSI-ELEC-029`: Loss of mate, isolation, or control validity shall disable auxiliary power according to the mission-approved safe response.
-- `OSI-ELEC-030`: Compatibility verification shall cover pin-map agreement, polarity, contact sequencing, protection thresholds, isolation, and load behavior.
+- `OSI-ELEC-021`: A conforming implementation SHALL declare OSI-ELEC-CORE-1 and SHALL support both data service and auxiliary-power service.
+- `OSI-ELEC-022`: The ICD SHALL identify the voltage class boundary selected for the mission; until OSI approves a common numeric boundary, the implementation SHALL NOT claim numeric low-voltage interoperability from this profile alone.
+- `OSI-ELEC-023`: The ICD SHALL define connector family, keying, contact numbering, pin assignment, signal direction, contact sequencing, and mating-cycle limits.
+- `OSI-ELEC-024`: Auxiliary-power records SHALL state nominal and allowable voltage, current limit, inrush, ripple/noise, transient, fault, grounding, isolation, and discharge limits.
+- `OSI-ELEC-025`: Power SHALL remain de-energized during approach and initial contact and SHALL only be enabled after mate, isolation, and authorization checks pass.
+- `OSI-ELEC-026`: Data connectivity SHALL be available without enabling auxiliary power where the electrical design supports independent data contacts.
+- `OSI-ELEC-027`: The ICD SHALL identify the loads powered by the auxiliary service and their startup, steady-state, and fault demand.
+- `OSI-ELEC-028`: The interface SHALL report power state, measured voltage/current where instrumented, protection status, and any reason that enablement is inhibited.
+- `OSI-ELEC-029`: Loss of mate, isolation, or control validity SHALL disable auxiliary power according to the mission-approved safe response.
+- `OSI-ELEC-030`: Compatibility verification SHALL cover pin-map agreement, polarity, contact sequencing, protection thresholds, isolation, and load behavior.
 
 ## 5. Electrical Core Record
 

@@ -1,5 +1,5 @@
 {
-  "osi_edition": "0.8.0",
+  "osi_edition": "0.9.0",
   "messages": [
     {"type": "HELLO", "direction": "either", "purpose": "Advertise identity, edition, profiles, and capabilities"},
     {"type": "HELLO_ACK", "direction": "receiver", "purpose": "Select compatible profiles or report incompatibility"},

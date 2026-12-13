@@ -12,13 +12,13 @@ python test-harness/validate_osi.py \
   examples/osi-core-manifest.json
 ```
 
-Edition 0.8.0 adds:
+Edition 0.9.0 adds:
 
 - `osi-interface-control-record.schema.json` — machine-readable mission ICD values;
 - `osi-command.schema.json` — command payload and state-transition definitions;
 - `osi-conformance-vector.schema.json` — positive and negative interoperability vectors.
 
-Edition 0.8.0 additionally provides:
+Edition 0.9.0 additionally provides:
 
 - `osi-certificate.schema.json` — conformance certificate and revocation records;
 - `osi-release-manifest.schema.json` — signed release, SBOM, provenance, support,
@@ -31,6 +31,10 @@ Edition 0.8.0 additionally provides:
   every registered software message.
 - `osi-demo-scenario.schema.json` and `osi-simulation-report.schema.json` —
   deterministic demonstration inputs and replayable event reports.
+- `osi-requirement-registry.schema.json` — the generated clause, source,
+  verification-method, and requirement-ID index.
+- `osi-interoperability-report.schema.json` — a self-test report that explicitly
+  does not claim independent conformance.
 - `osi-interface-control-record.schema.json` — controlled interface record
   shape, profile-specific section requirements, and structured quantitative
   limits. Run `validate_icd.py` to also check dependency closure, edition

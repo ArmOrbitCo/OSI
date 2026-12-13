@@ -1,8 +1,16 @@
 import json
+import os
+import platform
 import re
+import selectors
+import shutil
+import socket
+import ssl
+import subprocess
 import sys
 import tempfile
 import unittest
+from datetime import datetime, timezone
 from pathlib import Path
 
 from jsonschema import Draft202012Validator, FormatChecker
@@ -105,6 +113,7 @@ class SchemaTests(unittest.TestCase):
         )
         selected = set(result["messages"][1]["payload"]["selected_profiles"])
         self.assertIn("OSI-SW-CMD-1", selected)
+        self.assertEqual(result["messages"][1]["payload"]["maximum_record_body"], 65536)
         self.assertTrue(
             {"OSI-SW-1", "OSI-ID-1", "OSI-TIME-1", "OSI-SEC-1", "OSI-VV-1"}
             <= selected
@@ -195,7 +204,7 @@ class SchemaTests(unittest.TestCase):
 
     def test_enterprise_interface_record_and_conformance_vectors_validate(self):
         icd = {
-            "osi_edition": "0.8.0",
+            "osi_edition": "0.9.0",
             "icd_id": "example/icd/1",
             "revision": "A",
             "effective_date": "2026-12-13",
@@ -339,7 +348,7 @@ class RegistryTests(unittest.TestCase):
             "OSI-SW-CMD-1",
         ):
             self.assertIn(profile_id, profiles)
-            self.assertEqual(profiles[profile_id]["revision"], "0.8.0")
+            self.assertEqual(profiles[profile_id]["revision"], "0.9.0")
 
     def test_state_machine_registry_transitions_are_well_formed(self):
         registry = load_json(ROOT / "registry" / "state-machines.json")
@@ -480,17 +489,362 @@ class RegistryTests(unittest.TestCase):
             )
         )
 
+    def test_requirement_registry_is_current_and_normative_terms_are_uppercase(self):
+        result = subprocess.run(
+            [
+                sys.executable,
+                str(ROOT / "test-harness/build_requirement_registry.py"),
+                "--check",
+            ],
+            cwd=ROOT,
+            capture_output=True,
+            text=True,
+        )
+        self.assertEqual(result.returncode, 0, result.stderr)
+        registry = load_json(ROOT / "specification/requirements-registry.json")
+        errors = list(
+            schema_validator("osi-requirement-registry.schema.json").iter_errors(
+                registry
+            )
+        )
+        self.assertEqual(errors, [])
+        requirement_ids = [entry["id"] for entry in registry["requirements"]]
+        self.assertEqual(len(requirement_ids), len(set(requirement_ids)))
+
+
+@unittest.skipUnless(shutil.which("go") and shutil.which("openssl"), "Go and OpenSSL are required")
+class NetworkInteropTests(unittest.TestCase):
+    def _run_openssl(self, *arguments):
+        subprocess.run(
+            ["openssl", *arguments],
+            check=True,
+            capture_output=True,
+            text=True,
+        )
+
+    def _make_identity(
+        self,
+        directory: Path,
+        name: str,
+        subject: str,
+        san: str,
+        usage: str,
+        ca_name: str = "ca",
+    ):
+        key = directory / f"{name}.key"
+        request = directory / f"{name}.csr"
+        certificate = directory / f"{name}.pem"
+        extensions = directory / f"{name}.ext"
+        extensions.write_text(
+            f"subjectAltName={san}\nextendedKeyUsage={usage}\n"
+            "keyUsage=digitalSignature,keyEncipherment\n",
+            encoding="utf-8",
+        )
+        self._run_openssl(
+            "req", "-new", "-newkey", "rsa:2048", "-nodes",
+            "-keyout", str(key), "-out", str(request), "-subj", subject,
+        )
+        self._run_openssl(
+            "x509", "-req", "-in", str(request), "-CA", str(directory / f"{ca_name}.pem"),
+            "-CAkey", str(directory / f"{ca_name}.key"), "-CAcreateserial", "-out",
+            str(certificate), "-days", "1", "-sha256", "-extfile", str(extensions),
+        )
+        return certificate, key
+
+    def _make_ca(self, directory: Path, name: str):
+        self._run_openssl(
+            "req", "-x509", "-newkey", "rsa:2048", "-nodes", "-days", "1",
+            "-keyout", str(directory / f"{name}.key"),
+            "-out", str(directory / f"{name}.pem"),
+            "-subj", f"/CN=OSI-{name}-test-CA",
+        )
+
+    def _start_server(self, directory: Path):
+        process = subprocess.Popen(
+            [
+                "go", "run", ".", "--listen", "127.0.0.1:0",
+                "--cert", str(directory / "server.pem"),
+                "--key", str(directory / "server.key"),
+                "--client-ca", str(directory / "ca.pem"),
+            ],
+            cwd=ROOT / "test-harness/reference/go-server",
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+            text=True,
+        )
+        selector = selectors.DefaultSelector()
+        selector.register(process.stdout, selectors.EVENT_READ)
+        try:
+            if not selector.select(timeout=60):
+                process.kill()
+                raise TimeoutError("Go reference server did not start")
+            ready = process.stdout.readline().strip()
+        finally:
+            selector.close()
+        if not ready.startswith("READY 127.0.0.1:"):
+            process.kill()
+            _, stderr = process.communicate()
+            self.fail(f"Go reference server failed to start: {ready}\n{stderr}")
+        return process, int(ready.rsplit(":", 1)[1])
+
+    def _run_client(
+        self,
+        directory: Path,
+        port: int,
+        ca: Path,
+        client_cert: Path | None = None,
+        client_key: Path | None = None,
+        state_sequence: int = 2,
+    ):
+        client_cert = client_cert or directory / "client.pem"
+        client_key = client_key or directory / "client.key"
+        return subprocess.run(
+            [
+                sys.executable, str(ROOT / "test-harness/demo_network_client.py"),
+                "--port", str(port), "--ca", str(ca),
+                "--client-cert", str(client_cert),
+                "--client-key", str(client_key),
+                "--state-sequence", str(state_sequence),
+            ],
+            cwd=ROOT,
+            capture_output=True,
+            text=True,
+            timeout=15,
+        )
+
+    def _send_pre_session_command(self, directory: Path, port: int):
+        context = ssl.SSLContext(ssl.PROTOCOL_TLS_CLIENT)
+        context.minimum_version = ssl.TLSVersion.TLSv1_3
+        context.maximum_version = ssl.TLSVersion.TLSv1_3
+        context.load_verify_locations(cafile=str(directory / "ca.pem"))
+        context.load_cert_chain(
+            certfile=str(directory / "client.pem"),
+            keyfile=str(directory / "client.key"),
+        )
+        command = {
+            "osi_version": "0.9.0",
+            "profile": "OSI-SW-1",
+            "message_id": "premature-command",
+            "timestamp": "2026-12-13T10:00:00Z",
+            "source": "example/client-01/service",
+            "destination": "example/target-01/service",
+            "type": "COMMAND",
+            "sequence": 1,
+            "session_id": "NONE",
+            "payload": {
+                "request_id": "premature-command-001",
+                "operation": "REQUEST_READY",
+                "expected_state": "IDENTIFIED",
+                "authorization_context": "example/operator",
+                "expires_at": "2030-01-01T00:00:00Z",
+                "parameters": {},
+            },
+        }
+        self.assertEqual(
+            list(schema_validator("osi-message.schema.json").iter_errors(command)),
+            [],
+        )
+        with socket.create_connection(("127.0.0.1", port), timeout=5) as raw:
+            with context.wrap_socket(raw, server_hostname="server.demo.test") as connection:
+                connection.sendall(encode_record(command))
+                try:
+                    self.assertEqual(connection.recv(1), b"")
+                except ssl.SSLError:
+                    pass
+
+    def test_python_and_go_peers_interoperate_over_mutual_tls(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            directory = Path(temporary)
+            cases = []
+            self._make_ca(directory, "ca")
+            self._make_identity(
+                directory, "server", "/CN=server.demo.test",
+                "DNS:server.demo.test,URI:urn:osi:endpoint:example/target-01/service",
+                "serverAuth",
+            )
+            self._make_identity(
+                directory, "client", "/CN=client.demo.test",
+                "URI:urn:osi:endpoint:example/client-01/service",
+                "clientAuth",
+            )
+            server, port = self._start_server(directory)
+            client = self._run_client(directory, port, directory / "ca.pem")
+            self.assertEqual(client.returncode, 0, client.stderr)
+            report = json.loads(client.stdout)
+            self.assertEqual(report["result"], "PASS")
+            self.assertEqual(report["transport"], "TCP with mutually authenticated TLS 1.3")
+            self.assertEqual(report["state_report"]["interface_state"], "IDENTIFIED")
+            self.assertFalse(report["state_report"]["ready"])
+            cases.append({
+                "case_id": "mutual-tls-profile-negotiation-state-query",
+                "result": "PASS",
+                "expected": "TLS 1.3 session and schema-valid read-only state report",
+                "observed": "negotiated session and IDENTIFIED/NOMINAL state report",
+            })
+            _, server_stderr = server.communicate(timeout=15)
+            self.assertEqual(server.returncode, 0, server_stderr)
+
+            self._make_ca(directory, "untrusted")
+            rejected_server, rejected_port = self._start_server(directory)
+            rejected_client = self._run_client(
+                directory, rejected_port, directory / "untrusted.pem"
+            )
+            self.assertNotEqual(rejected_client.returncode, 0)
+            self.assertIn("CERTIFICATE_VERIFY_FAILED", rejected_client.stderr)
+            _, rejected_stderr = rejected_server.communicate(timeout=15)
+            self.assertNotEqual(rejected_server.returncode, 0, rejected_stderr)
+            cases.append({
+                "case_id": "untrusted-server-certificate",
+                "result": "PASS",
+                "expected": "client rejects untrusted server chain",
+                "observed": "TLS certificate verification failed",
+            })
+
+            self._make_ca(directory, "rogue")
+            rogue_certificate, rogue_client_key = self._make_identity(
+                directory, "rogue-client", "/CN=rogue.demo.test",
+                "URI:urn:osi:endpoint:example/client-01/service", "clientAuth",
+                ca_name="rogue",
+            )
+            unauthenticated_server, unauthenticated_port = self._start_server(directory)
+            unauthenticated_client = self._run_client(
+                directory, unauthenticated_port, directory / "ca.pem",
+                rogue_certificate, rogue_client_key,
+            )
+            self.assertNotEqual(unauthenticated_client.returncode, 0)
+            _, unauthenticated_stderr = unauthenticated_server.communicate(timeout=15)
+            self.assertNotEqual(unauthenticated_server.returncode, 0, unauthenticated_stderr)
+            self.assertIn("unknown authority", unauthenticated_stderr)
+            cases.append({
+                "case_id": "untrusted-client-certificate",
+                "result": "PASS",
+                "expected": "server rejects untrusted client chain",
+                "observed": "mutual TLS handshake did not complete",
+            })
+
+            wrong_identity, wrong_identity_key = self._make_identity(
+                directory, "wrong-identity", "/CN=other-client.demo.test",
+                "URI:urn:osi:endpoint:example/other-client/service", "clientAuth",
+            )
+            identity_server, identity_port = self._start_server(directory)
+            identity_client = self._run_client(
+                directory, identity_port, directory / "ca.pem",
+                wrong_identity, wrong_identity_key,
+            )
+            self.assertNotEqual(identity_client.returncode, 0)
+            _, identity_stderr = identity_server.communicate(timeout=15)
+            self.assertNotEqual(identity_server.returncode, 0, identity_stderr)
+            self.assertIn("source endpoint does not match", identity_stderr)
+            cases.append({
+                "case_id": "certificate-source-identity-mismatch",
+                "result": "PASS",
+                "expected": "server rejects source that differs from certificate URI identity",
+                "observed": "server closed session before state exchange",
+            })
+
+            sequence_server, sequence_port = self._start_server(directory)
+            sequence_client = self._run_client(
+                directory, sequence_port, directory / "ca.pem",
+                state_sequence=3,
+            )
+            self.assertNotEqual(sequence_client.returncode, 0)
+            _, sequence_stderr = sequence_server.communicate(timeout=15)
+            self.assertNotEqual(sequence_server.returncode, 0, sequence_stderr)
+            self.assertIn("unexpected sequence number", sequence_stderr)
+            cases.append({
+                "case_id": "out-of-order-session-sequence",
+                "result": "PASS",
+                "expected": "server rejects skipped sequence before processing state request",
+                "observed": "server closed session before returning a state report",
+            })
+
+            pre_session_server, pre_session_port = self._start_server(directory)
+            self._send_pre_session_command(directory, pre_session_port)
+            _, pre_session_stderr = pre_session_server.communicate(timeout=15)
+            self.assertNotEqual(pre_session_server.returncode, 0, pre_session_stderr)
+            self.assertIn("invalid type in HELLO", pre_session_stderr)
+            cases.append({
+                "case_id": "command-before-osi-session-negotiation",
+                "result": "PASS",
+                "expected": "server rejects state-changing command before HELLO negotiation",
+                "observed": "server closed connection without accepting command",
+            })
+
+            go_version = subprocess.check_output(["go", "version"], text=True).split()[2]
+            interop_report = {
+                "osi_edition": "0.9.0",
+                "report_kind": "REFERENCE_INTEROPERABILITY_SELF_TEST",
+                "independent": False,
+                "implementations": [
+                    {
+                        "role": "client",
+                        "name": "OSI Python Network Reference",
+                        "language": "Python",
+                        "version": platform.python_version(),
+                    },
+                    {
+                        "role": "server",
+                        "name": "OSI Go Network Reference",
+                        "language": "Go",
+                        "version": go_version,
+                    },
+                ],
+                "binding": "OSI-ETH-TCP-1",
+                "profiles": [
+                    "OSI-SW-1",
+                    "OSI-ID-1",
+                    "OSI-DATA-1",
+                    "OSI-TIME-1",
+                    "OSI-SEC-1",
+                ],
+                "generated_at": datetime.now(timezone.utc).isoformat(
+                    timespec="seconds"
+                ).replace("+00:00", "Z"),
+                "environment": {
+                    "operating_system": platform.system(),
+                    "python": platform.python_version(),
+                    "go": go_version,
+                },
+                "results": cases,
+                "summary": {
+                    "total": len(cases),
+                    "passed": len(cases),
+                    "failed": 0,
+                },
+                "limitations": [
+                    "self-test of repository reference peers; not an independent implementation trial",
+                    "loopback-only test with temporary credentials and synthetic state",
+                    "no state-changing commands, hardware, mission timing, or operational authorization",
+                ],
+            }
+            self.assertEqual(
+                list(
+                    schema_validator("osi-interoperability-report.schema.json").iter_errors(
+                        interop_report
+                    )
+                ),
+                [],
+            )
+            report_path = os.environ.get("OSI_INTEROP_REPORT_PATH")
+            if report_path:
+                report_file = Path(report_path)
+                report_file.parent.mkdir(parents=True, exist_ok=True)
+                report_file.write_text(
+                    json.dumps(interop_report, indent=2) + "\n",
+                    encoding="utf-8",
+                )
+
 
 class CompatibilityTests(unittest.TestCase):
     def test_pre_release_revision_is_exact(self):
-        self.assertTrue(compatible_revision("0.8.0", "0.8.0"))
-        self.assertFalse(compatible_revision("0.8.1", "0.8.0"))
+        self.assertTrue(compatible_revision("0.9.0", "0.9.0"))
+        self.assertFalse(compatible_revision("0.8.1", "0.9.0"))
 
     def test_missing_dependency_is_rejected(self):
         registry = load_json(ROOT / "registry" / "profiles.json")
         record = {
             "profiles": [
-                {"id": "OSI-SW-1", "revision": "0.8.0"},
+                {"id": "OSI-SW-1", "revision": "0.9.0"},
             ]
         }
         errors = validate(record, registry)

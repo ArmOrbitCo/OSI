@@ -2,7 +2,7 @@
 
 **Part:** OSI-SW-CMD-1
 
-**Edition:** 0.8.0
+**Edition:** 0.9.0
 **Status:** Draft
 
 ## 1. Scope
@@ -65,7 +65,7 @@ Terminal statuses are immutable.
   returning `CANCELLED`.
 - `OSI-CMD-009`: A cancellation request SHALL identify the original `request_id`
   and SHALL NOT itself imply that the operation was stopped.
-- `OSI-CMD-010`: A receiver SHALL report `CANCEL_PENDING` when execution may
+- `OSI-CMD-010`: A receiver SHALL report `CANCEL_PENDING` when execution MAY
   still be active after cancellation is requested.
 - `OSI-CMD-011`: A receiver SHALL preserve the final transaction outcome and
   command identity for at least the declared deduplication-retention window.

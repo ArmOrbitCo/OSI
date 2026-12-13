@@ -2,7 +2,7 @@
 
 **Part:** OSI-REL-1
 
-**Edition:** 0.8.0 Draft
+**Edition:** 0.9.0 Draft
 
 ## Scope
 
@@ -19,8 +19,8 @@ errata, security advisories, and publication artifacts.
 - `OSI-REL-003`: Major and minor versions SHALL publish migration and
   compatibility guides before release.
 - `OSI-REL-004`: A pre-1.0 release SHALL state that incompatible change remains
-  possible and shall not imply 1.0 ratification.
-- `OSI-REL-005`: A deprecated identifier SHALL remain reserved and shall retain
+  possible and SHALL NOT imply 1.0 ratification.
+- `OSI-REL-005`: A deprecated identifier SHALL remain reserved and SHALL retain
   a migration target and retirement date.
 - `OSI-REL-006`: Errata SHALL be immutable, numbered, dated, and traceable to
   affected requirements and releases.

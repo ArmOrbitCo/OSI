@@ -2,6 +2,20 @@
 
 All notable changes to the OSI specification and repository structure will be documented in this file.
 
+## [0.9.0] - 2026-12-13
+
+- Clarified uppercase normative requirement language and added a generated,
+  machine-readable requirement and verification registry.
+- Added a Go TLS 1.3 server and independent Python client for networked,
+  mutual-TLS profile negotiation and read-only state exchange.
+- Added reproducible cross-language interoperability checks and an external
+  implementation-trial procedure with explicit evidence and rejection cases.
+- Added authenticated endpoint identity mapping and session sequence rules to
+  the Ethernet/TCP binding; extended `HELLO_ACK` to report the negotiated
+  record-body limit.
+- Kept the reference pair loopback-only by default and explicitly
+  non-operational; it does not accept or execute commands.
+
 ## [0.8.0] - 2026-12-13
 
 - Clarified command transaction acceptance, execution, timeout, retry,

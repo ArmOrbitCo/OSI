@@ -1,6 +1,6 @@
 # OSI Implementer Guide
 
-**Status:** Informative guide for draft edition 0.8.0
+**Status:** Informative guide for draft edition 0.9.0
 
 This guide turns the specification into a practical implementation sequence.
 It is not a substitute for the normative requirements, controlled interface
@@ -188,6 +188,8 @@ python test-harness/validate_icd.py \
 python test-harness/validate_message_examples.py
 python test-harness/run_conformance_vectors.py
 python test-harness/reference_exchange.py
+python test-harness/build_requirement_registry.py --check
+python -m unittest discover -s test-harness/tests -p test_osi.py -v
 python test-harness/reference_simulator.py grapple-service-release
 ```
 
@@ -196,6 +198,13 @@ validators and conformance vectors. Passing these repository checks is not
 flight qualification or certification. A conformance claim also needs the
 applicable requirement traceability, controlled configuration, verification
 evidence and recorded deviations.
+
+The [cross-language network interoperability demo](../test-harness/NETWORK_INTEROP.md)
+provides a runnable Go server and Python client using loopback TCP and mutual
+TLS 1.3. It demonstrates profile negotiation and a read-only state query; it
+does not process commands. Use it as a peer for an independently authored
+implementation, and retain the external trial evidence separately from the
+repository's self-tests.
 
 ## 7. Common Implementation Errors
 

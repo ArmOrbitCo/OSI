@@ -1,7 +1,7 @@
 # OSI Governance
 
 **Status:** Proposed operating model; not yet ratified
-**Edition:** 0.8.0
+**Edition:** 0.9.0
 
 ## Purpose
 

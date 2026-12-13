@@ -2,7 +2,7 @@
 
 **Part:** OSI-ELEC-1
 
-**Edition:** 0.8.0
+**Edition:** 0.9.0
 **Status:** Draft
 
 ## 1. Scope
@@ -70,7 +70,7 @@ An interface record SHALL contain the following information or an explicit `NOT_
 ```yaml
 osi_electrical:
   interface_id: "example-electrical-interface"
-  osi_edition: "0.8.0"
+  osi_edition: "0.9.0"
   profile: "OSI-ELEC-1"
   revision: "A"
   class: "DATA_AND_POWER"

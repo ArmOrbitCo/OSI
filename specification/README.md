@@ -2,7 +2,7 @@
 
 **Specification:** Open Servicing Interface (OSI)
 
-**Edition:** 0.8.0
+**Edition:** 0.9.0
 **Status:** Draft
 
 ## 1. Scope
@@ -64,20 +64,20 @@ Requirement `OSI-GEN-001` requires an implementation to declare its OSI edition 
 
 | Profile | Minimum Requirement |
 |---|---|
-| `OSI-MECH-1` | Mechanical Interface v0.8.0 |
-| `OSI-ELEC-1` | Electrical Interface v0.8.0 |
+| `OSI-MECH-1` | Mechanical Interface v0.9.0 |
+| `OSI-ELEC-1` | Electrical Interface v0.9.0 |
 | `OSI-ELEC-CORE-1` | Core data and low-voltage auxiliary power service |
-| `OSI-OPS-1` | Servicing Operations Interface v0.8.0 |
+| `OSI-OPS-1` | Servicing Operations Interface v0.9.0 |
 | `OSI-GRP-1` | Scalable grapple interface |
 | `OSI-CORE-1` | Integrated cooperative grapple-servicing profile |
-| `OSI-ID-1` | Identity and Capability Discovery v0.8.0 |
-| `OSI-DATA-1` | Data and Telemetry Model v0.8.0 |
-| `OSI-TIME-1` | Time, Ordering, and Deadlines v0.8.0 |
-| `OSI-SEC-1` | Interface Security v0.8.0 |
-| `OSI-ENV-1` | Environmental and Materials Compatibility v0.8.0 |
-| `OSI-SW-1` | Software Interface v0.8.0 |
+| `OSI-ID-1` | Identity and Capability Discovery v0.9.0 |
+| `OSI-DATA-1` | Data and Telemetry Model v0.9.0 |
+| `OSI-TIME-1` | Time, Ordering, and Deadlines v0.9.0 |
+| `OSI-SEC-1` | Interface Security v0.9.0 |
+| `OSI-ENV-1` | Environmental and Materials Compatibility v0.9.0 |
+| `OSI-SW-1` | Software Interface v0.9.0 |
 | `OSI-ETH-TCP-1` | Ethernet/TCP/JSON reference binding |
-| `OSI-VV-1` | Verification and Validation v0.8.0 |
+| `OSI-VV-1` | Verification and Validation v0.9.0 |
 | `OSI-COMPAT-1` | Profile and ICD compatibility negotiation |
 | `OSI-LIFE-1` | Interface lifecycle and sustained compatibility |
 | `OSI-SEC-HARD-1` | Hardened security controls |

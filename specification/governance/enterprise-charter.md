@@ -2,7 +2,7 @@
 
 **Part:** OSI-GOV-1
 
-**Edition:** 0.8.0 Draft
+**Edition:** 0.9.0 Draft
 
 ## Scope
 
@@ -29,4 +29,4 @@ authority.
 - `OSI-GOV-009`: Governance records SHALL include an immutable source reference,
   timestamp, authority, outcome, and implementation date.
 - `OSI-GOV-010`: Leadership succession, emergency operations, and dormant
-  authority shall be documented.
+  authority SHALL be documented.

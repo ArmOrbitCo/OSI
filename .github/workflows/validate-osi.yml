@@ -14,8 +14,16 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.23.x"
       - run: python -m pip install -r test-harness/requirements.txt
+      - run: go test ./...
+        working-directory: test-harness/reference/go-server
       - run: python -m unittest discover -s test-harness/tests -v
+        env:
+          OSI_INTEROP_REPORT_PATH: /tmp/osi-interoperability-self-test.json
+      - run: python test-harness/build_requirement_registry.py --check
       - run: python test-harness/validate_osi.py --schema schemas/osi-core-manifest.schema.json examples/osi-core-manifest.json
       - run: python test-harness/validate_icd.py examples/osi-interface-control-record.json
       - run: python test-harness/validate_osi.py --schema schemas/osi-message.schema.json examples/osi-hello.json
@@ -30,3 +38,9 @@ jobs:
       - run: python test-harness/validate_osi.py --schema schemas/osi-release-manifest.schema.json examples/osi-release-manifest.json
       - run: python test-harness/validate_osi.py --schema schemas/osi-command-ack.schema.json examples/osi-command-ack.json
       - run: python test-harness/reference_simulator.py grapple-service-release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: osi-interoperability-self-test
+          path: /tmp/osi-interoperability-self-test.json
+          if-no-files-found: error
+          retention-days: 14

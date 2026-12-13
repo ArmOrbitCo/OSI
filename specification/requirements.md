@@ -1,9 +1,13 @@
 # Requirement Verification Matrix
 
-**Edition:** 0.8.0
+**Edition:** 0.9.0
 **Status:** Draft
 
 This is the controlled index for normative requirement identifiers and their primary verification methods. Requirement wording resides in the linked specification part. Verification codes are defined in [Specification Control](control.md).
+
+The machine-readable index at
+[`requirements-registry.json`](requirements-registry.json) is generated from
+the clauses and matrix below. CI verifies that it remains synchronized.
 
 ## General Requirements
 
@@ -317,6 +321,8 @@ This is the controlled index for normative requirement identifiers and their pri
 | `OSI-NET-014` | [Ethernet/TCP Binding](software/bindings/ethernet-tcp.md) | T |
 | `OSI-NET-015` | [Ethernet/TCP Binding](software/bindings/ethernet-tcp.md) | T |
 | `OSI-NET-016` | [Ethernet/TCP Binding](software/bindings/ethernet-tcp.md) | T |
+| `OSI-NET-017` | [Ethernet/TCP Binding](software/bindings/ethernet-tcp.md) | I, T |
+| `OSI-NET-018` | [Ethernet/TCP Binding](software/bindings/ethernet-tcp.md) | T |
 
 ## Verification and Validation Requirements
 
