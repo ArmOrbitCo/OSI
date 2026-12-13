@@ -37,7 +37,7 @@ def validate(record, registry):
     declared = {}
     for entry in declared_entries:
         if isinstance(entry, str):
-            declared[entry] = record.get("osi_edition", "0.7.0")
+            declared[entry] = record.get("osi_edition", "0.8.0")
         elif isinstance(entry, dict):
             declared[entry["id"]] = entry["revision"]
     for profile_id, revision in declared.items():

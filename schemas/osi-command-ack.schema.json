@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://armorbitco.github.io/OSI/schemas/osi-command-ack.schema.json",
+  "title": "OSI Command Acknowledgement",
+  "type": "object",
+  "required": ["request_id", "status", "receiver_time", "time_quality", "interface_state"],
+  "additionalProperties": false,
+  "properties": {
+    "request_id": {"type": "string", "minLength": 1},
+    "operation": {"type": "string", "pattern": "^[A-Z][A-Z0-9_]*$"},
+    "status": {"enum": ["ACCEPTED", "REJECTED", "EXECUTING", "COMPLETED", "FAILED", "CANCEL_PENDING", "CANCELLED", "EXPIRED", "UNKNOWN"]},
+    "receiver_time": {"type": "string", "format": "date-time"},
+    "time_quality": {"type": "string", "minLength": 1},
+    "interface_state": {"type": "string", "minLength": 1},
+    "failure_code": {"type": "string", "minLength": 1},
+    "retry_after_ms": {"type": "integer", "minimum": 0},
+    "result": {"type": "object"}
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"status": {"enum": ["REJECTED", "FAILED", "EXPIRED"]}}, "required": ["status"]},
+      "then": {"required": ["failure_code"]}
+    }
+  ]
+}

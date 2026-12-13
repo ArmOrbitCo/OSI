@@ -3,10 +3,10 @@
   "$id": "https://armorbitco.github.io/OSI/schemas/osi-command.schema.json",
   "title": "OSI Command Definition",
   "type": "object",
-  "required": ["osi_edition", "operation", "authority", "idempotency", "allowed_source_states", "target_state", "completion", "timeout_ms", "failure_response", "payload_schema"],
+  "required": ["osi_edition", "operation", "authority", "idempotency", "allowed_source_states", "target_state", "completion", "timeout_ms", "failure_response", "payload_schema", "cancellation", "cancellation_disposition", "deduplication_window_ms", "retry_policy"],
   "additionalProperties": false,
   "properties": {
-    "osi_edition": {"type": "string", "pattern": "^0\\.7\\.0$"},
+    "osi_edition": {"type": "string", "pattern": "^0\\.8\\.0$"},
     "operation": {"type": "string", "pattern": "^[A-Z][A-Z0-9_]*$"},
     "authority": {"type": "string", "minLength": 1},
     "idempotency": {"enum": ["IDEMPOTENT", "CONFLICT_RESPONSE"]},
@@ -15,6 +15,10 @@
     "completion": {"type": "string", "minLength": 1},
     "timeout_ms": {"type": "integer", "exclusiveMinimum": 0},
     "failure_response": {"type": "string", "enum": ["REJECT", "FAULT", "SAFE", "RETREAT", "ABORT"]},
-    "payload_schema": {"type": "object"}
+    "payload_schema": {"type": "object"},
+    "cancellation": {"enum": ["NONE", "BEFORE_EXECUTION", "COOPERATIVE_EXECUTION"]},
+    "cancellation_disposition": {"type": "string", "minLength": 1},
+    "deduplication_window_ms": {"type": "integer", "minimum": 300000},
+    "retry_policy": {"const": "REUSE_REQUEST_ID"}
   }
 }

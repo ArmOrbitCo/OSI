@@ -2,7 +2,7 @@
 
 **Part:** OSI-COMPLY-1
 
-**Edition:** 0.7.0 Draft
+**Edition:** 0.8.0 Draft
 
 ## Scope
 

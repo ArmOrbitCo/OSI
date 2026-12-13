@@ -1,0 +1,9 @@
+{
+  "request_id": "example-request-42",
+  "operation": "BEGIN_CAPTURE",
+  "status": "EXECUTING",
+  "receiver_time": "2026-12-13T10:22:00Z",
+  "time_quality": "MISSION_CLOCK_VALID",
+  "interface_state": "CAPTURE",
+  "retry_after_ms": 1000
+}

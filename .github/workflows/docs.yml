@@ -45,6 +45,9 @@ jobs:
       - name: Run specification tests
         run: python -m unittest discover -s test-harness/tests -v
 
+      - name: Validate command acknowledgement example
+        run: python test-harness/validate_osi.py --schema schemas/osi-command-ack.schema.json examples/osi-command-ack.json
+
       - name: Check local Markdown links
         run: python test-harness/check_markdown_links.py
 
@@ -54,7 +57,7 @@ jobs:
       - name: Create specification release archive
         run: |
           mkdir -p site/artifacts
-          tar -czf site/artifacts/OSI-specification-0.7.0.tar.gz \
+          tar -czf site/artifacts/OSI-specification-0.8.0.tar.gz \
             CHANGELOG.md \
             CONTRIBUTING.md \
             GOVERNANCE.md \

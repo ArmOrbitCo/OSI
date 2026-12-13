@@ -2,7 +2,7 @@
 
 **Specification:** Open Servicing Interface (OSI)
 
-**Edition:** 0.7.0
+**Edition:** 0.8.0
 **Status:** Draft
 
 ## 1. Scope
@@ -16,6 +16,7 @@ OSI does not prescribe a spacecraft design, mission profile, GNC algorithm, capt
 - [Specification Control and Normative Conventions](control.md)
 - [Requirement Verification Matrix](requirements.md)
 - [Research and Reference Register](references.md)
+- [Command Lifecycle and Retry Semantics](software/command-lifecycle.md)
 
 ## 3. Normative References
 
@@ -62,20 +63,20 @@ Requirement `OSI-GEN-001` requires an implementation to declare its OSI edition 
 
 | Profile | Minimum Requirement |
 |---|---|
-| `OSI-MECH-1` | Mechanical Interface v0.7.0 |
-| `OSI-ELEC-1` | Electrical Interface v0.7.0 |
+| `OSI-MECH-1` | Mechanical Interface v0.8.0 |
+| `OSI-ELEC-1` | Electrical Interface v0.8.0 |
 | `OSI-ELEC-CORE-1` | Core data and low-voltage auxiliary power service |
-| `OSI-OPS-1` | Servicing Operations Interface v0.7.0 |
+| `OSI-OPS-1` | Servicing Operations Interface v0.8.0 |
 | `OSI-GRP-1` | Scalable grapple interface |
 | `OSI-CORE-1` | Integrated cooperative grapple-servicing profile |
-| `OSI-ID-1` | Identity and Capability Discovery v0.7.0 |
-| `OSI-DATA-1` | Data and Telemetry Model v0.7.0 |
-| `OSI-TIME-1` | Time, Ordering, and Deadlines v0.7.0 |
-| `OSI-SEC-1` | Interface Security v0.7.0 |
-| `OSI-ENV-1` | Environmental and Materials Compatibility v0.7.0 |
-| `OSI-SW-1` | Software Interface v0.7.0 |
+| `OSI-ID-1` | Identity and Capability Discovery v0.8.0 |
+| `OSI-DATA-1` | Data and Telemetry Model v0.8.0 |
+| `OSI-TIME-1` | Time, Ordering, and Deadlines v0.8.0 |
+| `OSI-SEC-1` | Interface Security v0.8.0 |
+| `OSI-ENV-1` | Environmental and Materials Compatibility v0.8.0 |
+| `OSI-SW-1` | Software Interface v0.8.0 |
 | `OSI-ETH-TCP-1` | Ethernet/TCP/JSON reference binding |
-| `OSI-VV-1` | Verification and Validation v0.7.0 |
+| `OSI-VV-1` | Verification and Validation v0.8.0 |
 | `OSI-COMPAT-1` | Profile and ICD compatibility negotiation |
 | `OSI-LIFE-1` | Interface lifecycle and sustained compatibility |
 | `OSI-SEC-HARD-1` | Hardened security controls |
@@ -90,6 +91,7 @@ Requirement `OSI-GEN-001` requires an implementation to declare its OSI edition 
 | `OSI-COMPLY-1` | Jurisdiction, export, privacy, retention, and accessibility |
 | `OSI-ENTERPRISE-1` | Procurement, SLA, migration, and operations |
 | `OSI-ECO-1` | Ecosystem, SDK, testbed, and implementer registry |
+| `OSI-SW-CMD-1` | Command transaction lifecycle and retry semantics |
 
 A profile declaration is not a guarantee of mission compatibility beyond the requirements it contains. Requirement `OSI-GEN-004` requires the parties to compare their controlled interface records and applicable revisions before integration or operation.
 
@@ -136,6 +138,7 @@ The dependency rules in `OSI-GEN-018`–`OSI-GEN-022` define the required profil
 - `OSI-GEN-037`: An implementation declaring `OSI-COMPLY-1` SHALL identify applicable jurisdictional review and evidence retention controls.
 - `OSI-GEN-038`: An implementation declaring `OSI-ENTERPRISE-1` SHALL publish procurement, support, migration, incident, observability, and liability boundaries.
 - `OSI-GEN-039`: An implementation declaring `OSI-ECO-1` SHALL maintain machine-readable implementation, support, interoperability, and limitation records.
+- `OSI-GEN-040`: An implementation declaring `OSI-SW-CMD-1` SHALL also declare compatible `OSI-SW-1`, `OSI-ID-1`, `OSI-TIME-1`, `OSI-SEC-1`, and `OSI-VV-1` profiles.
 
 ## 8. Parts
 

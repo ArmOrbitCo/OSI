@@ -1,5 +1,5 @@
 {
-  "osi_version": "0.7.0",
+  "osi_version": "0.8.0",
   "profile": "OSI-SW-1",
   "message_id": "client-hello-0001",
   "timestamp": "2026-12-12T18:55:51Z",

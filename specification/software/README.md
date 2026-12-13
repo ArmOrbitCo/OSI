@@ -2,7 +2,7 @@
 
 **Part:** OSI-SW-1
 
-**Edition:** 0.7.0
+**Edition:** 0.8.0
 **Status:** Draft
 
 ## 1. Scope
@@ -40,7 +40,10 @@ Message rejection and extension handling elaborate `OSI-SW-001`, `OSI-SW-013`, `
 | `STATE_REQUEST` | Either endpoint | Request the current interface state |
 | `STATE_REPORT` | Either endpoint | Report state, health, readiness, and active faults |
 | `COMMAND` | Authorized controller | Request an operation under stated preconditions |
-| `COMMAND_ACK` | Command receiver | Report command disposition and resulting state |
+| `COMMAND_ACK` | Command receiver | Report command lifecycle status and resulting state |
+| `COMMAND_CANCEL` | Authorized controller | Request cancellation of a specific command transaction |
+| `COMMAND_STATUS_REQUEST` | Either endpoint | Query a command transaction by request identifier |
+| `COMMAND_STATUS_REPORT` | Command receiver | Return retained command transaction status |
 | `FAULT_REPORT` | Either endpoint | Report a detected fault and protective response |
 | `HEARTBEAT` | Both | Report communication liveness and session sequence |
 | `GOODBYE` | Either endpoint | End a session without implying physical separation or safe power state |
@@ -78,7 +81,7 @@ UNKNOWN -> DISCOVERING -> INCOMPATIBLE
 - `OSI-SW-016`: The transport binding SHALL define message framing, serialization, maximum sizes, error detection, timeout behavior, and session establishment.
 - `OSI-SW-017`: `HELLO` and `HELLO_ACK` SHALL negotiate a mutually supported profile before any state-changing command is accepted.
 - `OSI-SW-018`: `COMMAND` SHALL identify the requested operation, request identifier, expected current state, authorization context, expiry or timeout, and required parameters.
-- `OSI-SW-019`: `COMMAND_ACK` SHALL distinguish at minimum `ACCEPTED`, `REJECTED`, `EXECUTING`, `COMPLETED`, and `FAILED`, and SHALL correlate the disposition to the request identifier.
+- `OSI-SW-019`: `COMMAND_ACK` SHALL distinguish `ACCEPTED`, `REJECTED`, `EXECUTING`, `COMPLETED`, `FAILED`, `CANCEL_PENDING`, `CANCELLED`, `EXPIRED`, and `UNKNOWN`, and SHALL correlate the disposition to the request identifier.
 - `OSI-SW-020`: Each command type SHALL define whether it is idempotent, its allowed source states, target states, completion criteria, timeout, and failure response.
 - `OSI-SW-021`: Each implementation SHALL enforce an agreed message-authentication and integrity mechanism for state-changing commands; the binding SHALL define credential provisioning, rotation, revocation, and failure behavior without exposing secret material in messages or logs.
 - `OSI-SW-022`: Receivers SHALL detect and reject replayed commands using authenticated session context, sequence state, or an equivalent documented mechanism.
@@ -86,6 +89,10 @@ UNKNOWN -> DISCOVERING -> INCOMPATIBLE
 - `OSI-SW-024`: Endpoint identifiers, message types, fault codes, extensions, and profile negotiation values SHALL use controlled registries or be explicitly scoped to a bilateral ICD.
 - `OSI-SW-025`: The envelope SHALL support an optional `extensions` object whose keys are authority-scoped identifiers and whose values contain a `critical` flag and an extension `value`.
 - `OSI-SW-026`: A receiver SHALL ignore an unknown non-critical extension and reject an unknown critical extension before processing the message's operation.
+- `OSI-SW-027`: Command processing SHALL implement the transaction lifecycle and retry rules in [Command Lifecycle](command-lifecycle.md).
+- `OSI-SW-028`: `COMMAND_CANCEL` SHALL refer to an existing `request_id` and SHALL be authorized against the current interface state.
+- `OSI-SW-029`: Command status requests SHALL be read-only and reports SHALL correlate to the original `request_id`.
+- `OSI-SW-030`: A sender SHALL NOT infer non-execution from a transport timeout or missing acknowledgement.
 
 ## 6. Fault Model
 
@@ -97,7 +104,7 @@ The following is illustrative only; actual field encoding and authentication are
 
 ```json
 {
-  "osi_version": "0.7.0",
+  "osi_version": "0.8.0",
   "profile": "OSI-SW-1",
   "message_id": "example-message-42",
   "timestamp": "2026-12-12T18:38:01Z",

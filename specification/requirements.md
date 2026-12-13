@@ -1,6 +1,6 @@
 # Requirement Verification Matrix
 
-**Edition:** 0.7.0
+**Edition:** 0.8.0
 **Status:** Draft
 
 This is the controlled index for normative requirement identifiers and their primary verification methods. Requirement wording resides in the linked specification part. Verification codes are defined in [Specification Control](control.md).
@@ -48,6 +48,7 @@ This is the controlled index for normative requirement identifiers and their pri
 | `OSI-GEN-037` | [Core](README.md) | I, A |
 | `OSI-GEN-038` | [Core](README.md) | I |
 | `OSI-GEN-039` | [Core](README.md) | I, T |
+| `OSI-GEN-040` | [Core](README.md) | I, T |
 
 ## Integrated Core Profile Requirements
 
@@ -291,6 +292,10 @@ This is the controlled index for normative requirement identifiers and their pri
 | `OSI-SW-024` | [Software](software/README.md) | I, T |
 | `OSI-SW-025` | [Software](software/README.md) | I, T |
 | `OSI-SW-026` | [Software](software/README.md) | T |
+| `OSI-SW-027` | [Software](software/README.md) | I, T |
+| `OSI-SW-028` | [Software](software/README.md) | T |
+| `OSI-SW-029` | [Software](software/README.md) | T |
+| `OSI-SW-030` | [Software](software/README.md) | T |
 
 ## Ethernet/TCP Binding Requirements
 
@@ -535,5 +540,25 @@ This is the controlled index for normative requirement identifiers and their pri
 | `OSI-ECO-008` | [Ecosystem](ecosystem/README.md) | I, T |
 | `OSI-ECO-009` | [Ecosystem](ecosystem/README.md) | I |
 | `OSI-ECO-010` | [Ecosystem](ecosystem/README.md) | I, T |
+
+## Command Lifecycle Requirements
+
+| Requirement ID | Part | Methods (primary first) |
+|---|---|---|
+| `OSI-CMD-001` | [Command Lifecycle](software/command-lifecycle.md) | I, T |
+| `OSI-CMD-002` | [Command Lifecycle](software/command-lifecycle.md) | T |
+| `OSI-CMD-003` | [Command Lifecycle](software/command-lifecycle.md) | T |
+| `OSI-CMD-004` | [Command Lifecycle](software/command-lifecycle.md) | T |
+| `OSI-CMD-005` | [Command Lifecycle](software/command-lifecycle.md) | T |
+| `OSI-CMD-006` | [Command Lifecycle](software/command-lifecycle.md) | T |
+| `OSI-CMD-007` | [Command Lifecycle](software/command-lifecycle.md) | T |
+| `OSI-CMD-008` | [Command Lifecycle](software/command-lifecycle.md) | I, T |
+| `OSI-CMD-009` | [Command Lifecycle](software/command-lifecycle.md) | T |
+| `OSI-CMD-010` | [Command Lifecycle](software/command-lifecycle.md) | T |
+| `OSI-CMD-011` | [Command Lifecycle](software/command-lifecycle.md) | I, T |
+| `OSI-CMD-012` | [Command Lifecycle](software/command-lifecycle.md) | T |
+| `OSI-CMD-013` | [Command Lifecycle](software/command-lifecycle.md) | I, T |
+| `OSI-CMD-014` | [Command Lifecycle](software/command-lifecycle.md) | T |
+| `OSI-CMD-015` | [Command Lifecycle](software/command-lifecycle.md) | T |
 
 Each listed identifier SHALL appear exactly once in its normative part. Withdrawn identifiers remain reserved and SHALL NOT be reused.

@@ -2,6 +2,13 @@
 
 All notable changes to the OSI specification and repository structure will be documented in this file.
 
+## [0.8.0] - 2026-12-13
+
+- Clarified command transaction acceptance, execution, timeout, retry,
+  cancellation, deduplication, and status reconciliation.
+- Added command lifecycle message types, acknowledgement schema, transaction
+  state machine, registry policies, vectors, and harness checks.
+
 ## [0.7.0] - 2026-12-13
 
 - Added enterprise governance, conformance, release, assurance, compliance,

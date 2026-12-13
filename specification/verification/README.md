@@ -2,7 +2,7 @@
 
 **Part:** OSI-VV-1
 
-**Edition:** 0.7.0
+**Edition:** 0.8.0
 **Status:** Draft
 
 ## 1. Scope
@@ -40,7 +40,7 @@ Verification uses the most representative feasible environment for the claim bei
 
 ```yaml
 osi_conformance:
-  osi_edition: "0.7.0"
+  osi_edition: "0.8.0"
   implementation: "example-implementation"
   configuration_id: "controlled-configuration-reference"
   profile: "OSI-SW-1"

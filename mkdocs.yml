@@ -99,6 +99,7 @@ nav:
       - Operations: specification/operations/README.md
   - Digital Interface:
       - Software: specification/software/README.md
+      - Command Lifecycle: specification/software/command-lifecycle.md
       - Ethernet/TCP/JSON: specification/software/bindings/ethernet-tcp.md
       - Identity and Discovery: specification/identity/README.md
       - Data and Telemetry: specification/data/README.md

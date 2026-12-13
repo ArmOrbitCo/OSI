@@ -2,7 +2,7 @@
 
 **Applies to:** OSI specification parts
 
-**Edition:** 0.7.0
+**Edition:** 0.8.0
 **Status:** Draft
 
 ## 1. Authority and Applicability
@@ -27,7 +27,7 @@ Rationale and implementation guidance SHALL be marked **Informative** and SHALL 
 
 ## 3. Requirement Identifiers and Verification
 
-Requirement identifiers use `OSI-{DOMAIN}-{NNN}`, where `{DOMAIN}` is `GEN`, `OPS`, `MECH`, `ELEC`, `GRP`, `CORE`, `ID`, `DATA`, `TIME`, `SEC`, `ENV`, `SW`, `NET`, `VV`, `COMPAT`, `LIFE`, `SECH`, `REFUEL`, `PAYLOAD`, `INSPECT`, `MANIP`, `GOV`, `CONF`, `REL`, `ASSURE`, `COMPLY`, `ENT`, or `ECO`. Identifiers SHALL NOT be reused, even after a requirement is withdrawn.
+Requirement identifiers use `OSI-{DOMAIN}-{NNN}`, where `{DOMAIN}` is `GEN`, `OPS`, `MECH`, `ELEC`, `GRP`, `CORE`, `ID`, `DATA`, `TIME`, `SEC`, `ENV`, `SW`, `NET`, `VV`, `COMPAT`, `LIFE`, `SECH`, `REFUEL`, `PAYLOAD`, `INSPECT`, `MANIP`, `GOV`, `CONF`, `REL`, `ASSURE`, `COMPLY`, `ENT`, `ECO`, or `CMD`. Identifiers SHALL NOT be reused, even after a requirement is withdrawn.
 
 Each requirement SHALL have one primary verification method and MAY have supplementary methods:
 

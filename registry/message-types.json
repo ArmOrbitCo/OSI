@@ -1,5 +1,5 @@
 {
-  "osi_edition": "0.7.0",
+  "osi_edition": "0.8.0",
   "messages": [
     {"type": "HELLO", "direction": "either", "purpose": "Advertise identity, edition, profiles, and capabilities"},
     {"type": "HELLO_ACK", "direction": "receiver", "purpose": "Select compatible profiles or report incompatibility"},
@@ -7,6 +7,9 @@
     {"type": "STATE_REPORT", "direction": "either", "purpose": "Report state, readiness, health, and active faults"},
     {"type": "COMMAND", "direction": "authorized-controller", "purpose": "Request an authorized operation"},
     {"type": "COMMAND_ACK", "direction": "command-receiver", "purpose": "Report disposition and resulting state"},
+    {"type": "COMMAND_CANCEL", "direction": "authorized-controller", "purpose": "Request cancellation for a command request_id"},
+    {"type": "COMMAND_STATUS_REQUEST", "direction": "either", "purpose": "Query retained command transaction status"},
+    {"type": "COMMAND_STATUS_REPORT", "direction": "command-receiver", "purpose": "Report current or terminal command transaction status"},
     {"type": "FAULT_REPORT", "direction": "either", "purpose": "Report fault condition and protective response"},
     {"type": "HEARTBEAT", "direction": "either", "purpose": "Report session liveness and sequence"},
     {"type": "GOODBYE", "direction": "either", "purpose": "End application session"}

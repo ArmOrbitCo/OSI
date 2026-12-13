@@ -12,7 +12,7 @@ Defining how spacecraft are designed to be serviced, inspected, maintained, and 
 <img src="https://img.shields.io/badge/Status-Under%20Development-orange?style=flat-square" alt="Status"/>
 <img src="https://img.shields.io/badge/Domain-Space%20Servicing-34495e?style=flat-square" alt="Domain"/>
 <img src="https://img.shields.io/badge/Standard-Open-2ea44f?style=flat-square" alt="Open Standard"/>
-<img src="https://img.shields.io/badge/Version-0.7.0-blue?style=flat-square" alt="Version"/>
+<img src="https://img.shields.io/badge/Version-0.8.0-blue?style=flat-square" alt="Version"/>
 </p>
 
 </div>
@@ -57,6 +57,7 @@ OSI defines interoperable technical profiles and controlled specification docume
 | Assurance | Safety, security, SBOM, provenance, and audit evidence |
 | Compliance | Export, privacy, retention, accessibility, and jurisdiction |
 | Ecosystem | SDKs, reference implementations, testbeds, and registries |
+| Command Lifecycle | Transaction status, retry safety, cancellation, and reconciliation |
 
 - [Specification Overview](specification/README.md)
 - [Specification Control](specification/control.md)
@@ -70,6 +71,7 @@ OSI defines interoperable technical profiles and controlled specification docume
 - [Engineering Limits](specification/engineering-limits.md)
 - [Servicing Operations](specification/operations/README.md)
 - [Software Interface](specification/software/README.md)
+- [Command Lifecycle and Retry Semantics](specification/software/command-lifecycle.md)
 - [Identity and Capability Discovery](specification/identity/README.md)
 - [Data and Telemetry](specification/data/README.md)
 - [Time, Ordering, and Deadlines](specification/time/README.md)
@@ -190,7 +192,7 @@ osi/
 
 | Component | Status |
 |---|---|
-| Specification Edition | 0.7.0 Enterprise Readiness Draft |
+| Specification Edition | 0.8.0 Enterprise Readiness Draft |
 | Mechanical / Electrical / Operations Profiles | Draft |
 | Software Profile | Draft |
 | Verification and Validation | Draft |

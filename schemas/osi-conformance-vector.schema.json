@@ -6,7 +6,7 @@
   "required": ["osi_edition", "vectors"],
   "additionalProperties": false,
   "properties": {
-    "osi_edition": {"type": "string", "pattern": "^0\\.7\\.0$"},
+    "osi_edition": {"type": "string", "pattern": "^0\\.8\\.0$"},
     "vectors": {
       "type": "array",
       "minItems": 1,
