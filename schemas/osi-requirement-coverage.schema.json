@@ -6,7 +6,7 @@
   "required": ["$schema", "osi_edition", "coverage_note", "summary", "requirements"],
   "properties": {
     "$schema": {"const": "https://json-schema.org/draft/2020-12/schema"},
-    "osi_edition": {"const": "0.9.0"},
+    "osi_edition": {"const": "0.10.0"},
     "coverage_note": {"type": "string", "minLength": 1},
     "summary": {
       "type": "object",

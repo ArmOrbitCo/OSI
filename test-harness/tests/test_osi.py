@@ -204,7 +204,7 @@ class SchemaTests(unittest.TestCase):
 
     def test_enterprise_interface_record_and_conformance_vectors_validate(self):
         icd = {
-            "osi_edition": "0.9.0",
+            "osi_edition": "0.10.0",
             "icd_id": "example/icd/1",
             "revision": "A",
             "effective_date": "2026-12-13",
@@ -348,7 +348,7 @@ class RegistryTests(unittest.TestCase):
             "OSI-SW-CMD-1",
         ):
             self.assertIn(profile_id, profiles)
-            self.assertEqual(profiles[profile_id]["revision"], "0.9.0")
+            self.assertEqual(profiles[profile_id]["revision"], "0.10.0")
 
     def test_state_machine_registry_transitions_are_well_formed(self):
         registry = load_json(ROOT / "registry" / "state-machines.json")
@@ -510,6 +510,7 @@ class RegistryTests(unittest.TestCase):
         self.assertEqual(errors, [])
         requirement_ids = [entry["id"] for entry in registry["requirements"]]
         self.assertEqual(len(requirement_ids), len(set(requirement_ids)))
+        self.assertGreater(len(requirement_ids), 1000)
 
     def test_requirement_coverage_report_is_current_and_not_misclassified(self):
         result = subprocess.run(
@@ -545,6 +546,52 @@ class RegistryTests(unittest.TestCase):
         self.assertTrue(
             any(entry["mapping_status"] == "NO_CASE_MAPPED" for entry in entries)
         )
+
+    def test_verification_procedure_catalog_is_current_and_only_planned(self):
+        result = subprocess.run(
+            [
+                sys.executable,
+                str(ROOT / "test-harness/build_verification_procedures.py"),
+                "--check",
+            ],
+            cwd=ROOT,
+            capture_output=True,
+            text=True,
+        )
+        self.assertEqual(result.returncode, 0, result.stderr)
+        catalog = load_json(
+            ROOT / "specification/verification/procedure-catalog.json"
+        )
+        self.assertEqual(
+            list(
+                schema_validator(
+                    "osi-verification-procedure-catalog.schema.json"
+                ).iter_errors(catalog)
+            ),
+            [],
+        )
+        requirements = load_json(
+            ROOT / "specification/requirements-registry.json"
+        )["requirements"]
+        procedures = catalog["procedures"]
+        self.assertGreater(len(procedures), 1000)
+        self.assertEqual(len(procedures), len(requirements))
+        self.assertEqual(
+            {procedure["requirement_id"] for procedure in procedures},
+            {requirement["id"] for requirement in requirements},
+        )
+        self.assertEqual(
+            len({procedure["procedure_id"] for procedure in procedures}),
+            len(procedures),
+        )
+        self.assertTrue(
+            all(
+                procedure["status"] == "PLANNED"
+                and procedure["execution_readiness"] == "NOT_READY"
+                for procedure in procedures
+            )
+        )
+        self.assertIn("not executable test", catalog["notice"])
 
     def test_network_interoperability_cases_are_schema_valid_and_traceable(self):
         suite = load_json(
@@ -677,7 +724,7 @@ class NetworkInteropTests(unittest.TestCase):
             keyfile=str(directory / "client.key"),
         )
         command = {
-            "osi_version": "0.9.0",
+            "osi_version": "0.10.0",
             "profile": "OSI-SW-1",
             "message_id": "premature-command",
             "timestamp": "2026-12-13T10:00:00Z",
@@ -824,7 +871,7 @@ class NetworkInteropTests(unittest.TestCase):
             ]
             go_version = subprocess.check_output(["go", "version"], text=True).split()[2]
             interop_report = {
-                "osi_edition": "0.9.0",
+                "osi_edition": "0.10.0",
                 "report_kind": "REFERENCE_INTEROPERABILITY_SELF_TEST",
                 "independent": False,
                 "implementations": [
@@ -883,14 +930,14 @@ class NetworkInteropTests(unittest.TestCase):
 
 class CompatibilityTests(unittest.TestCase):
     def test_pre_release_revision_is_exact(self):
-        self.assertTrue(compatible_revision("0.9.0", "0.9.0"))
-        self.assertFalse(compatible_revision("0.8.1", "0.9.0"))
+        self.assertTrue(compatible_revision("0.10.0", "0.10.0"))
+        self.assertFalse(compatible_revision("0.8.1", "0.10.0"))
 
     def test_missing_dependency_is_rejected(self):
         registry = load_json(ROOT / "registry" / "profiles.json")
         record = {
             "profiles": [
-                {"id": "OSI-SW-1", "revision": "0.9.0"},
+                {"id": "OSI-SW-1", "revision": "0.10.0"},
             ]
         }
         errors = validate(record, registry)

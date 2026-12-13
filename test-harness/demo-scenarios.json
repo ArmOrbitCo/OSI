@@ -1,9 +1,9 @@
 {
-  "osi_edition": "0.9.0",
+  "osi_edition": "0.10.0",
   "scenarios": [
     {
       "scenario_id": "nominal-grapple-service",
-      "osi_edition": "0.9.0",
+      "osi_edition": "0.10.0",
       "description": "Synthetic discovery, command acceptance, grapple, power, and separation walk-through.",
       "actions": [
         {"action":"transition","machine":"software_interface","event":"BEGIN_DISCOVERY","delay_ms":100,"label":"Begin endpoint discovery"},
@@ -42,7 +42,7 @@
     },
     {
       "scenario_id": "lost-ack-retry-cancel",
-      "osi_edition": "0.9.0",
+      "osi_edition": "0.10.0",
       "description": "Demonstrate request loss, safe same-ID retry, response loss, cancellation pending, and final status lookup.",
       "actions": [
         {"action":"command","current_state":"STANDBY","deliver_request":false,"request":{"request_id":"demo-power-001","operation":"ENABLE_POWER","expected_state":"STANDBY","expires_at_ms":10000,"authorization_context":"demo/power-role","parameters":{"maximum_current_a":0.1}},"expected_status":"TIMEOUT","label":"Drop initial request"},
@@ -67,7 +67,7 @@
     },
     {
       "scenario_id": "insufficient-capture-evidence",
-      "osi_edition": "0.9.0",
+      "osi_edition": "0.10.0",
       "description": "Inject insufficient synthetic capture indications and verify capture is rejected before retreat.",
       "actions": [
         {"action":"transition","machine":"grapple","event":"CONTACT_DETECTED","label":"Enter contact state"},
@@ -83,7 +83,7 @@
     },
     {
       "scenario_id": "power-protection-trip",
-      "osi_edition": "0.9.0",
+      "osi_edition": "0.10.0",
       "description": "Walk through synthetic power interlocks, inject a protection trip, and confirm deenergized disposition.",
       "actions": [
         {"action":"transition","machine":"electrical_power","event":"MATE_INDICATED","label":"Indicate electrical mate"},
@@ -101,7 +101,7 @@
     },
     {
       "scenario_id": "profile-negotiation-rejected",
-      "osi_edition": "0.9.0",
+      "osi_edition": "0.10.0",
       "description": "Show discovery stopping in an incompatible state when profile negotiation fails.",
       "actions": [
         {"action":"transition","machine":"software_interface","event":"BEGIN_DISCOVERY","label":"Begin discovery"},

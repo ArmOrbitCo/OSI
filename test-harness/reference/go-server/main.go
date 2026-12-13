@@ -182,7 +182,7 @@ func validateEnvelope(message map[string]any, kind, source, destination, session
 		}
 	}
 	for key, expected := range map[string]string{
-		"osi_version": "0.9.0", "profile": "OSI-SW-1", "type": kind,
+		"osi_version": "0.10.0", "profile": "OSI-SW-1", "type": kind,
 		"source": source, "destination": destination, "session_id": session,
 	} {
 		if actual, ok := message[key].(string); !ok || actual != expected {
@@ -351,7 +351,7 @@ func newSessionID() (string, error) {
 
 func message(kind, source, destination, session string, sequence int, payload map[string]any) map[string]any {
 	return map[string]any{
-		"osi_version": "0.9.0",
+		"osi_version": "0.10.0",
 		"profile":     "OSI-SW-1",
 		"message_id":  fmt.Sprintf("go-%s-%d", strings.ToLower(kind), sequence),
 		"timestamp":   time.Now().UTC().Format(time.RFC3339),
@@ -455,7 +455,7 @@ func handle(connection *tls.Conn, serverEndpoint string) error {
 		"health":           "NOMINAL",
 		"ready":            false,
 		"active_faults":    []string{},
-		"configuration_id": "go-reference-demo-0.9.0",
+		"configuration_id": "go-reference-demo-0.10.0",
 	}), recordLimit)
 }
 

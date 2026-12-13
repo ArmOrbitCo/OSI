@@ -145,6 +145,14 @@
          <lastmod>2026-12-13</lastmod>
     </url>
     <url>
+         <loc>https://armorbitco.github.io/OSI/specification/requirements/digital-assurance/</loc>
+         <lastmod>2026-12-13</lastmod>
+    </url>
+    <url>
+         <loc>https://armorbitco.github.io/OSI/specification/requirements/physical-operations/</loc>
+         <lastmod>2026-12-13</lastmod>
+    </url>
+    <url>
          <loc>https://armorbitco.github.io/OSI/specification/security/</loc>
          <lastmod>2026-12-13</lastmod>
     </url>
@@ -194,6 +202,10 @@
     </url>
     <url>
          <loc>https://armorbitco.github.io/OSI/specification/verification/coverage/</loc>
+         <lastmod>2026-12-13</lastmod>
+    </url>
+    <url>
+         <loc>https://armorbitco.github.io/OSI/specification/verification/procedure-catalog/</loc>
          <lastmod>2026-12-13</lastmod>
     </url>
     <url>

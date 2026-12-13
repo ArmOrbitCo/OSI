@@ -75,7 +75,7 @@ class ReferenceServer:
                 }
             return _wire_round_trip(
                 {
-                    "osi_version": "0.9.0",
+                    "osi_version": "0.10.0",
                     "profile": "OSI-SW-1",
                     "message_id": "reference-hello-ack",
                     "timestamp": "2026-12-13T10:00:01Z",
@@ -108,7 +108,7 @@ class ReferenceServer:
         )
         return _wire_round_trip(
             {
-                "osi_version": "0.9.0",
+                "osi_version": "0.10.0",
                 "profile": "OSI-SW-1",
                 "message_id": "reference-command-ack",
                 "timestamp": "2026-12-13T10:00:02Z",
@@ -156,7 +156,7 @@ def run_reference_exchange() -> dict:
     server = ReferenceServer(profiles, ledger)
     hello = _wire_round_trip(
         {
-            "osi_version": "0.9.0",
+            "osi_version": "0.10.0",
             "profile": "OSI-SW-1",
             "message_id": "reference-hello",
             "timestamp": "2026-12-13T10:00:00Z",
@@ -184,7 +184,7 @@ def run_reference_exchange() -> dict:
 
     command = _wire_round_trip(
         {
-            "osi_version": "0.9.0",
+            "osi_version": "0.10.0",
             "profile": "OSI-SW-1",
             "message_id": "reference-command",
             "timestamp": "2026-12-13T10:00:02Z",

@@ -118,7 +118,7 @@ func TestWriteRecordHonorsNegotiatedLimit(t *testing.T) {
 
 func TestValidateEnvelopeRejectsOutOfOrderSequence(t *testing.T) {
 	message := map[string]any{
-		"osi_version": "0.9.0",
+		"osi_version": "0.10.0",
 		"profile":     "OSI-SW-1",
 		"message_id":  "test",
 		"timestamp":   "2026-12-13T10:00:00Z",
@@ -139,7 +139,7 @@ func TestValidateEnvelopeRejectsOutOfOrderSequence(t *testing.T) {
 
 func TestValidateEnvelopeExtensionDisposition(t *testing.T) {
 	message := map[string]any{
-		"osi_version": "0.9.0",
+		"osi_version": "0.10.0",
 		"profile":     "OSI-SW-1",
 		"message_id":  "test",
 		"timestamp":   "2026-12-13T10:00:00Z",
