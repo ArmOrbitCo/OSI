@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://armorbitco.github.io/OSI/schemas/osi-certificate.schema.json",
+  "title": "OSI Conformance Certificate",
+  "type": "object",
+  "required": ["certificate_id","osi_edition","profiles","implementation","configuration","laboratory","status","issued_at","expires_at","claims","evidence_digest"],
+  "additionalProperties": false,
+  "properties": {
+    "certificate_id":{"type":"string","pattern":"^OSI-CERT-[A-Z0-9-]+$"},
+    "osi_edition":{"type":"string","pattern":"^[0-9]+\\.[0-9]+\\.[0-9]+$"},
+    "profiles":{"type":"array","minItems":1,"uniqueItems":true,"items":{"type":"string","pattern":"^OSI-[A-Z0-9-]+-[0-9]+$"}},
+    "implementation":{"type":"string","minLength":1},
+    "configuration":{"type":"string","minLength":1},
+    "laboratory":{"type":"object","required":["name","scope","accreditation","evidence"],"additionalProperties":false,"properties":{
+      "name":{"type":"string","minLength":1},
+      "scope":{"type":"string","minLength":1},
+      "accreditation":{"type":"string","minLength":1},
+      "evidence":{"type":"string","minLength":1}
+    }},
+    "status":{"enum":["ACTIVE","SUSPENDED","REVOKED","EXPIRED"]},
+    "issued_at":{"type":"string","format":"date"},
+    "expires_at":{"type":"string","format":"date"},
+    "claims":{"type":"array","minItems":1,"items":{"enum":["OSI-C0","OSI-C1","OSI-C2","OSI-C3"]}},
+    "deviations":{"type":"array","items":{"type":"object","required":["requirement_id","rationale","approval"],"additionalProperties":false,"properties":{
+      "requirement_id":{"type":"string","pattern":"^OSI-[A-Z]+-[0-9]{3}$"},
+      "rationale":{"type":"string","minLength":1},
+      "approval":{"type":"string","minLength":1}
+    }}},
+    "evidence_digest":{"type":"string","pattern":"^(sha256:[a-fA-F0-9]{64}|sha384:[a-fA-F0-9]{96}|sha512:[a-fA-F0-9]{128})$"},
+    "revocation_reason":{"type":"string","minLength":1}
+  },
+  "allOf":[
+    {"if":{"properties":{"status":{"const":"REVOKED"}},"required":["status"]},"then":{"required":["revocation_reason"]}}
+  ]
+}

@@ -1,0 +1,94 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "OSI Core Profile Manifest",
+  "type": "object",
+  "required": [
+    "profile",
+    "osi_edition",
+    "implementation_id",
+    "profile_registry_revision",
+    "selected_transport_binding",
+    "profiles",
+    "icd",
+    "security_plan",
+    "verification_plan",
+    "mission_safety_case"
+  ],
+  "properties": {
+    "profile": {"const": "OSI-CORE-1"},
+    "osi_edition": {"$ref": "#/$defs/version"},
+    "implementation_id": {"type": "string", "minLength": 1},
+    "selected_transport_binding": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 128,
+      "not": {"pattern": "^(TBD|null)$"}
+    },
+    "profile_registry_revision": {"$ref": "#/$defs/version"},
+    "profiles": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "OSI-MECH-1",
+          "OSI-GRP-1",
+          "OSI-ELEC-1",
+          "OSI-ELEC-CORE-1",
+          "OSI-OPS-1",
+          "OSI-ID-1",
+          "OSI-DATA-1",
+          "OSI-TIME-1",
+          "OSI-SEC-1",
+          "OSI-ENV-1",
+          "OSI-SW-1",
+          "OSI-ETH-TCP-1",
+          "OSI-VV-1"
+        ]
+      },
+      "allOf": [
+        {"contains": {"const": "OSI-MECH-1"}},
+        {"contains": {"const": "OSI-GRP-1"}},
+        {"contains": {"const": "OSI-ELEC-1"}},
+        {"contains": {"const": "OSI-ELEC-CORE-1"}},
+        {"contains": {"const": "OSI-OPS-1"}},
+        {"contains": {"const": "OSI-ID-1"}},
+        {"contains": {"const": "OSI-DATA-1"}},
+        {"contains": {"const": "OSI-TIME-1"}},
+        {"contains": {"const": "OSI-SEC-1"}},
+        {"contains": {"const": "OSI-ENV-1"}},
+        {"contains": {"const": "OSI-SW-1"}},
+        {"contains": {"const": "OSI-VV-1"}}
+      ]
+    },
+    "icd": {"$ref": "#/$defs/documentReference"},
+    "security_plan": {"$ref": "#/$defs/documentReference"},
+    "verification_plan": {"$ref": "#/$defs/documentReference"},
+    "mission_safety_case": {"$ref": "#/$defs/documentReference"}
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {"selected_transport_binding": {"const": "OSI-ETH-TCP-1"}},
+        "required": ["selected_transport_binding"]
+      },
+      "then": {
+        "properties": {
+          "profiles": {"contains": {"const": "OSI-ETH-TCP-1"}}
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "version": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+    },
+    "documentReference": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 512,
+      "not": {"pattern": "^(TBD|null|)$"}
+    }
+  },
+  "additionalProperties": false
+}

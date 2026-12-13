@@ -1,0 +1,17 @@
+{
+  "osi_edition": "0.7.0",
+  "codes": [
+    {"code": "IDENTITY_MISMATCH", "domain": "identity", "severity": "ERROR", "description": "Configured endpoint identity does not match the discovered or authenticated endpoint"},
+    {"code": "VERSION_UNSUPPORTED", "domain": "identity", "severity": "ERROR", "description": "No mutually supported OSI edition is available"},
+    {"code": "PROFILE_CONFLICT", "domain": "identity", "severity": "ERROR", "description": "The endpoints have incompatible profile revisions or dependencies"},
+    {"code": "CAPABILITY_UNAVAILABLE", "domain": "identity", "severity": "WARNING", "description": "A requested capability is not available in the current configuration"},
+    {"code": "DISCOVERY_TIMEOUT", "domain": "identity", "severity": "WARNING", "description": "Capability discovery did not complete before its declared timeout"},
+    {"code": "TIME_INVALID", "domain": "time", "severity": "ERROR", "description": "Time quality is insufficient for the requested operation"},
+    {"code": "AUTHENTICATION_FAILED", "domain": "security", "severity": "ERROR", "description": "Peer authentication failed"},
+    {"code": "AUTHORIZATION_DENIED", "domain": "security", "severity": "WARNING", "description": "The authenticated identity is not authorized for the operation"},
+    {"code": "INTEGRITY_FAILURE", "domain": "security", "severity": "CRITICAL", "description": "Message or session integrity verification failed"},
+    {"code": "GRAPPLE_STATE_CONFLICT", "domain": "grapple", "severity": "ERROR", "description": "Grapple indication or requested transition conflicts with the declared state model"},
+    {"code": "POWER_ENABLE_INHIBITED", "domain": "electrical", "severity": "WARNING", "description": "Auxiliary power enable preconditions are not satisfied"},
+    {"code": "ENVIRONMENT_LIMIT_EXCEEDED", "domain": "environment", "severity": "ERROR", "description": "An applicable environmental operating limit has been exceeded"}
+  ]
+}

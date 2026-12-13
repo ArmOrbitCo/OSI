@@ -1,0 +1,17 @@
+{
+  "osi_version": "0.7.0",
+  "profile": "OSI-SW-1",
+  "message_id": "client-hello-0001",
+  "timestamp": "2026-12-12T18:55:51Z",
+  "source": "armorbitco/osi-client-01/servicing-port",
+  "destination": "armorbitco/osi-target-01/service-interface",
+  "type": "HELLO",
+  "sequence": 1,
+  "session_id": "NONE",
+  "payload": {
+    "authority_id": "armorbitco",
+    "vehicle_id": "osi-client-01",
+    "endpoint_id": "servicing-port",
+    "profiles": ["OSI-SW-1", "OSI-ID-1", "OSI-DATA-1", "OSI-TIME-1", "OSI-SEC-1"]
+  }
+}

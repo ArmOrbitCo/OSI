@@ -1,0 +1,14 @@
+{
+  "certificate_id":"OSI-CERT-EXAMPLE-001",
+  "osi_edition":"0.7.0",
+  "profiles":["OSI-SW-1","OSI-ID-1","OSI-DATA-1","OSI-TIME-1","OSI-SEC-1","OSI-VV-1"],
+  "implementation":"example/reference/implementation",
+  "configuration":"example/reference/configuration-A",
+  "laboratory":{"name":"Example Independent Laboratory","scope":"OSI-C2 software vectors","accreditation":"Example-accreditation-policy-reference","evidence":"example-evidence-package-reference"},
+  "status":"ACTIVE",
+  "issued_at":"2026-12-13",
+  "expires_at":"2027-12-13",
+  "claims":["OSI-C1","OSI-C2"],
+  "deviations":[],
+  "evidence_digest":"sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+}

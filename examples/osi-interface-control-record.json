@@ -1,0 +1,48 @@
+{
+  "osi_edition": "0.7.0",
+  "icd_id": "example/mission/interface-a",
+  "revision": "A",
+  "effective_date": "2026-12-13",
+  "profiles": ["OSI-MECH-1", "OSI-ELEC-1", "OSI-OPS-1", "OSI-SEC-1", "OSI-ENV-1"],
+  "responsible_authority": "example-mission-authority",
+  "mechanical": {
+    "coordinate_frame": "example-controlled-drawing-A",
+    "mating_geometry": "example-controlled-model-A",
+    "envelopes": "example-envelope-record-A",
+    "structural_limits": "example-load-report-A",
+    "state_indications": "example-mechanical-state-record-A",
+    "separation_sequence": "example-separation-procedure-A",
+    "inspection_acceptance": "example-inspection-acceptance-A"
+  },
+  "electrical": {
+    "pinout": "example-electrical-pinout-A",
+    "ratings": "example-electrical-ratings-A",
+    "grounding": "example-grounding-plan-A",
+    "protection": "example-protection-plan-A",
+    "mate_interlocks": "example-mate-interlock-record-A",
+    "power_enable_sequence": "example-power-sequence-A"
+  },
+  "operations": {
+    "mission_id": "example-mission-A",
+    "state_machine": "example-state-machine-A",
+    "command_authority": "example-command-authority-A",
+    "abort_authority": "example-abort-authority-A",
+    "hold_points": "example-hold-point-record-A",
+    "communication_loss_rules": "example-comms-loss-record-A",
+    "separation_authority": "example-separation-authority-A"
+  },
+  "security": {
+    "security_plan": "example-security-plan-A",
+    "trust_anchors": "example-trust-anchor-record-A",
+    "roles": "example-role-matrix-A",
+    "replay_protection": "example-replay-policy-A",
+    "incident_recovery": "example-incident-plan-A",
+    "key_rollover": "example-key-rollover-plan-A",
+    "algorithm_policy": "example-algorithm-policy-A"
+  },
+  "environment": {
+    "envelope": "example-environment-envelope-A",
+    "materials": "example-materials-record-A",
+    "contamination": "example-contamination-plan-A"
+  }
+}

@@ -1,0 +1,74 @@
+:root {
+  --osi-navy: #102a43;
+  --osi-space: #061827;
+  --osi-cyan: #40c4d6;
+}
+
+.md-header {
+  background: linear-gradient(135deg, var(--osi-space), var(--osi-navy));
+  border-bottom: 1px solid rgba(64, 196, 214, 0.28);
+}
+
+.md-tabs {
+  background: var(--osi-space);
+}
+
+.md-typeset h1 {
+  color: var(--osi-navy);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.md-typeset h2 {
+  border-bottom: 1px solid var(--md-default-fg-color--lightest);
+  padding-bottom: 0.35rem;
+}
+
+[data-md-color-scheme="slate"] .md-typeset h1 {
+  color: #d8e8f2;
+}
+
+.md-typeset table:not([class]) {
+  display: table;
+  width: 100%;
+  border-radius: 0.35rem;
+  box-shadow: 0 0.12rem 0.7rem rgba(16, 42, 67, 0.08);
+}
+
+.md-typeset table:not([class]) th {
+  background: var(--osi-navy);
+  color: #fff;
+}
+
+.md-typeset table:not([class]) tr:nth-child(even) {
+  background: rgba(64, 196, 214, 0.035);
+}
+
+.md-typeset code {
+  border-radius: 0.25rem;
+}
+
+.md-typeset .admonition,
+.md-typeset details {
+  border-radius: 0.35rem;
+}
+
+.md-footer {
+  background: var(--osi-space);
+}
+
+.osi-hero {
+  margin: 1.25rem 0 2rem;
+  padding: 2rem;
+  border: 1px solid rgba(64, 196, 214, 0.28);
+  border-radius: 0.6rem;
+  background:
+    radial-gradient(circle at 90% 10%, rgba(64, 196, 214, 0.16), transparent 32rem),
+    linear-gradient(135deg, rgba(16, 42, 67, 0.06), rgba(64, 196, 214, 0.06));
+}
+
+[data-md-color-scheme="slate"] .osi-hero {
+  background:
+    radial-gradient(circle at 90% 10%, rgba(64, 196, 214, 0.12), transparent 32rem),
+    rgba(255, 255, 255, 0.025);
+}

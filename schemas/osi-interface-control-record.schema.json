@@ -1,0 +1,93 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://armorbitco.github.io/OSI/schemas/osi-interface-control-record.schema.json",
+  "title": "OSI Interface Control Record",
+  "type": "object",
+  "required": ["osi_edition", "icd_id", "revision", "effective_date", "profiles", "responsible_authority"],
+  "additionalProperties": false,
+  "properties": {
+    "osi_edition": {"type": "string", "pattern": "^0\\.7\\.0$"},
+    "icd_id": {"type": "string", "minLength": 1},
+    "revision": {"type": "string", "minLength": 1},
+    "effective_date": {"type": "string", "format": "date"},
+    "profiles": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "pattern": "^OSI-[A-Z0-9-]+-[1-9][0-9]*$"}},
+    "responsible_authority": {"type": "string", "minLength": 1},
+    "mechanical": {"$ref": "#/$defs/mechanical"},
+    "electrical": {"$ref": "#/$defs/electrical"},
+    "operations": {"$ref": "#/$defs/operations"},
+    "identity": {"$ref": "#/$defs/identity"},
+    "data": {"$ref": "#/$defs/data"},
+    "time": {"$ref": "#/$defs/time"},
+    "security": {"$ref": "#/$defs/security"},
+    "environment": {"$ref": "#/$defs/environment"},
+    "lifecycle": {"$ref": "#/$defs/lifecycle"}
+  },
+  "$defs": {
+    "document_reference": {"type": "string", "minLength": 1, "not": {"enum": ["TBD", "UNKNOWN", "N/A"]}},
+    "mechanical": {"type": "object", "required": ["coordinate_frame", "mating_geometry", "envelopes", "structural_limits", "state_indications"], "additionalProperties": false, "properties": {
+      "coordinate_frame": {"$ref": "#/$defs/document_reference"},
+      "mating_geometry": {"$ref": "#/$defs/document_reference"},
+      "envelopes": {"$ref": "#/$defs/document_reference"},
+      "structural_limits": {"$ref": "#/$defs/document_reference"},
+      "state_indications": {"$ref": "#/$defs/document_reference"},
+      "separation_sequence": {"$ref": "#/$defs/document_reference"},
+      "inspection_acceptance": {"$ref": "#/$defs/document_reference"}
+    }},
+    "electrical": {"type": "object", "required": ["pinout", "ratings", "grounding", "protection", "mate_interlocks"], "additionalProperties": false, "properties": {
+      "pinout": {"$ref": "#/$defs/document_reference"},
+      "ratings": {"$ref": "#/$defs/document_reference"},
+      "grounding": {"$ref": "#/$defs/document_reference"},
+      "protection": {"$ref": "#/$defs/document_reference"},
+      "mate_interlocks": {"$ref": "#/$defs/document_reference"},
+      "power_enable_sequence": {"$ref": "#/$defs/document_reference"}
+    }},
+    "operations": {"type": "object", "required": ["mission_id", "state_machine", "command_authority", "abort_authority", "hold_points", "communication_loss_rules", "separation_authority"], "additionalProperties": false, "properties": {
+      "mission_id": {"$ref": "#/$defs/document_reference"},
+      "state_machine": {"$ref": "#/$defs/document_reference"},
+      "command_authority": {"$ref": "#/$defs/document_reference"},
+      "abort_authority": {"$ref": "#/$defs/document_reference"},
+      "hold_points": {"$ref": "#/$defs/document_reference"},
+      "communication_loss_rules": {"$ref": "#/$defs/document_reference"},
+      "separation_authority": {"$ref": "#/$defs/document_reference"}
+    }},
+    "identity": {"type": "object", "required": ["endpoint_id", "issuer", "capability_record"], "additionalProperties": false, "properties": {
+      "endpoint_id": {"$ref": "#/$defs/document_reference"},
+      "issuer": {"$ref": "#/$defs/document_reference"},
+      "capability_record": {"$ref": "#/$defs/document_reference"}
+    }},
+    "data": {"type": "object", "required": ["quality_model", "telemetry_schema", "event_schema"], "additionalProperties": false, "properties": {
+      "quality_model": {"$ref": "#/$defs/document_reference"},
+      "telemetry_schema": {"$ref": "#/$defs/document_reference"},
+      "event_schema": {"$ref": "#/$defs/document_reference"}
+    }},
+    "time": {"type": "object", "required": ["time_reference", "clock_source", "accuracy", "validity_interval"], "additionalProperties": false, "properties": {
+      "time_reference": {"enum": ["UTC", "TAI", "MISSION_TIME"]},
+      "clock_source": {"$ref": "#/$defs/document_reference"},
+      "accuracy": {"$ref": "#/$defs/document_reference"},
+      "validity_interval": {"type": "number", "exclusiveMinimum": 0}
+    }},
+    "security": {"type": "object", "required": ["security_plan", "trust_anchors", "roles", "replay_protection", "incident_recovery"], "additionalProperties": false, "properties": {
+      "security_plan": {"$ref": "#/$defs/document_reference"},
+      "trust_anchors": {"$ref": "#/$defs/document_reference"},
+      "roles": {"$ref": "#/$defs/document_reference"},
+      "replay_protection": {"$ref": "#/$defs/document_reference"},
+      "incident_recovery": {"$ref": "#/$defs/document_reference"},
+      "key_rollover": {"$ref": "#/$defs/document_reference"},
+      "algorithm_policy": {"$ref": "#/$defs/document_reference"}
+    }},
+    "environment": {"type": "object", "required": ["envelope", "materials", "contamination"], "additionalProperties": false, "properties": {
+      "envelope": {"$ref": "#/$defs/document_reference"},
+      "materials": {"$ref": "#/$defs/document_reference"},
+      "contamination": {"$ref": "#/$defs/document_reference"}
+    }},
+    "lifecycle": {"type": "object", "required": ["inspection_plan", "wear_limits", "calibration_status", "retirement_criteria"], "additionalProperties": false, "properties": {
+      "inspection_plan": {"$ref": "#/$defs/document_reference"},
+      "wear_limits": {"$ref": "#/$defs/document_reference"},
+      "calibration_status": {"$ref": "#/$defs/document_reference"},
+      "service_cycles": {"type": "integer", "minimum": 0},
+      "remaining_cycles": {"type": "integer", "minimum": 0},
+      "contamination_recovery": {"$ref": "#/$defs/document_reference"},
+      "retirement_criteria": {"$ref": "#/$defs/document_reference"}
+    }}
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "osi_edition":"0.7.0",
+  "maturity":"DRAFT",
+  "release_tag":"v0.7.0",
+  "source_commit":"24686f2e9a7d4d8d1e5b7d74f4d1a6e3c2b9f801",
+  "changelog":"CHANGELOG.md",
+  "sbom":{"format":"CycloneDX","location":"artifacts/osi-0.7.0.cdx.json","digest":"sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"},
+  "provenance":{"builder":"example/osi-release-builder","build_system":"GitHub Actions","materials":["24686f2e9a7d4d8d1e5b7d74f4d1a6e3c2b9f801"],"attestation":"example/slsa-attestation-reference","digest":"sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"},
+  "artifacts":[{"name":"osi-specification","location":"artifacts/osi-specification-0.7.0.tar.gz","digest":"sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd","signature":"example/cosign/signature-reference"}],
+  "support":{"start":"2026-12-13","end":null,"lts":false,"owner":"OSI project maintainers","escalation":"example/support-channel"},
+  "known_issues":[{"id":"OSI-0.7-KNOWN-001","severity":"MEDIUM","status":"OPEN","disposition":"Governance and accreditation processes remain draft until ratification."}]
+}

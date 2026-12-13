@@ -1,0 +1,58 @@
+{
+  "osi_edition": "0.7.0",
+  "machines": {
+    "software_interface": {
+      "initial": "UNKNOWN",
+      "states": ["UNKNOWN", "DISCOVERING", "INCOMPATIBLE", "IDENTIFIED", "READY", "ACTIVE", "FAULT", "SAFE"],
+      "transitions": [
+        {"from": "UNKNOWN", "event": "BEGIN_DISCOVERY", "to": "DISCOVERING"},
+        {"from": "DISCOVERING", "event": "NEGOTIATION_FAILED", "to": "INCOMPATIBLE"},
+        {"from": "DISCOVERING", "event": "PROFILES_AGREED", "to": "IDENTIFIED"},
+        {"from": "IDENTIFIED", "event": "PRECONDITIONS_VALID", "to": "READY"},
+        {"from": "READY", "event": "AUTHORIZED_OPERATION", "to": "ACTIVE"},
+        {"from": "ACTIVE", "event": "OPERATION_COMPLETE", "to": "READY"},
+        {"from": "DISCOVERING", "event": "INTERFACE_FAULT", "to": "FAULT"},
+        {"from": "IDENTIFIED", "event": "INTERFACE_FAULT", "to": "FAULT"},
+        {"from": "READY", "event": "INTERFACE_FAULT", "to": "FAULT"},
+        {"from": "ACTIVE", "event": "INTERFACE_FAULT", "to": "FAULT"},
+        {"from": "FAULT", "event": "PROTECTIVE_ACTION_COMPLETE", "to": "SAFE"},
+        {"from": "READY", "event": "MISSION_SAFE_REQUEST", "to": "SAFE"},
+        {"from": "ACTIVE", "event": "MISSION_SAFE_REQUEST", "to": "SAFE"}
+      ]
+    },
+    "grapple": {
+      "initial": "APPROACH",
+      "states": ["APPROACH", "CONTACT", "CAPTURED", "LOCKED", "LOAD_TRANSFER", "RELEASE_READY", "RELEASING", "RELEASED", "RETREAT", "FAULT"],
+      "transitions": [
+        {"from": "APPROACH", "event": "CONTACT_DETECTED", "to": "CONTACT"},
+        {"from": "APPROACH", "event": "ABORT", "to": "RETREAT"},
+        {"from": "CONTACT", "event": "CAPTURE_CONFIRMED", "to": "CAPTURED"},
+        {"from": "CONTACT", "event": "CAPTURE_FAILED", "to": "RETREAT"},
+        {"from": "CAPTURED", "event": "LOCK_CONFIRMED", "to": "LOCKED"},
+        {"from": "CAPTURED", "event": "STATE_DISAGREEMENT", "to": "FAULT"},
+        {"from": "LOCKED", "event": "LOAD_TRANSFER_AUTHORIZED", "to": "LOAD_TRANSFER"},
+        {"from": "LOAD_TRANSFER", "event": "SERVICE_COMPLETE", "to": "RELEASE_READY"},
+        {"from": "RELEASE_READY", "event": "RELEASE_AUTHORIZED", "to": "RELEASING"},
+        {"from": "RELEASING", "event": "RELEASE_CONFIRMED", "to": "RELEASED"},
+        {"from": "RELEASING", "event": "RELEASE_FAILED", "to": "FAULT"},
+        {"from": "RELEASED", "event": "SEPARATION_CONFIRMED", "to": "RETREAT"}
+      ]
+    },
+    "electrical_power": {
+      "initial": "DEENERGIZED",
+      "states": ["DEENERGIZED", "MATE_CHECK", "ISOLATION_CHECK", "STANDBY", "ENABLED", "FAULT"],
+      "transitions": [
+        {"from": "DEENERGIZED", "event": "MATE_INDICATED", "to": "MATE_CHECK"},
+        {"from": "MATE_CHECK", "event": "MATE_VALID", "to": "ISOLATION_CHECK"},
+        {"from": "MATE_CHECK", "event": "MATE_INVALID", "to": "FAULT"},
+        {"from": "ISOLATION_CHECK", "event": "ISOLATION_VALID", "to": "STANDBY"},
+        {"from": "ISOLATION_CHECK", "event": "ISOLATION_INVALID", "to": "FAULT"},
+        {"from": "STANDBY", "event": "AUTHORIZED_ENABLE", "to": "ENABLED"},
+        {"from": "ENABLED", "event": "DISABLE_REQUEST", "to": "DEENERGIZED"},
+        {"from": "STANDBY", "event": "DISABLE_REQUEST", "to": "DEENERGIZED"},
+        {"from": "ENABLED", "event": "PROTECTION_TRIP", "to": "FAULT"},
+        {"from": "FAULT", "event": "SAFE_DISABLE_CONFIRMED", "to": "DEENERGIZED"}
+      ]
+    }
+  }
+}
