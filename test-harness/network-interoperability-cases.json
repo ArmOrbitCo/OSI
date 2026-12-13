@@ -1,0 +1,43 @@
+{
+  "osi_edition": "0.9.0",
+  "binding": "OSI-ETH-TCP-1",
+  "profiles": [
+    "OSI-SW-1",
+    "OSI-ID-1",
+    "OSI-DATA-1",
+    "OSI-TIME-1",
+    "OSI-SEC-1"
+  ],
+  "cases": [
+    {
+      "id": "mutual-tls-profile-negotiation-state-query",
+      "expected": "Trusted TLS 1.3 mutual-authenticated session negotiates profiles and returns a valid read-only state report.",
+      "requirement_ids": ["OSI-NET-001", "OSI-NET-005", "OSI-NET-006", "OSI-NET-008", "OSI-NET-010", "OSI-NET-015"]
+    },
+    {
+      "id": "untrusted-server-certificate",
+      "expected": "Client rejects a server certificate issued by an unconfigured trust anchor.",
+      "requirement_ids": ["OSI-NET-006", "OSI-NET-009"]
+    },
+    {
+      "id": "untrusted-client-certificate",
+      "expected": "Server rejects a client certificate issued by an unconfigured trust anchor.",
+      "requirement_ids": ["OSI-NET-006", "OSI-NET-009"]
+    },
+    {
+      "id": "certificate-source-identity-mismatch",
+      "expected": "Server rejects a HELLO source identifier that differs from the authenticated certificate endpoint URI.",
+      "requirement_ids": ["OSI-NET-008", "OSI-NET-017"]
+    },
+    {
+      "id": "out-of-order-session-sequence",
+      "expected": "Server rejects a skipped per-direction sequence before processing the message.",
+      "requirement_ids": ["OSI-NET-018"]
+    },
+    {
+      "id": "command-before-osi-session-negotiation",
+      "expected": "Server rejects a state-changing command before successful HELLO negotiation.",
+      "requirement_ids": ["OSI-NET-010"]
+    }
+  ]
+}

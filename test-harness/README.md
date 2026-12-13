@@ -43,6 +43,8 @@ python test-harness/reference_simulator.py grapple-service-release
   Go peers for a loopback TCP/TLS interoperability demonstration.
 - `build_requirement_registry.py`: generates or checks the machine-readable
   requirement traceability index.
+- `network-interoperability-cases.json`: reusable TCP/TLS test cases with
+  expected outcomes mapped to binding requirements.
 - `demo-scenarios.json`: editable, schema-validated scenario suite.
 - `examples/reference-integration/`: indexed sample manifest, ICD, exchange
   trace, vector results, and verification recipe.

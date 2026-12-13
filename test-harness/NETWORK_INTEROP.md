@@ -25,6 +25,11 @@ python -m pip install -r test-harness/requirements.txt
 python -m unittest discover -s test-harness/tests -p test_osi.py -v
 ```
 
+The [machine-readable case suite](network-interoperability-cases.json) names
+each test, its expected outcome, and linked `OSI-NET-*` requirements. The
+generated self-test report carries those same case IDs and links so a reviewer
+can trace test output back to the contract.
+
 The integration test creates temporary trusted and untrusted CAs, a server
 certificate, and several client certificates with endpoint identity URI SANs.
 It verifies successful profile negotiation and state reporting, then confirms
@@ -36,8 +41,9 @@ oversized lengths. Private keys exist only in the temporary test directory.
 
 CI saves the successful case results as a short-retention
 `osi-interoperability-self-test` artifact. The report schema marks this as a
-non-independent reference self-test so it cannot be mistaken for an external
-conformance claim.
+non-independent reference self-test and includes requirement IDs, so it cannot
+be mistaken for an external conformance claim or confuse test results with
+independent implementation evidence.
 
 To run the client manually, first create a test CA and TLS identities, start the
 Go server from `test-harness/reference/go-server`, and then run the client in a

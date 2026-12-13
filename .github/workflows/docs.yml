@@ -76,6 +76,7 @@ jobs:
         run: |
           python test-harness/validate_osi.py --schema schemas/osi-conformance-vector.schema.json test-harness/conformance-vectors.json
           python test-harness/run_conformance_vectors.py
+          python test-harness/validate_osi.py --schema schemas/osi-network-interoperability-cases.schema.json test-harness/network-interoperability-cases.json
 
       - name: Validate interface control record
         run: python test-harness/validate_icd.py examples/osi-interface-control-record.json
