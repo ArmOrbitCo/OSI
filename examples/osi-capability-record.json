@@ -1,14 +1,14 @@
 {
   "profile": "OSI-ID-1",
-  "osi_edition": "0.7.0",
+  "osi_edition": "0.8.0",
   "authority_id": "armorbitco",
   "vehicle_id": "osi-client-01",
   "endpoint_id": "servicing-port",
-  "implementation_id": "example-reference-build-0.7.0",
+  "implementation_id": "example-reference-build-0.8.0",
   "profiles": [
-    {"id": "OSI-SW-1", "revision": "0.7.0", "status": "ENABLED"},
-    {"id": "OSI-ID-1", "revision": "0.7.0", "status": "ENABLED"},
-    {"id": "OSI-GRP-1", "revision": "0.7.0", "status": "SUPPORTED"}
+    {"id": "OSI-SW-1", "revision": "0.8.0", "status": "ENABLED"},
+    {"id": "OSI-ID-1", "revision": "0.8.0", "status": "ENABLED"},
+    {"id": "OSI-GRP-1", "revision": "0.8.0", "status": "SUPPORTED"}
   ],
   "discovery": "RUNTIME",
   "extensions": []

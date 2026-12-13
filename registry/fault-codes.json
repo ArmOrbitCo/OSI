@@ -1,5 +1,5 @@
 {
-  "osi_edition": "0.7.0",
+  "osi_edition": "0.8.0",
   "codes": [
     {"code": "IDENTITY_MISMATCH", "domain": "identity", "severity": "ERROR", "description": "Configured endpoint identity does not match the discovered or authenticated endpoint"},
     {"code": "VERSION_UNSUPPORTED", "domain": "identity", "severity": "ERROR", "description": "No mutually supported OSI edition is available"},
@@ -12,6 +12,13 @@
     {"code": "INTEGRITY_FAILURE", "domain": "security", "severity": "CRITICAL", "description": "Message or session integrity verification failed"},
     {"code": "GRAPPLE_STATE_CONFLICT", "domain": "grapple", "severity": "ERROR", "description": "Grapple indication or requested transition conflicts with the declared state model"},
     {"code": "POWER_ENABLE_INHIBITED", "domain": "electrical", "severity": "WARNING", "description": "Auxiliary power enable preconditions are not satisfied"},
-    {"code": "ENVIRONMENT_LIMIT_EXCEEDED", "domain": "environment", "severity": "ERROR", "description": "An applicable environmental operating limit has been exceeded"}
+    {"code": "ENVIRONMENT_LIMIT_EXCEEDED", "domain": "environment", "severity": "ERROR", "description": "An applicable environmental operating limit has been exceeded"},
+    {"code": "INVALID_REQUEST_ID", "domain": "software", "severity": "ERROR", "description": "A state-changing request is missing a valid request identifier"},
+    {"code": "UNKNOWN_OPERATION", "domain": "software", "severity": "ERROR", "description": "The requested operation is not present in the command registry"},
+    {"code": "REQUEST_ID_CONFLICT", "domain": "software", "severity": "ERROR", "description": "A retained request identifier was reused with different canonical command content"},
+    {"code": "COMMAND_EXPIRED", "domain": "software", "severity": "WARNING", "description": "The command expired before acceptance"},
+    {"code": "STATE_PRECONDITION_FAILED", "domain": "software", "severity": "WARNING", "description": "The current interface state does not satisfy command preconditions"},
+    {"code": "COMMAND_CANCELLATION_UNSUPPORTED", "domain": "software", "severity": "WARNING", "description": "Cancellation is not permitted by the command policy or current transaction state"},
+    {"code": "INVALID_COMMAND_PAYLOAD", "domain": "software", "severity": "ERROR", "description": "The command payload does not satisfy the operation registry schema"}
   ]
 }

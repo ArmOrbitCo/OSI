@@ -1,6 +1,6 @@
 {
   "certificate_id":"OSI-CERT-EXAMPLE-001",
-  "osi_edition":"0.7.0",
+  "osi_edition":"0.8.0",
   "profiles":["OSI-SW-1","OSI-ID-1","OSI-DATA-1","OSI-TIME-1","OSI-SEC-1","OSI-VV-1"],
   "implementation":"example/reference/implementation",
   "configuration":"example/reference/configuration-A",

@@ -1,5 +1,5 @@
 {
-  "osi_edition": "0.7.0",
+  "osi_edition": "0.8.0",
   "machines": {
     "software_interface": {
       "initial": "UNKNOWN",
@@ -52,6 +52,26 @@
         {"from": "STANDBY", "event": "DISABLE_REQUEST", "to": "DEENERGIZED"},
         {"from": "ENABLED", "event": "PROTECTION_TRIP", "to": "FAULT"},
         {"from": "FAULT", "event": "SAFE_DISABLE_CONFIRMED", "to": "DEENERGIZED"}
+      ]
+    },
+    "command_transaction": {
+      "initial": "SUBMITTED",
+      "states": ["SUBMITTED", "ACCEPTED", "REJECTED", "EXECUTING", "COMPLETED", "FAILED", "CANCEL_PENDING", "CANCELLED", "EXPIRED"],
+      "terminal": ["REJECTED", "COMPLETED", "FAILED", "CANCELLED", "EXPIRED"],
+      "transitions": [
+        {"from":"SUBMITTED","event":"COMMAND_VALID","to":"ACCEPTED"},
+        {"from":"SUBMITTED","event":"COMMAND_INVALID","to":"REJECTED"},
+        {"from":"SUBMITTED","event":"COMMAND_EXPIRED","to":"EXPIRED"},
+        {"from":"ACCEPTED","event":"EXECUTION_STARTED","to":"EXECUTING"},
+        {"from":"ACCEPTED","event":"CANCEL_BEFORE_EXECUTION","to":"CANCELLED"},
+        {"from":"ACCEPTED","event":"EXECUTION_COMPLETED","to":"COMPLETED"},
+        {"from":"ACCEPTED","event":"EXECUTION_FAILED","to":"FAILED"},
+        {"from":"EXECUTING","event":"EXECUTION_COMPLETED","to":"COMPLETED"},
+        {"from":"EXECUTING","event":"EXECUTION_FAILED","to":"FAILED"},
+        {"from":"EXECUTING","event":"CANCELLATION_REQUESTED","to":"CANCEL_PENDING"},
+        {"from":"CANCEL_PENDING","event":"SAFE_CANCELLATION_CONFIRMED","to":"CANCELLED"},
+        {"from":"CANCEL_PENDING","event":"OPERATION_COMPLETED","to":"COMPLETED"},
+        {"from":"CANCEL_PENDING","event":"CANCELLATION_FAILED","to":"FAILED"}
       ]
     }
   }

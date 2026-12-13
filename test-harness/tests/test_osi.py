@@ -14,6 +14,7 @@ from tcp_framing import FrameDecoder, FrameError, encode_record  # noqa: E402
 from validate_compatibility import compatible_revision, validate  # noqa: E402
 from validate_osi import load_json as load_validated_json  # noqa: E402
 from check_markdown_links import check_links  # noqa: E402
+from command_transactions import CommandLedger  # noqa: E402
 
 
 def load_json(path: Path):
@@ -54,6 +55,7 @@ class SchemaTests(unittest.TestCase):
             ),
             ("osi-certificate.schema.json", "osi-certificate.json"),
             ("osi-release-manifest.schema.json", "osi-release-manifest.json"),
+            ("osi-command-ack.schema.json", "osi-command-ack.json"),
         ]
         for schema_name, example_name in pairs:
             with self.subTest(example=example_name):
@@ -99,7 +101,7 @@ class SchemaTests(unittest.TestCase):
 
     def test_enterprise_interface_record_and_conformance_vectors_validate(self):
         icd = {
-            "osi_edition": "0.7.0",
+            "osi_edition": "0.8.0",
             "icd_id": "example/icd/1",
             "revision": "A",
             "effective_date": "2026-12-13",
@@ -120,6 +122,14 @@ class SchemaTests(unittest.TestCase):
             list(schema_validator("osi-conformance-vector.schema.json").iter_errors(vectors)),
             [],
         )
+
+    def test_command_ack_requires_failure_code_on_failed_status(self):
+        ack = load_json(ROOT / "examples" / "osi-command-ack.json")
+        validator = schema_validator("osi-command-ack.schema.json")
+        self.assertEqual(list(validator.iter_errors(ack)), [])
+        for status in ("FAILED", "REJECTED", "EXPIRED"):
+            ack["status"] = status
+            self.assertTrue(list(validator.iter_errors(ack)))
 
 
 class RegistryTests(unittest.TestCase):
@@ -155,15 +165,28 @@ class RegistryTests(unittest.TestCase):
         faults = load_json(ROOT / "registry" / "fault-codes.json")["codes"]
         self.assertEqual(len({entry["type"] for entry in messages}), len(messages))
         self.assertEqual(len({entry["code"] for entry in faults}), len(faults))
+        registered_faults = {entry["code"] for entry in faults}
+        command_codes = {
+            "INVALID_REQUEST_ID",
+            "UNKNOWN_OPERATION",
+            "REQUEST_ID_CONFLICT",
+            "COMMAND_EXPIRED",
+            "STATE_PRECONDITION_FAILED",
+            "COMMAND_CANCELLATION_UNSUPPORTED",
+            "INVALID_COMMAND_PAYLOAD",
+        }
+        self.assertTrue(command_codes <= registered_faults)
 
     def test_command_registry_definitions_are_schema_valid(self):
         commands = load_json(ROOT / "registry" / "commands.json")
+        command_validator = schema_validator("osi-command.schema.json")
+        Draft202012Validator.check_schema(command_validator.schema)
         for command in commands["commands"]:
-            Draft202012Validator.check_schema(schema_validator("osi-command.schema.json").schema)
+            Draft202012Validator.check_schema(command["payload_schema"])
             record = dict(command)
-            record["osi_edition"] = "0.7.0"
+            record["osi_edition"] = commands["osi_edition"]
             errors = list(
-                schema_validator("osi-command.schema.json").iter_errors(record)
+                command_validator.iter_errors(record)
             )
             self.assertEqual(errors, [])
         operations = [entry["operation"] for entry in commands["commands"]]
@@ -187,9 +210,10 @@ class RegistryTests(unittest.TestCase):
             "OSI-COMPLY-1",
             "OSI-ENTERPRISE-1",
             "OSI-ECO-1",
+            "OSI-SW-CMD-1",
         ):
             self.assertIn(profile_id, profiles)
-            self.assertEqual(profiles[profile_id]["revision"], "0.7.0")
+            self.assertEqual(profiles[profile_id]["revision"], "0.8.0")
 
     def test_state_machine_registry_transitions_are_well_formed(self):
         registry = load_json(ROOT / "registry" / "state-machines.json")
@@ -203,6 +227,83 @@ class RegistryTests(unittest.TestCase):
                 key = (transition["from"], transition["event"])
                 self.assertNotIn(key, keys)
                 keys.add(key)
+        command = registry["machines"]["command_transaction"]
+        self.assertIn("COMPLETED", command["terminal"])
+        self.assertIn(
+            {"from": "EXECUTING", "event": "CANCELLATION_REQUESTED", "to": "CANCEL_PENDING"},
+            command["transitions"],
+        )
+
+    def test_command_ledger_deduplicates_retries_and_rejects_reuse(self):
+        commands = load_json(ROOT / "registry" / "commands.json")
+        machines = load_json(ROOT / "registry" / "state-machines.json")
+        ledger = CommandLedger(commands, machines["machines"]["command_transaction"])
+        request = {
+            "request_id": "capture-1",
+            "operation": "BEGIN_CAPTURE",
+            "expected_state": "READY",
+            "expires_at_ms": 10000,
+            "authorization_context": "mission/capture",
+            "parameters": {"capture_profile": "profile-A"},
+        }
+        self.assertEqual(ledger.submit(request, 1000, "READY")["status"], "ACCEPTED")
+        self.assertEqual(
+            ledger.submit(request, 1100, "READY"),
+            {"status": "ACCEPTED", "replayed": True},
+        )
+        altered = dict(request, parameters={"capture_profile": "profile-B"})
+        conflict = ledger.submit(altered, 1200, "READY")
+        self.assertEqual(conflict["failure_code"], "REQUEST_ID_CONFLICT")
+        self.assertEqual(ledger.status("capture-1", 1200), "ACCEPTED")
+        self.assertEqual(ledger.status("capture-1", 301000), "UNKNOWN")
+
+    def test_command_ledger_expiry_and_cancel_pending_are_explicit(self):
+        commands = load_json(ROOT / "registry" / "commands.json")
+        machines = load_json(ROOT / "registry" / "state-machines.json")
+        ledger = CommandLedger(commands, machines["machines"]["command_transaction"])
+        expired = {
+            "request_id": "expired-1",
+            "operation": "REQUEST_READY",
+            "expected_state": "IDENTIFIED",
+            "expires_at_ms": 1000,
+            "parameters": {},
+        }
+        expired_result = ledger.submit(expired, 1000, "IDENTIFIED")
+        self.assertEqual(expired_result["status"], "EXPIRED")
+        self.assertEqual(expired_result["failure_code"], "COMMAND_EXPIRED")
+
+        power = {
+            "request_id": "power-1",
+            "operation": "ENABLE_POWER",
+            "expected_state": "STANDBY",
+            "expires_at_ms": 10000,
+            "parameters": {"maximum_current_a": 1.0},
+        }
+        self.assertEqual(ledger.submit(power, 1000, "STANDBY")["status"], "ACCEPTED")
+        self.assertEqual(ledger.transition("power-1", "EXECUTION_STARTED"), "EXECUTING")
+        self.assertEqual(ledger.cancel("power-1"), "CANCEL_PENDING")
+        self.assertEqual(
+            ledger.transition("power-1", "SAFE_CANCELLATION_CONFIRMED"),
+            "CANCELLED",
+        )
+        with self.assertRaises(ValueError):
+            ledger.transition("power-1", "EXECUTION_COMPLETED")
+        self.assertEqual(ledger.status("power-1", 1500), "CANCELLED")
+
+    def test_command_ledger_rejects_invalid_payload_before_acceptance(self):
+        commands = load_json(ROOT / "registry" / "commands.json")
+        machines = load_json(ROOT / "registry" / "state-machines.json")
+        ledger = CommandLedger(commands, machines["machines"]["command_transaction"])
+        request = {
+            "request_id": "capture-invalid",
+            "operation": "BEGIN_CAPTURE",
+            "expected_state": "READY",
+            "expires_at_ms": 10000,
+            "parameters": {},
+        }
+        result = ledger.submit(request, 1000, "READY")
+        self.assertEqual(result["failure_code"], "INVALID_COMMAND_PAYLOAD")
+        self.assertEqual(ledger.status("capture-invalid", 1000), "REJECTED")
 
     def test_requirement_matrix_matches_defined_requirements(self):
         requirement_sources = {}
@@ -238,14 +339,14 @@ class RegistryTests(unittest.TestCase):
 
 class CompatibilityTests(unittest.TestCase):
     def test_pre_release_revision_is_exact(self):
-        self.assertTrue(compatible_revision("0.7.0", "0.7.0"))
-        self.assertFalse(compatible_revision("0.7.1", "0.7.0"))
+        self.assertTrue(compatible_revision("0.8.0", "0.8.0"))
+        self.assertFalse(compatible_revision("0.8.1", "0.8.0"))
 
     def test_missing_dependency_is_rejected(self):
         registry = load_json(ROOT / "registry" / "profiles.json")
         record = {
             "profiles": [
-                {"id": "OSI-SW-1", "revision": "0.7.0"},
+                {"id": "OSI-SW-1", "revision": "0.8.0"},
             ]
         }
         errors = validate(record, registry)
