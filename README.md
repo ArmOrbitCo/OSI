@@ -141,6 +141,11 @@ mkdocs build --strict --clean --site-dir site
 python test-harness/check_markdown_links.py
 ```
 
+Every successful push to `main` publishes the generated static HTML to the
+`rel/html` branch. The branch is suitable for downloading or for configuring a
+static host. The Pages workflow can be run manually with **Actions → Build and
+publish documentation → Run workflow**.
+
 ## Repository Structure
 
 ```text

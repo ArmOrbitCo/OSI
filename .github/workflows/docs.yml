@@ -76,16 +76,11 @@ jobs:
           retention-days: 30
 
   deploy:
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    if: (github.event_name == 'push' && github.ref == 'refs/heads/main') || github.event_name == 'workflow_dispatch'
     needs: validate-and-build
     runs-on: ubuntu-latest
     permissions:
-      contents: read
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      contents: write
     steps:
       - name: Download documentation artifact
         uses: actions/download-artifact@v4
@@ -93,13 +88,33 @@ jobs:
           name: osi-documentation
           path: site
 
-      - uses: actions/configure-pages@v5
+      - name: Publish static HTML to rel/html
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SOURCE_SHA: ${{ github.sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-      - name: Upload GitHub Pages site
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: site
+          rm -rf /tmp/osi-rel-html
+          git clone --no-checkout "https://x-access-token:${GH_TOKEN}@github.com/ArmOrbitCo/OSI.git" /tmp/osi-rel-html
+          cd /tmp/osi-rel-html
+          git fetch origin rel/html:rel/html 2>/dev/null || true
+          if git show-ref --verify --quiet refs/heads/rel/html; then
+            git switch rel/html
+            git rm -rf --ignore-unmatch . >/dev/null
+          else
+            git switch --orphan rel/html
+            git rm -rf . 2>/dev/null || true
+          fi
 
-      - name: Deploy GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4
+          cp -a "${GITHUB_WORKSPACE}/site/." .
+          git add -A
+          if git diff --cached --quiet; then
+            echo "rel/html already matches the documentation artifact"
+            exit 0
+          fi
+          git commit -m "Publish OSI HTML documentation from ${SOURCE_SHA}"
+          git push origin rel/html
