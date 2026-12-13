@@ -511,6 +511,26 @@ class RegistryTests(unittest.TestCase):
         requirement_ids = [entry["id"] for entry in registry["requirements"]]
         self.assertEqual(len(requirement_ids), len(set(requirement_ids)))
 
+    def test_network_interoperability_cases_are_schema_valid_and_traceable(self):
+        suite = load_json(
+            ROOT / "test-harness/network-interoperability-cases.json"
+        )
+        self.assertEqual(
+            list(
+                schema_validator(
+                    "osi-network-interoperability-cases.schema.json"
+                ).iter_errors(suite)
+            ),
+            [],
+        )
+        registry = load_json(ROOT / "specification/requirements-registry.json")
+        requirement_ids = {requirement["id"] for requirement in registry["requirements"]}
+        case_ids = [case["id"] for case in suite["cases"]]
+        self.assertEqual(len(case_ids), len(set(case_ids)))
+        for case in suite["cases"]:
+            with self.subTest(case=case["id"]):
+                self.assertTrue(set(case["requirement_ids"]) <= requirement_ids)
+
 
 @unittest.skipUnless(shutil.which("go") and shutil.which("openssl"), "Go and OpenSSL are required")
 class NetworkInteropTests(unittest.TestCase):
@@ -655,7 +675,11 @@ class NetworkInteropTests(unittest.TestCase):
     def test_python_and_go_peers_interoperate_over_mutual_tls(self):
         with tempfile.TemporaryDirectory() as temporary:
             directory = Path(temporary)
-            cases = []
+            suite = load_json(
+                ROOT / "test-harness/network-interoperability-cases.json"
+            )
+            cases_by_id = {case["id"]: case for case in suite["cases"]}
+            observed = {}
             self._make_ca(directory, "ca")
             self._make_identity(
                 directory, "server", "/CN=server.demo.test",
@@ -675,12 +699,9 @@ class NetworkInteropTests(unittest.TestCase):
             self.assertEqual(report["transport"], "TCP with mutually authenticated TLS 1.3")
             self.assertEqual(report["state_report"]["interface_state"], "IDENTIFIED")
             self.assertFalse(report["state_report"]["ready"])
-            cases.append({
-                "case_id": "mutual-tls-profile-negotiation-state-query",
-                "result": "PASS",
-                "expected": "TLS 1.3 session and schema-valid read-only state report",
-                "observed": "negotiated session and IDENTIFIED/NOMINAL state report",
-            })
+            observed["mutual-tls-profile-negotiation-state-query"] = (
+                "Negotiated TLS 1.3 session and IDENTIFIED/NOMINAL state report."
+            )
             _, server_stderr = server.communicate(timeout=15)
             self.assertEqual(server.returncode, 0, server_stderr)
 
@@ -693,12 +714,9 @@ class NetworkInteropTests(unittest.TestCase):
             self.assertIn("CERTIFICATE_VERIFY_FAILED", rejected_client.stderr)
             _, rejected_stderr = rejected_server.communicate(timeout=15)
             self.assertNotEqual(rejected_server.returncode, 0, rejected_stderr)
-            cases.append({
-                "case_id": "untrusted-server-certificate",
-                "result": "PASS",
-                "expected": "client rejects untrusted server chain",
-                "observed": "TLS certificate verification failed",
-            })
+            observed["untrusted-server-certificate"] = (
+                "Client rejected untrusted server certificate chain."
+            )
 
             self._make_ca(directory, "rogue")
             rogue_certificate, rogue_client_key = self._make_identity(
@@ -715,12 +733,9 @@ class NetworkInteropTests(unittest.TestCase):
             _, unauthenticated_stderr = unauthenticated_server.communicate(timeout=15)
             self.assertNotEqual(unauthenticated_server.returncode, 0, unauthenticated_stderr)
             self.assertIn("unknown authority", unauthenticated_stderr)
-            cases.append({
-                "case_id": "untrusted-client-certificate",
-                "result": "PASS",
-                "expected": "server rejects untrusted client chain",
-                "observed": "mutual TLS handshake did not complete",
-            })
+            observed["untrusted-client-certificate"] = (
+                "Server rejected untrusted client certificate chain."
+            )
 
             wrong_identity, wrong_identity_key = self._make_identity(
                 directory, "wrong-identity", "/CN=other-client.demo.test",
@@ -735,12 +750,9 @@ class NetworkInteropTests(unittest.TestCase):
             _, identity_stderr = identity_server.communicate(timeout=15)
             self.assertNotEqual(identity_server.returncode, 0, identity_stderr)
             self.assertIn("source endpoint does not match", identity_stderr)
-            cases.append({
-                "case_id": "certificate-source-identity-mismatch",
-                "result": "PASS",
-                "expected": "server rejects source that differs from certificate URI identity",
-                "observed": "server closed session before state exchange",
-            })
+            observed["certificate-source-identity-mismatch"] = (
+                "Server rejected source identity before state exchange."
+            )
 
             sequence_server, sequence_port = self._start_server(directory)
             sequence_client = self._run_client(
@@ -751,25 +763,30 @@ class NetworkInteropTests(unittest.TestCase):
             _, sequence_stderr = sequence_server.communicate(timeout=15)
             self.assertNotEqual(sequence_server.returncode, 0, sequence_stderr)
             self.assertIn("unexpected sequence number", sequence_stderr)
-            cases.append({
-                "case_id": "out-of-order-session-sequence",
-                "result": "PASS",
-                "expected": "server rejects skipped sequence before processing state request",
-                "observed": "server closed session before returning a state report",
-            })
+            observed["out-of-order-session-sequence"] = (
+                "Server rejected skipped sequence before returning a state report."
+            )
 
             pre_session_server, pre_session_port = self._start_server(directory)
             self._send_pre_session_command(directory, pre_session_port)
             _, pre_session_stderr = pre_session_server.communicate(timeout=15)
             self.assertNotEqual(pre_session_server.returncode, 0, pre_session_stderr)
             self.assertIn("invalid type in HELLO", pre_session_stderr)
-            cases.append({
-                "case_id": "command-before-osi-session-negotiation",
-                "result": "PASS",
-                "expected": "server rejects state-changing command before HELLO negotiation",
-                "observed": "server closed connection without accepting command",
-            })
+            observed["command-before-osi-session-negotiation"] = (
+                "Server closed the connection before accepting the command."
+            )
 
+            self.assertEqual(set(observed), set(cases_by_id))
+            cases = [
+                {
+                    "case_id": case_id,
+                    "result": "PASS",
+                    "expected": definition["expected"],
+                    "observed": observed[case_id],
+                    "requirement_ids": definition["requirement_ids"],
+                }
+                for case_id, definition in cases_by_id.items()
+            ]
             go_version = subprocess.check_output(["go", "version"], text=True).split()[2]
             interop_report = {
                 "osi_edition": "0.9.0",
@@ -790,13 +807,7 @@ class NetworkInteropTests(unittest.TestCase):
                     },
                 ],
                 "binding": "OSI-ETH-TCP-1",
-                "profiles": [
-                    "OSI-SW-1",
-                    "OSI-ID-1",
-                    "OSI-DATA-1",
-                    "OSI-TIME-1",
-                    "OSI-SEC-1",
-                ],
+                "profiles": suite["profiles"],
                 "generated_at": datetime.now(timezone.utc).isoformat(
                     timespec="seconds"
                 ).replace("+00:00", "Z"),
