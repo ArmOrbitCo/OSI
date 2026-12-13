@@ -511,6 +511,41 @@ class RegistryTests(unittest.TestCase):
         requirement_ids = [entry["id"] for entry in registry["requirements"]]
         self.assertEqual(len(requirement_ids), len(set(requirement_ids)))
 
+    def test_requirement_coverage_report_is_current_and_not_misclassified(self):
+        result = subprocess.run(
+            [
+                sys.executable,
+                str(ROOT / "test-harness/build_requirement_coverage.py"),
+                "--check",
+            ],
+            cwd=ROOT,
+            capture_output=True,
+            text=True,
+        )
+        self.assertEqual(result.returncode, 0, result.stderr)
+        coverage = load_json(ROOT / "specification/requirement-coverage.json")
+        self.assertEqual(
+            list(
+                schema_validator("osi-requirement-coverage.schema.json").iter_errors(
+                    coverage
+                )
+            ),
+            [],
+        )
+        self.assertIn("not show that the requirement is fully verified", coverage["coverage_note"])
+        entries = coverage["requirements"]
+        self.assertEqual(
+            coverage["summary"]["total_requirements"],
+            len(entries),
+        )
+        self.assertEqual(
+            coverage["summary"]["no_registered_case_mapped"],
+            sum(entry["mapping_status"] == "NO_CASE_MAPPED" for entry in entries),
+        )
+        self.assertTrue(
+            any(entry["mapping_status"] == "NO_CASE_MAPPED" for entry in entries)
+        )
+
     def test_network_interoperability_cases_are_schema_valid_and_traceable(self):
         suite = load_json(
             ROOT / "test-harness/network-interoperability-cases.json"
