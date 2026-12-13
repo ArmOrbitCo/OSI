@@ -134,6 +134,7 @@ nav:
       - Registries: registry/README.md
   - Project:
       - Contributing: CONTRIBUTING.md
+      - Maintainer Contact: maintainers.md
       - Governance: GOVERNANCE.md
       - Patent Policy: PATENT_POLICY.md
       - Changelog: CHANGELOG.md

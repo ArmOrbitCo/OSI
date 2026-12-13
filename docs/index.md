@@ -42,3 +42,10 @@ review but do not prove mission safety or certification.
 - [Schemas](schemas/README.md)
 - [Registries](registry/README.md)
 - [Test Harness](test-harness/README.md)
+
+## Maintainer contact
+
+For project questions or contribution coordination, contact OSI's core
+maintainer at [al@fyntoraos.com](mailto:al@fyntoraos.com). See the
+[maintainer contact page](maintainers.md) for public discussion channels and
+the role's scope.
