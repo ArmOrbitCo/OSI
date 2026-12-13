@@ -2,7 +2,7 @@
   "notice": "Illustrative message fixtures for schema validation; values are not operational configuration.",
   "messages": [
     {
-      "osi_version": "0.8.0",
+      "osi_version": "0.9.0",
       "profile": "OSI-SW-1",
       "message_id": "example-hello",
       "timestamp": "2026-12-13T10:00:00Z",
@@ -19,7 +19,7 @@
       }
     },
     {
-      "osi_version": "0.8.0",
+      "osi_version": "0.9.0",
       "profile": "OSI-SW-1",
       "message_id": "example-hello-ack",
       "timestamp": "2026-12-13T10:00:01Z",
@@ -31,11 +31,12 @@
       "payload": {
         "accepted": true,
         "selected_profiles": ["OSI-SW-1", "OSI-ID-1"],
+        "maximum_record_body": 65536,
         "capability_differences": []
       }
     },
     {
-      "osi_version": "0.8.0",
+      "osi_version": "0.9.0",
       "profile": "OSI-SW-1",
       "message_id": "example-state-request",
       "timestamp": "2026-12-13T10:00:02Z",
@@ -47,7 +48,7 @@
       "payload": {"requested_fields": ["interface_state", "health"]}
     },
     {
-      "osi_version": "0.8.0",
+      "osi_version": "0.9.0",
       "profile": "OSI-SW-1",
       "message_id": "example-state-report",
       "timestamp": "2026-12-13T10:00:03Z",
@@ -65,7 +66,7 @@
       }
     },
     {
-      "osi_version": "0.8.0",
+      "osi_version": "0.9.0",
       "profile": "OSI-SW-1",
       "message_id": "example-command",
       "timestamp": "2026-12-13T10:00:04Z",
@@ -84,7 +85,7 @@
       }
     },
     {
-      "osi_version": "0.8.0",
+      "osi_version": "0.9.0",
       "profile": "OSI-SW-1",
       "message_id": "example-command-ack",
       "timestamp": "2026-12-13T10:00:05Z",
@@ -103,7 +104,7 @@
       }
     },
     {
-      "osi_version": "0.8.0",
+      "osi_version": "0.9.0",
       "profile": "OSI-SW-CMD-1",
       "message_id": "example-command-cancel",
       "timestamp": "2026-12-13T10:00:06Z",
@@ -119,7 +120,7 @@
       }
     },
     {
-      "osi_version": "0.8.0",
+      "osi_version": "0.9.0",
       "profile": "OSI-SW-CMD-1",
       "message_id": "example-status-request",
       "timestamp": "2026-12-13T10:00:07Z",
@@ -131,7 +132,7 @@
       "payload": {"request_id": "example-request-1"}
     },
     {
-      "osi_version": "0.8.0",
+      "osi_version": "0.9.0",
       "profile": "OSI-SW-CMD-1",
       "message_id": "example-status-report",
       "timestamp": "2026-12-13T10:00:08Z",
@@ -149,7 +150,7 @@
       }
     },
     {
-      "osi_version": "0.8.0",
+      "osi_version": "0.9.0",
       "profile": "OSI-SW-1",
       "message_id": "example-fault",
       "timestamp": "2026-12-13T10:00:09Z",
@@ -169,7 +170,7 @@
       }
     },
     {
-      "osi_version": "0.8.0",
+      "osi_version": "0.9.0",
       "profile": "OSI-SW-1",
       "message_id": "example-heartbeat",
       "timestamp": "2026-12-13T10:00:10Z",
@@ -181,7 +182,7 @@
       "payload": {"health": "NOMINAL"}
     },
     {
-      "osi_version": "0.8.0",
+      "osi_version": "0.9.0",
       "profile": "OSI-SW-1",
       "message_id": "example-goodbye",
       "timestamp": "2026-12-13T10:00:11Z",

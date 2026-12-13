@@ -7,7 +7,7 @@
     "third-party OSI certification"
   ],
   "configuration": {
-    "osi_edition": "0.8.0",
+    "osi_edition": "0.9.0",
     "manifest": "../osi-core-manifest.json",
     "interface_control_record": "../osi-interface-control-record.json",
     "message_schema": "../../schemas/osi-message.schema.json",

@@ -67,10 +67,15 @@ class ReferenceServer:
             else:
                 self.session_id = "reference-session-001"
                 session_id = self.session_id
-                payload = {"accepted": True, "selected_profiles": selected}
+                remote_limit = message["payload"].get("maximum_record_body", 65536)
+                payload = {
+                    "accepted": True,
+                    "selected_profiles": selected,
+                    "maximum_record_body": min(65536, remote_limit),
+                }
             return _wire_round_trip(
                 {
-                    "osi_version": "0.8.0",
+                    "osi_version": "0.9.0",
                     "profile": "OSI-SW-1",
                     "message_id": "reference-hello-ack",
                     "timestamp": "2026-12-13T10:00:01Z",
@@ -103,7 +108,7 @@ class ReferenceServer:
         )
         return _wire_round_trip(
             {
-                "osi_version": "0.8.0",
+                "osi_version": "0.9.0",
                 "profile": "OSI-SW-1",
                 "message_id": "reference-command-ack",
                 "timestamp": "2026-12-13T10:00:02Z",
@@ -151,7 +156,7 @@ def run_reference_exchange() -> dict:
     server = ReferenceServer(profiles, ledger)
     hello = _wire_round_trip(
         {
-            "osi_version": "0.8.0",
+            "osi_version": "0.9.0",
             "profile": "OSI-SW-1",
             "message_id": "reference-hello",
             "timestamp": "2026-12-13T10:00:00Z",
@@ -174,10 +179,12 @@ def run_reference_exchange() -> dict:
     selected_profiles = set(hello_ack["payload"]["selected_profiles"])
     if not selected_profiles <= set(profiles) or hello_ack["session_id"] == "NONE":
         raise ValueError("server returned an invalid profile selection or session")
+    if hello_ack["payload"]["maximum_record_body"] != 65536:
+        raise ValueError("server returned an invalid record body limit")
 
     command = _wire_round_trip(
         {
-            "osi_version": "0.8.0",
+            "osi_version": "0.9.0",
             "profile": "OSI-SW-1",
             "message_id": "reference-command",
             "timestamp": "2026-12-13T10:00:02Z",
