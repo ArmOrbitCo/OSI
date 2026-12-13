@@ -6,6 +6,7 @@ on:
       - "**/*.md"
       - "mkdocs.yml"
       - "docs/**"
+      - "examples/**"
       - "requirements-docs.txt"
       - "schemas/**"
       - "registry/**"
@@ -47,6 +48,20 @@ jobs:
 
       - name: Validate command acknowledgement example
         run: python test-harness/validate_osi.py --schema schemas/osi-command-ack.schema.json examples/osi-command-ack.json
+
+      - name: Validate executable conformance vectors
+        run: |
+          python test-harness/validate_osi.py --schema schemas/osi-conformance-vector.schema.json test-harness/conformance-vectors.json
+          python test-harness/run_conformance_vectors.py
+
+      - name: Validate interface control record
+        run: python test-harness/validate_icd.py examples/osi-interface-control-record.json
+
+      - name: Validate every registered message example
+        run: python test-harness/validate_message_examples.py
+
+      - name: Run reference application-layer exchange
+        run: python test-harness/reference_exchange.py
 
       - name: Check local Markdown links
         run: python test-harness/check_markdown_links.py

@@ -122,3 +122,11 @@ The following is illustrative only; actual field encoding and authentication are
   }
 }
 ```
+
+Every registered message type has a type-specific payload contract in the
+[message schema](../../schemas/osi-message.schema.json), with one valid
+illustrative record per type in
+[`examples/osi-message-examples.json`](../../examples/osi-message-examples.json).
+The deterministic application-layer exchange can be run with
+`python test-harness/reference_exchange.py`; it does not implement TLS or
+hardware actuation.

@@ -37,12 +37,14 @@ verification, enterprise, and lifecycle interfaces across servicing missions.
 ## Machine-readable assets
 
 The repository publishes JSON Schemas, controlled registries, examples,
-conformance vectors, and a reference simulator. These assets support automated
-review but do not prove mission safety or certification.
+executable conformance vectors, an application-layer reference exchange, and a
+reference simulator. These assets support implementation and automated review
+but do not prove mission safety or certification.
 
 - [Schemas](schemas/README.md)
 - [Registries](registry/README.md)
 - [Test Harness](test-harness/README.md)
+- [Reference Integration Package](examples/reference-integration/README.md)
 
 ## Maintainer contact
 

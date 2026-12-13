@@ -52,6 +52,13 @@ and [example record](../examples/osi-interface-control-record.json) as a
 starting shape, not as approved mission content. Unresolved `TBD` values block
 operational use where the applicable profile requires a baselined value.
 
+Where numeric bounds are included directly in an ICD, record the quantity,
+unit, applicable declared profiles, source, and available minimum/nominal/
+maximum values in `quantitative_limits`. The ICD validator checks finite values,
+ordering, and profile references; it cannot determine whether a unit is
+physically appropriate or whether a bound is safe. Mission authorities must
+approve those values independently.
+
 ## 3. Separate the Implementation Responsibilities
 
 The internal design is implementation-specific, but keep these responsibilities
@@ -176,6 +183,11 @@ python test-harness/validate_osi.py \
   examples/osi-core-manifest.json
 python test-harness/validate_compatibility.py \
   examples/osi-core-manifest.json
+python test-harness/validate_icd.py \
+  examples/osi-interface-control-record.json
+python test-harness/validate_message_examples.py
+python test-harness/run_conformance_vectors.py
+python test-harness/reference_exchange.py
 python test-harness/reference_simulator.py grapple-service-release
 ```
 

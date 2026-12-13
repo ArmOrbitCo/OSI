@@ -8,6 +8,12 @@ All notable changes to the OSI specification and repository structure will be do
   cancellation, deduplication, and status reconciliation.
 - Added command lifecycle message types, acknowledgement schema, transaction
   state machine, registry policies, vectors, and harness checks.
+- Added payload schemas and valid examples for every registered software
+  message, including cancellation and status-query messages.
+- Made the conformance vectors executable, added profile-aware ICD completeness
+  checks, and provided a deterministic application-layer exchange example.
+- Added a reproducible reference integration package with manifest, ICD,
+  message trace, conformance results, and verification limitations.
 
 ## [0.7.0] - 2026-12-13
 

@@ -12,6 +12,10 @@
     "effective_date": {"type": "string", "format": "date"},
     "profiles": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "pattern": "^OSI-[A-Z0-9-]+-[1-9][0-9]*$"}},
     "responsible_authority": {"type": "string", "minLength": 1},
+    "quantitative_limits": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/quantitative_limit"}
+    },
     "mechanical": {"$ref": "#/$defs/mechanical"},
     "electrical": {"$ref": "#/$defs/electrical"},
     "operations": {"$ref": "#/$defs/operations"},
@@ -22,8 +26,54 @@
     "environment": {"$ref": "#/$defs/environment"},
     "lifecycle": {"$ref": "#/$defs/lifecycle"}
   },
+  "allOf": [
+    {"if": {"properties": {"profiles": {"contains": {"const": "OSI-MECH-1"}}}}, "then": {"required": ["mechanical"]}},
+    {"if": {"properties": {"profiles": {"contains": {"const": "OSI-ELEC-1"}}}}, "then": {"required": ["electrical"]}},
+    {"if": {"properties": {"profiles": {"contains": {"const": "OSI-ELEC-CORE-1"}}}}, "then": {"required": ["electrical"]}},
+    {"if": {"properties": {"profiles": {"contains": {"const": "OSI-OPS-1"}}}}, "then": {"required": ["operations"]}},
+    {"if": {"properties": {"profiles": {"contains": {"const": "OSI-GRP-1"}}}}, "then": {"required": ["mechanical", "operations"]}},
+    {"if": {"properties": {"profiles": {"contains": {"const": "OSI-CORE-1"}}}}, "then": {"required": ["mechanical", "electrical", "operations", "identity", "data", "time", "security", "environment"]}},
+    {"if": {"properties": {"profiles": {"contains": {"const": "OSI-ID-1"}}}}, "then": {"required": ["identity"]}},
+    {"if": {"properties": {"profiles": {"contains": {"const": "OSI-DATA-1"}}}}, "then": {"required": ["data"]}},
+    {"if": {"properties": {"profiles": {"contains": {"const": "OSI-TIME-1"}}}}, "then": {"required": ["time"]}},
+    {"if": {"properties": {"profiles": {"contains": {"const": "OSI-SEC-1"}}}}, "then": {"required": ["security"]}},
+    {"if": {"properties": {"profiles": {"contains": {"const": "OSI-ENV-1"}}}}, "then": {"required": ["environment"]}},
+    {"if": {"properties": {"profiles": {"contains": {"const": "OSI-SW-1"}}}}, "then": {"required": ["identity", "data", "time", "security"]}},
+    {"if": {"properties": {"profiles": {"contains": {"const": "OSI-ETH-TCP-1"}}}}, "then": {"required": ["identity", "data", "time", "security"]}},
+    {"if": {"properties": {"profiles": {"contains": {"const": "OSI-LIFE-1"}}}}, "then": {"required": ["mechanical", "environment", "lifecycle"]}},
+    {"if": {"properties": {"profiles": {"contains": {"const": "OSI-SRV-REFUEL-1"}}}}, "then": {"required": ["mechanical", "electrical", "operations", "environment", "lifecycle", "security", "data", "time"]}},
+    {"if": {"properties": {"profiles": {"contains": {"const": "OSI-SRV-PAYLOAD-1"}}}}, "then": {"required": ["mechanical", "electrical", "operations", "environment", "lifecycle", "security", "data", "time"]}},
+    {"if": {"properties": {"profiles": {"contains": {"const": "OSI-SRV-INSPECT-1"}}}}, "then": {"required": ["mechanical", "operations", "environment", "security", "data", "time"]}},
+    {"if": {"properties": {"profiles": {"contains": {"const": "OSI-SRV-MANIP-1"}}}}, "then": {"required": ["mechanical", "electrical", "operations", "environment", "lifecycle", "security", "data", "time"]}},
+    {"if": {"properties": {"profiles": {"contains": {"const": "OSI-SW-CMD-1"}}}}, "then": {"required": ["identity", "data", "time", "security"]}}
+  ],
   "$defs": {
     "document_reference": {"type": "string", "minLength": 1, "not": {"enum": ["TBD", "UNKNOWN", "N/A"]}},
+    "quantitative_limit": {
+      "type": "object",
+      "required": ["limit_id", "quantity", "unit", "applies_to_profiles", "source"],
+      "properties": {
+        "limit_id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9._/-]{2,127}$"},
+        "quantity": {"type": "string", "minLength": 1},
+        "unit": {"type": "string", "minLength": 1, "maxLength": 32},
+        "minimum": {"type": "number"},
+        "nominal": {"type": "number"},
+        "maximum": {"type": "number"},
+        "uncertainty": {"type": "number", "minimum": 0},
+        "applies_to_profiles": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {"type": "string", "pattern": "^OSI-[A-Z0-9-]+-[1-9][0-9]*$"}
+        },
+        "source": {"$ref": "#/$defs/document_reference"}
+      },
+      "anyOf": [
+        {"required": ["minimum"]},
+        {"required": ["maximum"]}
+      ],
+      "additionalProperties": false
+    },
     "mechanical": {"type": "object", "required": ["coordinate_frame", "mating_geometry", "envelopes", "structural_limits", "state_indications"], "additionalProperties": false, "properties": {
       "coordinate_frame": {"$ref": "#/$defs/document_reference"},
       "mating_geometry": {"$ref": "#/$defs/document_reference"},

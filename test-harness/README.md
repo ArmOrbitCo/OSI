@@ -10,6 +10,9 @@ python -m unittest discover -s test-harness/tests -v
 python test-harness/validate_osi.py \
   --schema schemas/osi-capability-record.schema.json \
   examples/osi-capability-record.json
+python test-harness/validate_icd.py examples/osi-interface-control-record.json
+python test-harness/run_conformance_vectors.py
+python test-harness/reference_exchange.py
 python test-harness/reference_simulator.py grapple-service-release
 ```
 
@@ -20,9 +23,22 @@ python test-harness/reference_simulator.py grapple-service-release
 - `tests/`: schema, registry, and simulator regression tests.
 - `conformance-vectors.json`: executable positive and negative interoperability cases.
 - `validate_compatibility.py`: profile dependency and revision compatibility validator.
+- `validate_icd.py`: validates ICD schema, profile-specific sections, edition,
+  dependency closure, and consistency of any declared quantitative limits.
+- `run_conformance_vectors.py`: executes the published deterministic vectors
+  and reports expected versus actual state and disposition.
+- `reference_exchange.py`: runs a framed, schema-validated client/server
+  application-layer example in process.
+- `examples/reference-integration/`: indexed sample manifest, ICD, exchange
+  trace, vector results, and verification recipe.
 - `command_transactions.py`: deterministic request deduplication, expiry,
   cancellation, and lifecycle behavior for command conformance tests.
 - Enterprise 0.8.0 validation includes conformance certificates and signed
   release manifests.
 
 The simulator does not implement GNC, a network listener, real hardware interfaces, or operational safety interlocks. Its traces are test artifacts only.
+
+The reference exchange does not open sockets, perform TLS, authenticate a real
+peer, or control hardware. It demonstrates application-layer message contracts
+and framing only. It is not flight software, a security implementation, or
+qualification evidence.

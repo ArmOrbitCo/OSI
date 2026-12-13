@@ -3,8 +3,21 @@
   "icd_id": "example/mission/interface-a",
   "revision": "A",
   "effective_date": "2026-12-13",
-  "profiles": ["OSI-MECH-1", "OSI-ELEC-1", "OSI-OPS-1", "OSI-SEC-1", "OSI-ENV-1"],
+  "profiles": ["OSI-MECH-1", "OSI-ELEC-1", "OSI-OPS-1", "OSI-ID-1", "OSI-DATA-1", "OSI-TIME-1", "OSI-SEC-1", "OSI-ENV-1"],
   "responsible_authority": "example-mission-authority",
+  "quantitative_limits": [
+    {
+      "limit_id": "example/mission-a/illustrative-scalar",
+      "quantity": "example_only_scalar",
+      "unit": "1",
+      "minimum": 0.0,
+      "nominal": 0.5,
+      "maximum": 1.0,
+      "uncertainty": 0.01,
+      "applies_to_profiles": ["OSI-DATA-1"],
+      "source": "example-only-reference-not-for-operational-use"
+    }
+  ],
   "mechanical": {
     "coordinate_frame": "example-controlled-drawing-A",
     "mating_geometry": "example-controlled-model-A",
@@ -30,6 +43,22 @@
     "hold_points": "example-hold-point-record-A",
     "communication_loss_rules": "example-comms-loss-record-A",
     "separation_authority": "example-separation-authority-A"
+  },
+  "identity": {
+    "endpoint_id": "example/mission-a/service",
+    "issuer": "example-identity-authority-A",
+    "capability_record": "example-capability-record-A"
+  },
+  "data": {
+    "quality_model": "example-data-quality-model-A",
+    "telemetry_schema": "example-telemetry-schema-A",
+    "event_schema": "example-event-schema-A"
+  },
+  "time": {
+    "time_reference": "UTC",
+    "clock_source": "example-clock-source-A",
+    "accuracy": "example-time-accuracy-record-A",
+    "validity_interval": 1
   },
   "security": {
     "security_plan": "example-security-plan-A",

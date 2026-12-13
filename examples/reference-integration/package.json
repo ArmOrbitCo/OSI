@@ -1,0 +1,21 @@
+{
+  "package_id": "OSI-REFERENCE-INTEGRATION-0.8.0",
+  "status": "ILLUSTRATIVE_NOT_OPERATIONAL",
+  "description": "A reproducible application-layer integration example; no values are approved for a mission.",
+  "assets": {
+    "manifest": "../osi-core-manifest.json",
+    "interface_control_record": "../osi-interface-control-record.json",
+    "message_examples": "../osi-message-examples.json",
+    "conformance_vectors": "../../test-harness/conformance-vectors.json",
+    "conformance_results": "conformance-results.json",
+    "exchange_trace": "exchange.json",
+    "verification_record": "verification-record.json"
+  },
+  "reproduce": [
+    "python test-harness/validate_osi.py --schema schemas/osi-core-manifest.schema.json examples/osi-core-manifest.json",
+    "python test-harness/validate_icd.py examples/osi-interface-control-record.json",
+    "python test-harness/validate_message_examples.py",
+    "python test-harness/run_conformance_vectors.py --output examples/reference-integration/conformance-results.json",
+    "python test-harness/reference_exchange.py --output examples/reference-integration/exchange.json"
+  ]
+}

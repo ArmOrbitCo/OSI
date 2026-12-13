@@ -136,6 +136,7 @@ nav:
   - Project:
       - Contributing: CONTRIBUTING.md
       - Maintainer Contact: maintainers.md
+      - Reference Integration Package: examples/reference-integration/README.md
       - Governance: GOVERNANCE.md
       - Patent Policy: PATENT_POLICY.md
       - Changelog: CHANGELOG.md

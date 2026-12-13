@@ -1,6 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "OSI Message Envelope",
+  "$id": "https://armorbitco.github.io/OSI/schemas/osi-message.schema.json",
+  "title": "OSI Message Envelope and Type-Specific Payloads",
   "type": "object",
   "required": [
     "osi_version",
@@ -23,18 +24,9 @@
       "type": "string",
       "pattern": "^OSI-[A-Z0-9]+(?:-[A-Z0-9]+)*-[0-9]+$"
     },
-    "message_id": {
-      "type": "string",
-      "minLength": 1,
-      "maxLength": 128
-    },
-    "timestamp": {
-      "type": "string",
-      "format": "date-time"
-    },
-    "source": {
-      "$ref": "#/$defs/endpointId"
-    },
+    "message_id": {"type": "string", "minLength": 1, "maxLength": 128},
+    "timestamp": {"type": "string", "format": "date-time"},
+    "source": {"$ref": "#/$defs/endpointId"},
     "destination": {
       "oneOf": [
         {"$ref": "#/$defs/endpointId"},
@@ -49,23 +41,17 @@
         "STATE_REPORT",
         "COMMAND",
         "COMMAND_ACK",
+        "COMMAND_CANCEL",
+        "COMMAND_STATUS_REQUEST",
+        "COMMAND_STATUS_REPORT",
         "FAULT_REPORT",
         "HEARTBEAT",
         "GOODBYE"
       ]
     },
-    "sequence": {
-      "type": "integer",
-      "minimum": 0
-    },
-    "session_id": {
-      "type": "string",
-      "minLength": 1,
-      "maxLength": 128
-    },
-    "payload": {
-      "type": "object"
-    },
+    "sequence": {"type": "integer", "minimum": 0},
+    "session_id": {"type": "string", "minLength": 1, "maxLength": 128},
+    "payload": {"type": "object"},
     "extensions": {
       "type": "object",
       "patternProperties": {
@@ -82,10 +68,222 @@
       "additionalProperties": false
     }
   },
+  "allOf": [
+    {
+      "if": {"properties": {"type": {"const": "HELLO"}}, "required": ["type"]},
+      "then": {"properties": {"payload": {"$ref": "#/$defs/hello"}}}
+    },
+    {
+      "if": {"properties": {"type": {"const": "HELLO_ACK"}}, "required": ["type"]},
+      "then": {"properties": {"payload": {"$ref": "#/$defs/helloAck"}}}
+    },
+    {
+      "if": {"properties": {"type": {"const": "STATE_REQUEST"}}, "required": ["type"]},
+      "then": {"properties": {"payload": {"$ref": "#/$defs/stateRequest"}}}
+    },
+    {
+      "if": {"properties": {"type": {"const": "STATE_REPORT"}}, "required": ["type"]},
+      "then": {"properties": {"payload": {"$ref": "#/$defs/stateReport"}}}
+    },
+    {
+      "if": {"properties": {"type": {"const": "COMMAND"}}, "required": ["type"]},
+      "then": {"properties": {"payload": {"$ref": "#/$defs/command"}}}
+    },
+    {
+      "if": {"properties": {"type": {"const": "COMMAND_ACK"}}, "required": ["type"]},
+      "then": {"properties": {"payload": {"$ref": "#/$defs/commandAck"}}}
+    },
+    {
+      "if": {"properties": {"type": {"const": "COMMAND_CANCEL"}}, "required": ["type"]},
+      "then": {"properties": {"payload": {"$ref": "#/$defs/commandCancel"}}}
+    },
+    {
+      "if": {"properties": {"type": {"const": "COMMAND_STATUS_REQUEST"}}, "required": ["type"]},
+      "then": {"properties": {"payload": {"$ref": "#/$defs/statusRequest"}}}
+    },
+    {
+      "if": {"properties": {"type": {"const": "COMMAND_STATUS_REPORT"}}, "required": ["type"]},
+      "then": {"properties": {"payload": {"$ref": "#/$defs/statusReport"}}}
+    },
+    {
+      "if": {"properties": {"type": {"const": "FAULT_REPORT"}}, "required": ["type"]},
+      "then": {"properties": {"payload": {"$ref": "#/$defs/faultReport"}}}
+    },
+    {
+      "if": {"properties": {"type": {"const": "HEARTBEAT"}}, "required": ["type"]},
+      "then": {"properties": {"payload": {"$ref": "#/$defs/heartbeat"}}}
+    },
+    {
+      "if": {"properties": {"type": {"const": "GOODBYE"}}, "required": ["type"]},
+      "then": {"properties": {"payload": {"$ref": "#/$defs/goodbye"}}}
+    }
+  ],
   "$defs": {
     "endpointId": {
       "type": "string",
       "pattern": "^[a-z0-9][a-z0-9._-]{0,63}/[a-z0-9][a-z0-9._-]{0,63}/[a-z0-9][a-z0-9._-]{0,63}$"
+    },
+    "identifier": {"type": "string", "minLength": 1, "maxLength": 128},
+    "hello": {
+      "type": "object",
+      "required": ["authority_id", "vehicle_id", "endpoint_id", "profiles"],
+      "properties": {
+        "authority_id": {"$ref": "#/$defs/identifier"},
+        "vehicle_id": {"$ref": "#/$defs/identifier"},
+        "endpoint_id": {"$ref": "#/$defs/identifier"},
+        "profiles": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {"type": "string", "pattern": "^OSI-[A-Z0-9-]+-[1-9][0-9]*$"}
+        },
+        "implementation_id": {"$ref": "#/$defs/identifier"},
+        "maximum_record_body": {"type": "integer", "minimum": 1, "maximum": 1048576},
+        "capabilities": {"type": "object"}
+      },
+      "additionalProperties": false
+    },
+    "helloAck": {
+      "type": "object",
+      "required": ["accepted", "selected_profiles"],
+      "properties": {
+        "accepted": {"type": "boolean"},
+        "selected_profiles": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {"type": "string", "pattern": "^OSI-[A-Z0-9-]+-[1-9][0-9]*$"}
+        },
+        "rejection_reason": {"type": "string", "minLength": 1},
+        "capability_differences": {"type": "array", "items": {"type": "string"}}
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"accepted": {"const": false}}, "required": ["accepted"]},
+          "then": {"required": ["rejection_reason"]}
+        },
+        {
+          "if": {"properties": {"accepted": {"const": true}}, "required": ["accepted"]},
+          "then": {"properties": {"selected_profiles": {"minItems": 1}}}
+        }
+      ],
+      "additionalProperties": false
+    },
+    "stateRequest": {
+      "type": "object",
+      "properties": {"requested_fields": {"type": "array", "uniqueItems": true, "items": {"type": "string"}}},
+      "additionalProperties": false
+    },
+    "stateReport": {
+      "type": "object",
+      "required": ["interface_state", "health", "ready", "active_faults"],
+      "properties": {
+        "interface_state": {"$ref": "#/$defs/identifier"},
+        "health": {"enum": ["NOMINAL", "DEGRADED", "FAULT", "UNKNOWN"]},
+        "ready": {"type": "boolean"},
+        "active_faults": {"type": "array", "items": {"type": "string"}},
+        "configuration_id": {"$ref": "#/$defs/identifier"}
+      },
+      "additionalProperties": false
+    },
+    "command": {
+      "type": "object",
+      "required": ["request_id", "operation", "expected_state", "authorization_context", "expires_at", "parameters"],
+      "properties": {
+        "request_id": {"$ref": "#/$defs/identifier"},
+        "operation": {"type": "string", "pattern": "^[A-Z][A-Z0-9_]*$"},
+        "expected_state": {"$ref": "#/$defs/identifier"},
+        "authorization_context": {"$ref": "#/$defs/identifier"},
+        "expires_at": {"type": "string", "format": "date-time"},
+        "parameters": {"type": "object"}
+      },
+      "additionalProperties": false
+    },
+    "commandAck": {
+      "type": "object",
+      "required": ["request_id", "status", "receiver_time", "time_quality", "interface_state"],
+      "properties": {
+        "request_id": {"$ref": "#/$defs/identifier"},
+        "operation": {"type": "string", "pattern": "^[A-Z][A-Z0-9_]*$"},
+        "status": {"$ref": "#/$defs/transactionStatus"},
+        "receiver_time": {"type": "string", "format": "date-time"},
+        "time_quality": {"$ref": "#/$defs/identifier"},
+        "interface_state": {"$ref": "#/$defs/identifier"},
+        "failure_code": {"$ref": "#/$defs/identifier"},
+        "retry_after_ms": {"type": "integer", "minimum": 0},
+        "result": {"type": "object"}
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"status": {"enum": ["REJECTED", "FAILED", "EXPIRED"]}}, "required": ["status"]},
+          "then": {"required": ["failure_code"]}
+        }
+      ],
+      "additionalProperties": false
+    },
+    "commandCancel": {
+      "type": "object",
+      "required": ["request_id", "authorization_context"],
+      "properties": {
+        "request_id": {"$ref": "#/$defs/identifier"},
+        "authorization_context": {"$ref": "#/$defs/identifier"},
+        "reason": {"type": "string", "maxLength": 512}
+      },
+      "additionalProperties": false
+    },
+    "statusRequest": {
+      "type": "object",
+      "required": ["request_id"],
+      "properties": {"request_id": {"$ref": "#/$defs/identifier"}},
+      "additionalProperties": false
+    },
+    "statusReport": {
+      "type": "object",
+      "required": ["request_id", "operation", "status", "last_transition_time", "interface_state"],
+      "properties": {
+        "request_id": {"$ref": "#/$defs/identifier"},
+        "operation": {"type": "string", "pattern": "^[A-Z][A-Z0-9_]*$"},
+        "status": {"$ref": "#/$defs/transactionStatus"},
+        "last_transition_time": {"type": "string", "format": "date-time"},
+        "interface_state": {"$ref": "#/$defs/identifier"},
+        "failure_code": {"$ref": "#/$defs/identifier"},
+        "result": {"type": "object"}
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"status": {"enum": ["REJECTED", "FAILED", "EXPIRED"]}}, "required": ["status"]},
+          "then": {"required": ["failure_code"]}
+        }
+      ],
+      "additionalProperties": false
+    },
+    "faultReport": {
+      "type": "object",
+      "required": ["fault_code", "severity", "source_subsystem", "detected_at", "interface_state", "protective_action", "operator_action_required"],
+      "properties": {
+        "fault_code": {"$ref": "#/$defs/identifier"},
+        "severity": {"enum": ["INFO", "WARNING", "ERROR", "CRITICAL"]},
+        "source_subsystem": {"$ref": "#/$defs/identifier"},
+        "detected_at": {"type": "string", "format": "date-time"},
+        "interface_state": {"$ref": "#/$defs/identifier"},
+        "protective_action": {"type": "string"},
+        "operator_action_required": {"type": "boolean"}
+      },
+      "additionalProperties": false
+    },
+    "heartbeat": {
+      "type": "object",
+      "required": ["health"],
+      "properties": {"health": {"enum": ["NOMINAL", "DEGRADED", "FAULT"]}},
+      "additionalProperties": false
+    },
+    "goodbye": {
+      "type": "object",
+      "required": ["reason"],
+      "properties": {"reason": {"enum": ["NORMAL", "MAINTENANCE", "FAULT", "MISSION_COMPLETE"]}},
+      "additionalProperties": false
+    },
+    "transactionStatus": {
+      "enum": ["ACCEPTED", "REJECTED", "EXECUTING", "COMPLETED", "FAILED", "CANCEL_PENDING", "CANCELLED", "EXPIRED", "UNKNOWN"]
     }
   },
   "additionalProperties": false

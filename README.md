@@ -73,6 +73,7 @@ OSI defines interoperable technical profiles and controlled specification docume
 - [Servicing Operations](specification/operations/README.md)
 - [Software Interface](specification/software/README.md)
 - [Command Lifecycle and Retry Semantics](specification/software/command-lifecycle.md)
+- [Reference Integration Package](examples/reference-integration/README.md)
 - [Identity and Capability Discovery](specification/identity/README.md)
 - [Data and Telemetry](specification/data/README.md)
 - [Time, Ordering, and Deadlines](specification/time/README.md)

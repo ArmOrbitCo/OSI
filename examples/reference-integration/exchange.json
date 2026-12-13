@@ -1,0 +1,92 @@
+{
+  "scope": "deterministic in-process application-layer demonstration; no TLS, sockets, or hardware",
+  "messages": [
+    {
+      "osi_version": "0.8.0",
+      "profile": "OSI-SW-1",
+      "message_id": "reference-hello",
+      "timestamp": "2026-12-13T10:00:00Z",
+      "source": "example/client-01/service",
+      "destination": "example/target-01/service",
+      "type": "HELLO",
+      "sequence": 1,
+      "session_id": "NONE",
+      "payload": {
+        "authority_id": "example",
+        "vehicle_id": "client-01",
+        "endpoint_id": "service",
+        "profiles": [
+          "OSI-SW-1",
+          "OSI-ID-1",
+          "OSI-DATA-1",
+          "OSI-TIME-1",
+          "OSI-SEC-1",
+          "OSI-VV-1",
+          "OSI-SW-CMD-1"
+        ]
+      }
+    },
+    {
+      "osi_version": "0.8.0",
+      "profile": "OSI-SW-1",
+      "message_id": "reference-hello-ack",
+      "timestamp": "2026-12-13T10:00:01Z",
+      "source": "example/target-01/service",
+      "destination": "example/client-01/service",
+      "type": "HELLO_ACK",
+      "sequence": 1,
+      "session_id": "reference-session-001",
+      "payload": {
+        "accepted": true,
+        "selected_profiles": [
+          "OSI-DATA-1",
+          "OSI-ID-1",
+          "OSI-SEC-1",
+          "OSI-SW-1",
+          "OSI-SW-CMD-1",
+          "OSI-TIME-1",
+          "OSI-VV-1"
+        ]
+      }
+    },
+    {
+      "osi_version": "0.8.0",
+      "profile": "OSI-SW-1",
+      "message_id": "reference-command",
+      "timestamp": "2026-12-13T10:00:02Z",
+      "source": "example/client-01/service",
+      "destination": "example/target-01/service",
+      "type": "COMMAND",
+      "sequence": 2,
+      "session_id": "reference-session-001",
+      "payload": {
+        "request_id": "reference-request-001",
+        "operation": "REQUEST_READY",
+        "expected_state": "IDENTIFIED",
+        "authorization_context": "example/operator",
+        "expires_at": "2026-12-13T10:01:00Z",
+        "parameters": {}
+      }
+    },
+    {
+      "osi_version": "0.8.0",
+      "profile": "OSI-SW-1",
+      "message_id": "reference-command-ack",
+      "timestamp": "2026-12-13T10:00:02Z",
+      "source": "example/target-01/service",
+      "destination": "example/client-01/service",
+      "type": "COMMAND_ACK",
+      "sequence": 2,
+      "session_id": "reference-session-001",
+      "payload": {
+        "request_id": "reference-request-001",
+        "operation": "REQUEST_READY",
+        "status": "ACCEPTED",
+        "receiver_time": "2026-12-13T10:00:02Z",
+        "time_quality": "SIMULATED",
+        "interface_state": "IDENTIFIED"
+      }
+    }
+  ],
+  "command_status": "ACCEPTED"
+}

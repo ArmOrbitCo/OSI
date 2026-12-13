@@ -1,0 +1,196 @@
+{
+  "notice": "Illustrative message fixtures for schema validation; values are not operational configuration.",
+  "messages": [
+    {
+      "osi_version": "0.8.0",
+      "profile": "OSI-SW-1",
+      "message_id": "example-hello",
+      "timestamp": "2026-12-13T10:00:00Z",
+      "source": "example/client-01/service",
+      "destination": "example/target-01/service",
+      "type": "HELLO",
+      "sequence": 1,
+      "session_id": "NONE",
+      "payload": {
+        "authority_id": "example",
+        "vehicle_id": "client-01",
+        "endpoint_id": "service",
+        "profiles": ["OSI-SW-1", "OSI-ID-1"]
+      }
+    },
+    {
+      "osi_version": "0.8.0",
+      "profile": "OSI-SW-1",
+      "message_id": "example-hello-ack",
+      "timestamp": "2026-12-13T10:00:01Z",
+      "source": "example/target-01/service",
+      "destination": "example/client-01/service",
+      "type": "HELLO_ACK",
+      "sequence": 1,
+      "session_id": "example-session",
+      "payload": {
+        "accepted": true,
+        "selected_profiles": ["OSI-SW-1", "OSI-ID-1"],
+        "capability_differences": []
+      }
+    },
+    {
+      "osi_version": "0.8.0",
+      "profile": "OSI-SW-1",
+      "message_id": "example-state-request",
+      "timestamp": "2026-12-13T10:00:02Z",
+      "source": "example/client-01/service",
+      "destination": "example/target-01/service",
+      "type": "STATE_REQUEST",
+      "sequence": 2,
+      "session_id": "example-session",
+      "payload": {"requested_fields": ["interface_state", "health"]}
+    },
+    {
+      "osi_version": "0.8.0",
+      "profile": "OSI-SW-1",
+      "message_id": "example-state-report",
+      "timestamp": "2026-12-13T10:00:03Z",
+      "source": "example/target-01/service",
+      "destination": "example/client-01/service",
+      "type": "STATE_REPORT",
+      "sequence": 2,
+      "session_id": "example-session",
+      "payload": {
+        "interface_state": "IDENTIFIED",
+        "health": "NOMINAL",
+        "ready": false,
+        "active_faults": [],
+        "configuration_id": "example-config-1"
+      }
+    },
+    {
+      "osi_version": "0.8.0",
+      "profile": "OSI-SW-1",
+      "message_id": "example-command",
+      "timestamp": "2026-12-13T10:00:04Z",
+      "source": "example/client-01/service",
+      "destination": "example/target-01/service",
+      "type": "COMMAND",
+      "sequence": 3,
+      "session_id": "example-session",
+      "payload": {
+        "request_id": "example-request-1",
+        "operation": "REQUEST_READY",
+        "expected_state": "IDENTIFIED",
+        "authorization_context": "example/operator",
+        "expires_at": "2026-12-13T10:01:00Z",
+        "parameters": {}
+      }
+    },
+    {
+      "osi_version": "0.8.0",
+      "profile": "OSI-SW-1",
+      "message_id": "example-command-ack",
+      "timestamp": "2026-12-13T10:00:05Z",
+      "source": "example/target-01/service",
+      "destination": "example/client-01/service",
+      "type": "COMMAND_ACK",
+      "sequence": 3,
+      "session_id": "example-session",
+      "payload": {
+        "request_id": "example-request-1",
+        "operation": "REQUEST_READY",
+        "status": "ACCEPTED",
+        "receiver_time": "2026-12-13T10:00:05Z",
+        "time_quality": "MISSION_CLOCK_VALID",
+        "interface_state": "IDENTIFIED"
+      }
+    },
+    {
+      "osi_version": "0.8.0",
+      "profile": "OSI-SW-CMD-1",
+      "message_id": "example-command-cancel",
+      "timestamp": "2026-12-13T10:00:06Z",
+      "source": "example/client-01/service",
+      "destination": "example/target-01/service",
+      "type": "COMMAND_CANCEL",
+      "sequence": 4,
+      "session_id": "example-session",
+      "payload": {
+        "request_id": "example-request-1",
+        "authorization_context": "example/operator",
+        "reason": "Mission hold requested"
+      }
+    },
+    {
+      "osi_version": "0.8.0",
+      "profile": "OSI-SW-CMD-1",
+      "message_id": "example-status-request",
+      "timestamp": "2026-12-13T10:00:07Z",
+      "source": "example/client-01/service",
+      "destination": "example/target-01/service",
+      "type": "COMMAND_STATUS_REQUEST",
+      "sequence": 5,
+      "session_id": "example-session",
+      "payload": {"request_id": "example-request-1"}
+    },
+    {
+      "osi_version": "0.8.0",
+      "profile": "OSI-SW-CMD-1",
+      "message_id": "example-status-report",
+      "timestamp": "2026-12-13T10:00:08Z",
+      "source": "example/target-01/service",
+      "destination": "example/client-01/service",
+      "type": "COMMAND_STATUS_REPORT",
+      "sequence": 4,
+      "session_id": "example-session",
+      "payload": {
+        "request_id": "example-request-1",
+        "operation": "REQUEST_READY",
+        "status": "CANCEL_PENDING",
+        "last_transition_time": "2026-12-13T10:00:08Z",
+        "interface_state": "IDENTIFIED"
+      }
+    },
+    {
+      "osi_version": "0.8.0",
+      "profile": "OSI-SW-1",
+      "message_id": "example-fault",
+      "timestamp": "2026-12-13T10:00:09Z",
+      "source": "example/target-01/service",
+      "destination": "example/client-01/service",
+      "type": "FAULT_REPORT",
+      "sequence": 5,
+      "session_id": "example-session",
+      "payload": {
+        "fault_code": "DISCOVERY_TIMEOUT",
+        "severity": "WARNING",
+        "source_subsystem": "interface-manager",
+        "detected_at": "2026-12-13T10:00:09Z",
+        "interface_state": "IDENTIFIED",
+        "protective_action": "No state-changing operation accepted",
+        "operator_action_required": true
+      }
+    },
+    {
+      "osi_version": "0.8.0",
+      "profile": "OSI-SW-1",
+      "message_id": "example-heartbeat",
+      "timestamp": "2026-12-13T10:00:10Z",
+      "source": "example/target-01/service",
+      "destination": "example/client-01/service",
+      "type": "HEARTBEAT",
+      "sequence": 6,
+      "session_id": "example-session",
+      "payload": {"health": "NOMINAL"}
+    },
+    {
+      "osi_version": "0.8.0",
+      "profile": "OSI-SW-1",
+      "message_id": "example-goodbye",
+      "timestamp": "2026-12-13T10:00:11Z",
+      "source": "example/client-01/service",
+      "destination": "example/target-01/service",
+      "type": "GOODBYE",
+      "sequence": 7,
+      "session_id": "example-session",
+      "payload": {"reason": "NORMAL"}
+    }
+  ]
+}
