@@ -1,0 +1,28 @@
+name: Specification change
+description: Propose a normative or compatibility change
+title: "[Specification]: "
+labels:
+  - specification
+body:
+  - type: textarea
+    attributes:
+      label: Proposal
+      description: Describe the proposed requirement or interface change.
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Rationale
+      description: Explain the interoperability or safety need.
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Compatibility impact
+      description: State whether existing implementations remain compatible.
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Verification
+      description: Identify required tests, evidence, and affected requirement IDs.

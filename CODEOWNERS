@@ -1,0 +1,15 @@
+# Default ownership for repository governance and release surfaces
+*                         @ArmOrbitCo/OSI-maintainers
+
+# Specification and machine-readable contracts
+/specification/           @ArmOrbitCo/OSI-maintainers
+/schemas/                 @ArmOrbitCo/OSI-maintainers
+/registry/                @ArmOrbitCo/OSI-maintainers
+
+# Validation and reference tooling
+/test-harness/            @ArmOrbitCo/OSI-maintainers
+
+# Documentation and publishing
+/docs/                    @ArmOrbitCo/OSI-maintainers
+/mkdocs.yml               @ArmOrbitCo/OSI-maintainers
+/.github/workflows/       @ArmOrbitCo/OSI-maintainers

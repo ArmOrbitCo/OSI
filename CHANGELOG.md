@@ -2,6 +2,16 @@
 
 All notable changes to the OSI specification and repository structure will be documented in this file.
 
+## [Unreleased]
+
+- Added GitHub issue and pull request templates, code ownership, private
+  vulnerability reporting, Dependabot configuration, dependency review, and
+  hardened validation workflow concurrency and permissions.
+- Documented the local development validation baseline in the contributing guide.
+- Expanded enterprise operations requirements for production deployment
+  baselines, readiness approval, controlled change, observability, degraded
+  modes, command reconciliation, and exercised recovery.
+
 ## [0.10.0] - 2026-12-13
 
 - Added 600 additional normative requirements, bringing the controlled
