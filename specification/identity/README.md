@@ -25,7 +25,18 @@ Identifiers use lowercase ASCII letters, digits, dot, underscore, and hyphen. Ea
 
 The discovery exchange uses `HELLO` and `HELLO_ACK` from the Software Interface. It advertises identity, OSI edition, profile versions, implementation/configuration identifiers, supported message types, and optional capability extensions.
 
-The receiver responds with the selected common profiles and session parameters, or a specific incompatibility reason. No state-changing command MAY be accepted until the selected profiles are acknowledged.
+The receiver responds with the selected common profiles and session parameters,
+or a specific incompatibility reason. An accepted response establishes the
+session selection; it does not require an additional acknowledgement message.
+No state-changing command MAY be accepted until the initiating endpoint has
+validated the response.
+
+Each advertised or selected profile is a record containing its registry `id`
+and `revision`. A profile name alone is not sufficient to establish
+compatibility; string-only profile entries are invalid. During the pre-1.0
+series, a profile is selectable only when both endpoints declare the same
+identifier and exact revision; the selected record in `HELLO_ACK` echoes that
+pair. Dependency closure is evaluated over the selected profile identifiers.
 
 ## 4. Requirements
 
@@ -34,11 +45,13 @@ The receiver responds with the selected common profiles and session parameters, 
 - `OSI-ID-003`: Each `HELLO` SHALL advertise the sender identity, OSI edition, implementation configuration, and supported profile identifiers with their revisions.
 - `OSI-ID-004`: The receiver SHALL validate identifier syntax, edition support, profile dependencies, and advertised capabilities before accepting a session.
 - `OSI-ID-005`: `HELLO_ACK` SHALL identify the selected profile set, session identifier, rejection reason when applicable, and capability differences from the proposed session.
-- `OSI-ID-006`: A session SHALL enter `ESTABLISHED` only after both endpoints acknowledge the same selected profile set and session identifier.
+- `OSI-ID-006`: The initiator SHALL enter `ESTABLISHED` only after validating an accepted `HELLO_ACK` that selects a compatible profile set and non-`NONE` session identifier; both endpoints SHALL bind that session to the exact selected profile set.
 - `OSI-ID-007`: Discovery failure, timeout, identity mismatch, or unsupported mandatory capability SHALL leave the interface unable to execute state-changing commands.
 - `OSI-ID-008`: An implementation SHALL distinguish configured identity from identity received over the link and report any mismatch as a fault.
 - `OSI-ID-009`: Capability advertisements SHALL distinguish supported, enabled, unavailable, and not-applicable functions.
 - `OSI-ID-010`: An implementation SHALL provide a controlled capability record even when it does not support runtime discovery.
+- `OSI-ID-011`: Each profile entry in `HELLO` and accepted `HELLO_ACK` SHALL contain an identifier and revision, identifiers SHALL be unique within each list, and pre-1.0 negotiation SHALL select only exact identifier-and-revision pairs declared by both endpoints.
+- `OSI-ID-012`: An accepted `HELLO_ACK` SHALL select `OSI-SW-1` and the complete dependency closure of every selected profile; a rejected `HELLO_ACK` SHALL select no profiles and SHALL use session identifier `NONE`.
 
 ## 5. Capability Record
 

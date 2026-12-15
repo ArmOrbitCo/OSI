@@ -95,7 +95,9 @@ For the `OSI-ETH-TCP-1` reference binding, use the following receive order:
    unsupported versions or profiles.
 6. Establish a new OSI session with `HELLO` / `HELLO_ACK`. Do not accept
    state-changing commands until both endpoints agree on the same selected
-   profile set and session identifier.
+   profile identifiers, exact revisions, and session identifier. Profile
+   entries use `{ "id": "OSI-SW-1", "revision": "0.10.0" }`; a profile name
+   without its revision is not sufficient for compatibility.
 
 After session establishment, validate ordering, time quality, message type,
 extensions and authorization before acting. Ignore unknown non-critical

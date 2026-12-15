@@ -15,7 +15,13 @@
         "authority_id": "example",
         "vehicle_id": "client-01",
         "endpoint_id": "service",
-        "profiles": ["OSI-SW-1", "OSI-ID-1"]
+        "profiles": [
+          {"id": "OSI-SW-1", "revision": "0.10.0"},
+          {"id": "OSI-ID-1", "revision": "0.10.0"},
+          {"id": "OSI-DATA-1", "revision": "0.10.0"},
+          {"id": "OSI-TIME-1", "revision": "0.10.0"},
+          {"id": "OSI-SEC-1", "revision": "0.10.0"}
+        ]
       }
     },
     {
@@ -30,7 +36,13 @@
       "session_id": "example-session",
       "payload": {
         "accepted": true,
-        "selected_profiles": ["OSI-SW-1", "OSI-ID-1"],
+        "selected_profiles": [
+          {"id": "OSI-SW-1", "revision": "0.10.0"},
+          {"id": "OSI-ID-1", "revision": "0.10.0"},
+          {"id": "OSI-DATA-1", "revision": "0.10.0"},
+          {"id": "OSI-TIME-1", "revision": "0.10.0"},
+          {"id": "OSI-SEC-1", "revision": "0.10.0"}
+        ],
         "maximum_record_body": 65536,
         "capability_differences": []
       }

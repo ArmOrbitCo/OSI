@@ -30,9 +30,47 @@ def _wire_round_trip(message: dict) -> dict:
     return received
 
 
+def _profile_revision_map(entries: list[dict]) -> dict[str, str]:
+    revisions = {}
+    for entry in entries:
+        profile_id = entry["id"]
+        if profile_id in revisions:
+            raise ValueError(f"duplicate profile identifier {profile_id}")
+        revisions[profile_id] = entry["revision"]
+    return revisions
+
+
+def select_compatible_profiles(
+    local_profiles: list[dict],
+    remote_profiles: list[dict],
+    dependencies: dict[str, set[str]],
+) -> list[dict]:
+    local_revisions = _profile_revision_map(local_profiles)
+    remote_revisions = _profile_revision_map(remote_profiles)
+    selected = {
+        profile_id: revision
+        for profile_id, revision in remote_revisions.items()
+        if local_revisions.get(profile_id) == revision
+    }
+    while True:
+        selected_ids = set(selected)
+        complete = {
+            profile_id: revision
+            for profile_id, revision in selected.items()
+            if dependencies.get(profile_id, set()) <= selected_ids
+        }
+        if complete == selected:
+            break
+        selected = complete
+    return [
+        {"id": profile_id, "revision": selected[profile_id]}
+        for profile_id in sorted(selected)
+    ]
+
+
 class ReferenceServer:
-    def __init__(self, profiles: list[str], command_ledger: CommandLedger):
-        self.profiles = set(profiles)
+    def __init__(self, profiles: list[dict], command_ledger: CommandLedger):
+        self.profiles = profiles
         registry = json.loads(
             (ROOT / "registry/profiles.json").read_text(encoding="utf-8")
         )
@@ -44,19 +82,13 @@ class ReferenceServer:
 
     def receive(self, message: dict) -> dict:
         if message["type"] == "HELLO":
-            selected = sorted(
-                self.profiles.intersection(message["payload"]["profiles"])
+            selected = select_compatible_profiles(
+                self.profiles,
+                message["payload"]["profiles"],
+                self.profile_dependencies,
             )
-            while True:
-                complete = [
-                    profile
-                    for profile in selected
-                    if self.profile_dependencies.get(profile, set()) <= set(selected)
-                ]
-                if complete == selected:
-                    break
-                selected = complete
-            accepted = "OSI-SW-1" in selected
+            selected_ids = {profile["id"] for profile in selected}
+            accepted = "OSI-SW-1" in selected_ids
             if not accepted:
                 payload = {
                     "accepted": False,
@@ -142,7 +174,7 @@ def run_reference_exchange() -> dict:
         (ROOT / "registry/state-machines.json").read_text(encoding="utf-8")
     )
     ledger = CommandLedger(commands, machines["machines"]["command_transaction"])
-    profiles = [
+    profile_ids = [
         "OSI-SW-1",
         "OSI-ID-1",
         "OSI-DATA-1",
@@ -150,6 +182,17 @@ def run_reference_exchange() -> dict:
         "OSI-SEC-1",
         "OSI-VV-1",
         "OSI-SW-CMD-1",
+    ]
+    profile_registry = json.loads(
+        (ROOT / "registry/profiles.json").read_text(encoding="utf-8")
+    )
+    profile_revisions = {
+        profile["id"]: profile["revision"]
+        for profile in profile_registry["profiles"]
+    }
+    profiles = [
+        {"id": profile_id, "revision": profile_revisions[profile_id]}
+        for profile_id in profile_ids
     ]
     client_id = "example/client-01/service"
     server_id = "example/target-01/service"
@@ -176,8 +219,15 @@ def run_reference_exchange() -> dict:
     hello_ack = server.receive(hello)
     if not hello_ack["payload"]["accepted"]:
         raise ValueError(hello_ack["payload"]["rejection_reason"])
-    selected_profiles = set(hello_ack["payload"]["selected_profiles"])
-    if not selected_profiles <= set(profiles) or hello_ack["session_id"] == "NONE":
+    selected_profiles = hello_ack["payload"]["selected_profiles"]
+    offered_pairs = {(profile["id"], profile["revision"]) for profile in profiles}
+    selected_pairs = {
+        (profile["id"], profile["revision"]) for profile in selected_profiles
+    }
+    if (
+        not selected_pairs <= offered_pairs
+        or hello_ack["session_id"] == "NONE"
+    ):
         raise ValueError("server returned an invalid profile selection or session")
     if hello_ack["payload"]["maximum_record_body"] != 65536:
         raise ValueError("server returned an invalid record body limit")

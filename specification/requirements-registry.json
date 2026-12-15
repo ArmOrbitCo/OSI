@@ -4882,7 +4882,7 @@
     {
       "id": "OSI-ID-001",
       "source": "specification/identity/README.md",
-      "line": 32,
+      "line": 43,
       "statement": "Each endpoint SHALL have a stable authority, vehicle, and endpoint identifier, with each identifier's issuing authority recorded.",
       "part": "Identity",
       "part_path": "specification/identity/README.md",
@@ -4892,7 +4892,7 @@
     {
       "id": "OSI-ID-002",
       "source": "specification/identity/README.md",
-      "line": 33,
+      "line": 44,
       "statement": "A session identifier SHALL be unique within the issuing endpoint's retention window and SHALL NOT be reused to resume an expired session.",
       "part": "Identity",
       "part_path": "specification/identity/README.md",
@@ -4904,7 +4904,7 @@
     {
       "id": "OSI-ID-003",
       "source": "specification/identity/README.md",
-      "line": 34,
+      "line": 45,
       "statement": "Each `HELLO` SHALL advertise the sender identity, OSI edition, implementation configuration, and supported profile identifiers with their revisions.",
       "part": "Identity",
       "part_path": "specification/identity/README.md",
@@ -4916,7 +4916,7 @@
     {
       "id": "OSI-ID-004",
       "source": "specification/identity/README.md",
-      "line": 35,
+      "line": 46,
       "statement": "The receiver SHALL validate identifier syntax, edition support, profile dependencies, and advertised capabilities before accepting a session.",
       "part": "Identity",
       "part_path": "specification/identity/README.md",
@@ -4926,7 +4926,7 @@
     {
       "id": "OSI-ID-005",
       "source": "specification/identity/README.md",
-      "line": 36,
+      "line": 47,
       "statement": "`HELLO_ACK` SHALL identify the selected profile set, session identifier, rejection reason when applicable, and capability differences from the proposed session.",
       "part": "Identity",
       "part_path": "specification/identity/README.md",
@@ -4936,8 +4936,8 @@
     {
       "id": "OSI-ID-006",
       "source": "specification/identity/README.md",
-      "line": 37,
-      "statement": "A session SHALL enter `ESTABLISHED` only after both endpoints acknowledge the same selected profile set and session identifier.",
+      "line": 48,
+      "statement": "The initiator SHALL enter `ESTABLISHED` only after validating an accepted `HELLO_ACK` that selects a compatible profile set and non-`NONE` session identifier; both endpoints SHALL bind that session to the exact selected profile set.",
       "part": "Identity",
       "part_path": "specification/identity/README.md",
       "primary_verification_method": "T",
@@ -4946,7 +4946,7 @@
     {
       "id": "OSI-ID-007",
       "source": "specification/identity/README.md",
-      "line": 38,
+      "line": 49,
       "statement": "Discovery failure, timeout, identity mismatch, or unsupported mandatory capability SHALL leave the interface unable to execute state-changing commands.",
       "part": "Identity",
       "part_path": "specification/identity/README.md",
@@ -4956,7 +4956,7 @@
     {
       "id": "OSI-ID-008",
       "source": "specification/identity/README.md",
-      "line": 39,
+      "line": 50,
       "statement": "An implementation SHALL distinguish configured identity from identity received over the link and report any mismatch as a fault.",
       "part": "Identity",
       "part_path": "specification/identity/README.md",
@@ -4966,7 +4966,7 @@
     {
       "id": "OSI-ID-009",
       "source": "specification/identity/README.md",
-      "line": 40,
+      "line": 51,
       "statement": "Capability advertisements SHALL distinguish supported, enabled, unavailable, and not-applicable functions.",
       "part": "Identity",
       "part_path": "specification/identity/README.md",
@@ -4978,11 +4978,31 @@
     {
       "id": "OSI-ID-010",
       "source": "specification/identity/README.md",
-      "line": 41,
+      "line": 52,
       "statement": "An implementation SHALL provide a controlled capability record even when it does not support runtime discovery.",
       "part": "Identity",
       "part_path": "specification/identity/README.md",
       "primary_verification_method": "I",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-ID-011",
+      "source": "specification/identity/README.md",
+      "line": 53,
+      "statement": "Each profile entry in `HELLO` and accepted `HELLO_ACK` SHALL contain an identifier and revision, identifiers SHALL be unique within each list, and pre-1.0 negotiation SHALL select only exact identifier-and-revision pairs declared by both endpoints.",
+      "part": "Identity",
+      "part_path": "specification/identity/README.md",
+      "primary_verification_method": "T",
+      "supplementary_verification_methods": []
+    },
+    {
+      "id": "OSI-ID-012",
+      "source": "specification/identity/README.md",
+      "line": 54,
+      "statement": "An accepted `HELLO_ACK` SHALL select `OSI-SW-1` and the complete dependency closure of every selected profile; a rejected `HELLO_ACK` SHALL select no profiles and SHALL use session identifier `NONE`.",
+      "part": "Identity",
+      "part_path": "specification/identity/README.md",
+      "primary_verification_method": "T",
       "supplementary_verification_methods": []
     },
     {
