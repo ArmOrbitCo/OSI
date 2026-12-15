@@ -137,6 +137,8 @@ does not claim that a requirement has been verified.
 | `OSI-ID-008` | [Identity](identity/README.md) | T |
 | `OSI-ID-009` | [Identity](identity/README.md) | I, T |
 | `OSI-ID-010` | [Identity](identity/README.md) | I |
+| `OSI-ID-011` | [Identity](identity/README.md) | T |
+| `OSI-ID-012` | [Identity](identity/README.md) | T |
 
 ## Data and Telemetry Requirements
 

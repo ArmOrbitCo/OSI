@@ -11,6 +11,10 @@ All notable changes to the OSI specification and repository structure will be do
 - Expanded enterprise operations requirements for production deployment
   baselines, readiness approval, controlled change, observability, degraded
   modes, command reconciliation, and exercised recovery.
+- Made discovery profile negotiation revision-explicit in the wire schema,
+  normative identity rules, examples, and reference peers.
+- This draft change is wire-incompatible with string-only profile lists; peers
+  must adopt the `{id, revision}` profile-entry form together.
 
 ## [0.10.0] - 2026-12-13
 

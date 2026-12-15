@@ -26,7 +26,7 @@ python -m unittest discover -s test-harness/tests -p test_osi.py -v
 ```
 
 The [machine-readable case suite](network-interoperability-cases.json) names
-each test, its expected outcome, and linked `OSI-NET-*` requirements. The
+each test, its expected outcome, and linked requirement identifiers. The
 generated self-test report carries those same case IDs and links so a reviewer
 can trace test output back to the contract.
 
@@ -34,8 +34,10 @@ The integration test creates temporary trusted and untrusted CAs, a server
 certificate, and several client certificates with endpoint identity URI SANs.
 It verifies successful profile negotiation and state reporting, then confirms
 rejection of untrusted server and client certificates, a certificate/source
-identity mismatch, an out-of-order sequence, and a state-changing command sent
-before session negotiation. Go unit tests cover duplicate JSON members,
+identity mismatch, an incompatible profile revision, an out-of-order sequence,
+and a state-changing command sent before session negotiation. Profile
+advertisements and selections carry both the identifier and exact revision.
+Go unit tests cover duplicate JSON members,
 trailing values, fragmented headers, the maximum record size, and zero or
 oversized lengths. Private keys exist only in the temporary test directory.
 

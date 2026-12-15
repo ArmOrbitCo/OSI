@@ -28,9 +28,19 @@ const hardMaxRecordBody = 1048576
 var endpointPattern = regexp.MustCompile(`^[a-z0-9][a-z0-9._-]{0,63}/[a-z0-9][a-z0-9._-]{0,63}/[a-z0-9][a-z0-9._-]{0,63}$`)
 var extensionPattern = regexp.MustCompile(`^[a-z0-9][a-z0-9._-]{0,63}/[a-z0-9][a-z0-9._-]{0,63}$`)
 var profilePattern = regexp.MustCompile(`^OSI-[A-Z0-9-]+-[1-9][0-9]*$`)
+var revisionPattern = regexp.MustCompile(`^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$`)
 
-var supportedProfiles = []string{
-	"OSI-SW-1", "OSI-ID-1", "OSI-DATA-1", "OSI-TIME-1", "OSI-SEC-1",
+type profileRevision struct {
+	ID       string `json:"id"`
+	Revision string `json:"revision"`
+}
+
+var supportedProfiles = []profileRevision{
+	{ID: "OSI-SW-1", Revision: "0.10.0"},
+	{ID: "OSI-ID-1", Revision: "0.10.0"},
+	{ID: "OSI-DATA-1", Revision: "0.10.0"},
+	{ID: "OSI-TIME-1", Revision: "0.10.0"},
+	{ID: "OSI-SEC-1", Revision: "0.10.0"},
 }
 
 var dependencies = map[string][]string{
@@ -256,16 +266,14 @@ func peerMatches(connection *tls.Conn, endpoint string) bool {
 	return false
 }
 
-func negotiatedProfiles(proposed []any) []string {
-	proposedSet := make(map[string]bool)
+func negotiatedProfiles(proposed []profileRevision) []profileRevision {
+	proposedRevisions := make(map[string]string)
 	for _, profile := range proposed {
-		if text, ok := profile.(string); ok {
-			proposedSet[text] = true
-		}
+		proposedRevisions[profile.ID] = profile.Revision
 	}
 	selected := make(map[string]bool)
 	for _, profile := range supportedProfiles {
-		selected[profile] = proposedSet[profile]
+		selected[profile.ID] = proposedRevisions[profile.ID] == profile.Revision
 	}
 	for changed := true; changed; {
 		changed = false
@@ -281,16 +289,16 @@ func negotiatedProfiles(proposed []any) []string {
 			}
 		}
 	}
-	var result []string
+	var result []profileRevision
 	for _, profile := range supportedProfiles {
-		if selected[profile] {
+		if selected[profile.ID] {
 			result = append(result, profile)
 		}
 	}
 	return result
 }
 
-func validateHelloPayload(payload map[string]any, source string) ([]any, error) {
+func validateHelloPayload(payload map[string]any, source string) ([]profileRevision, error) {
 	allowed := map[string]bool{
 		"authority_id": true, "vehicle_id": true, "endpoint_id": true,
 		"profiles": true, "implementation_id": true,
@@ -326,17 +334,25 @@ func validateHelloPayload(payload map[string]any, source string) ([]any, error) 
 			return nil, errors.New("capabilities is not an object")
 		}
 	}
-	profiles, ok := payload["profiles"].([]any)
-	if !ok || len(profiles) == 0 {
+	entries, ok := payload["profiles"].([]any)
+	if !ok || len(entries) == 0 {
 		return nil, errors.New("HELLO profiles are not a non-empty array")
 	}
+	profiles := make([]profileRevision, 0, len(entries))
 	seen := make(map[string]bool)
-	for _, profile := range profiles {
-		text, ok := profile.(string)
-		if !ok || !profilePattern.MatchString(text) || seen[text] {
-			return nil, errors.New("HELLO contains an invalid or duplicate profile")
+	for _, entry := range entries {
+		fields, ok := entry.(map[string]any)
+		if !ok || len(fields) != 2 {
+			return nil, errors.New("HELLO profile entry is not an id/revision object")
 		}
-		seen[text] = true
+		id, idOK := fields["id"].(string)
+		revision, revisionOK := fields["revision"].(string)
+		if !idOK || !profilePattern.MatchString(id) ||
+			!revisionOK || !revisionPattern.MatchString(revision) || seen[id] {
+			return nil, errors.New("HELLO contains an invalid or duplicate profile entry")
+		}
+		seen[id] = true
+		profiles = append(profiles, profileRevision{ID: id, Revision: revision})
 	}
 	return profiles, nil
 }
@@ -410,8 +426,14 @@ func handle(connection *tls.Conn, serverEndpoint string) error {
 		}
 	}
 	selected := negotiatedProfiles(profiles)
-	if !contains(selected, "OSI-SW-1") {
-		return errors.New("HELLO has no compatible software profile")
+	if !containsProfile(selected, "OSI-SW-1") {
+		return writeRecord(connection, message(
+			"HELLO_ACK", serverEndpoint, source, "NONE", 1, map[string]any{
+				"accepted":          false,
+				"selected_profiles": []profileRevision{},
+				"rejection_reason":  "No compatible mandatory software profile",
+			},
+		), maxRecordBody)
 	}
 	sessionID, err := newSessionID()
 	if err != nil {
@@ -459,9 +481,9 @@ func handle(connection *tls.Conn, serverEndpoint string) error {
 	}), recordLimit)
 }
 
-func contains(values []string, target string) bool {
+func containsProfile(values []profileRevision, target string) bool {
 	for _, value := range values {
-		if value == target {
+		if value.ID == target {
 			return true
 		}
 	}

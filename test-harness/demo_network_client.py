@@ -26,12 +26,19 @@ PROFILE_DEPENDENCIES = {
     profile["id"]: set(profile["dependencies"])
     for profile in PROFILE_REGISTRY["profiles"]
 }
-PROFILES = [
+PROFILE_REVISIONS = {
+    profile["id"]: profile["revision"] for profile in PROFILE_REGISTRY["profiles"]
+}
+PROFILE_IDS = [
     "OSI-SW-1",
     "OSI-ID-1",
     "OSI-DATA-1",
     "OSI-TIME-1",
     "OSI-SEC-1",
+]
+PROFILES = [
+    {"id": profile_id, "revision": PROFILE_REVISIONS[profile_id]}
+    for profile_id in PROFILE_IDS
 ]
 
 
@@ -114,11 +121,22 @@ def run(args: argparse.Namespace) -> dict:
                 or hello_ack["session_id"] == "NONE"
             ):
                 raise ValueError("HELLO_ACK does not match the negotiated endpoints")
-            selected = set(hello_ack["payload"]["selected_profiles"])
-            if "OSI-SW-1" not in selected or not selected <= set(PROFILES):
+            selected_profiles = hello_ack["payload"]["selected_profiles"]
+            selected = {
+                profile["id"]: profile["revision"] for profile in selected_profiles
+            }
+            offered = {profile["id"]: profile["revision"] for profile in PROFILES}
+            if (
+                len(selected) != len(selected_profiles)
+                or "OSI-SW-1" not in selected
+                or any(
+                    offered.get(profile_id) != revision
+                    for profile_id, revision in selected.items()
+                )
+            ):
                 raise ValueError("server selected an unsupported or incomplete profile set")
             for profile in selected:
-                if not PROFILE_DEPENDENCIES.get(profile, set()) <= selected:
+                if not PROFILE_DEPENDENCIES.get(profile, set()) <= set(selected):
                     raise ValueError(
                         f"server selected {profile} without its registered dependencies"
                     )

@@ -181,7 +181,10 @@ func TestValidateHelloPayloadBindsIdentityAndUniqueProfiles(t *testing.T) {
 		"authority_id": "example",
 		"vehicle_id":   "client-01",
 		"endpoint_id":  "service",
-		"profiles":     []any{"OSI-SW-1", "OSI-ID-1"},
+		"profiles": []any{
+			map[string]any{"id": "OSI-SW-1", "revision": "0.10.0"},
+			map[string]any{"id": "OSI-ID-1", "revision": "0.10.0"},
+		},
 	}
 	if _, err := validateHelloPayload(payload, "example/client-01/service"); err != nil {
 		t.Fatal(err)
@@ -189,8 +192,24 @@ func TestValidateHelloPayloadBindsIdentityAndUniqueProfiles(t *testing.T) {
 	if _, err := validateHelloPayload(payload, "example/other-client/service"); err == nil {
 		t.Fatal("HELLO identity mismatch was accepted")
 	}
-	payload["profiles"] = []any{"OSI-SW-1", "OSI-SW-1"}
+	payload["profiles"] = []any{
+		map[string]any{"id": "OSI-SW-1", "revision": "0.10.0"},
+		map[string]any{"id": "OSI-SW-1", "revision": "0.9.0"},
+	}
 	if _, err := validateHelloPayload(payload, "example/client-01/service"); err == nil {
 		t.Fatal("duplicate profile advertisement was accepted")
+	}
+}
+
+func TestNegotiatedProfilesRequireExactRevision(t *testing.T) {
+	proposed := []profileRevision{
+		{ID: "OSI-SW-1", Revision: "0.9.0"},
+		{ID: "OSI-ID-1", Revision: "0.10.0"},
+		{ID: "OSI-DATA-1", Revision: "0.10.0"},
+		{ID: "OSI-TIME-1", Revision: "0.10.0"},
+		{ID: "OSI-SEC-1", Revision: "0.10.0"},
+	}
+	if containsProfile(negotiatedProfiles(proposed), "OSI-SW-1") {
+		t.Fatal("profile with a non-matching revision was selected")
 	}
 }

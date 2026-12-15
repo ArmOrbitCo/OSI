@@ -12,7 +12,12 @@
     {
       "id": "mutual-tls-profile-negotiation-state-query",
       "expected": "Trusted TLS 1.3 mutual-authenticated session negotiates profiles and returns a valid read-only state report.",
-      "requirement_ids": ["OSI-NET-001", "OSI-NET-005", "OSI-NET-006", "OSI-NET-008", "OSI-NET-010", "OSI-NET-015"]
+      "requirement_ids": ["OSI-ID-006", "OSI-ID-012", "OSI-NET-001", "OSI-NET-005", "OSI-NET-006", "OSI-NET-008", "OSI-NET-010", "OSI-NET-015"]
+    },
+    {
+      "id": "profile-revision-mismatch",
+      "expected": "Server returns a rejected HELLO_ACK when a required profile revision does not match.",
+      "requirement_ids": ["OSI-ID-011"]
     },
     {
       "id": "untrusted-server-certificate",
