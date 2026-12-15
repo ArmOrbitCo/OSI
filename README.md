@@ -204,7 +204,14 @@ osi/
 | Mechanical / Electrical / Operations Profiles | Draft |
 | Software Profile | Draft |
 | Verification and Validation | Draft |
-| Reference Implementations | Planned |
+| Reference Implementations | Development examples; not flight-ready |
+
+## Security
+
+Report suspected vulnerabilities privately using the
+[security policy](SECURITY.md). Public implementation claims must not be
+presented as safety qualification, mission authorization, or OSI conformance
+accreditation.
 
 OSI is under active development. Draft requirements and example records are not operational authorization or certification.
 

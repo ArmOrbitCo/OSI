@@ -1,0 +1,26 @@
+name: Bug report
+description: Report incorrect validation, documentation, or reference behavior
+title: "[Bug]: "
+labels:
+  - bug
+body:
+  - type: textarea
+    attributes:
+      label: Description
+      description: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Reproduction
+      description: Provide commands or a minimal record that reproduces the issue.
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Affected scope
+      description: List affected files, requirements, schemas, profiles, or workflows.
+  - type: textarea
+    attributes:
+      label: Environment
+      description: OS, Python or Go version, and relevant tool versions.
