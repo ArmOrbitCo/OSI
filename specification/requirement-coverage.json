@@ -3,11 +3,11 @@
   "osi_edition": "0.10.0",
   "coverage_note": "A case mapping is traceability only. It does not show that the requirement is fully verified, that all acceptance criteria are covered, or that an independent implementation passed.",
   "summary": {
-    "total_requirements": 1013,
+    "total_requirements": 1021,
     "mapped_to_conformance_vectors": 23,
     "mapped_to_network_cases": 9,
     "mapped_to_any_registered_case": 32,
-    "no_registered_case_mapped": 981
+    "no_registered_case_mapped": 989
   },
   "requirements": [
     {
@@ -3280,6 +3280,110 @@
       "source": "specification/enterprise/operations.md",
       "line": 32,
       "primary_verification_method": "I",
+      "supplementary_verification_methods": [
+        "T"
+      ],
+      "conformance_vector_ids": [],
+      "network_interoperability_case_ids": [],
+      "mapping_status": "NO_CASE_MAPPED"
+    },
+    {
+      "id": "OSI-ENT-011",
+      "statement": "An operational deployment SHALL maintain an approved baseline identifying each OSI-relevant hardware and software component, profile and ICD revision, configuration, trust material reference, and calibration state.",
+      "source": "specification/enterprise/operations.md",
+      "line": 41,
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": [],
+      "conformance_vector_ids": [],
+      "network_interoperability_case_ids": [],
+      "mapping_status": "NO_CASE_MAPPED"
+    },
+    {
+      "id": "OSI-ENT-012",
+      "statement": "Before enabling state-changing operations in a production deployment, the responsible authority SHALL approve a readiness record that identifies applicable verification results, open deviations, operational constraints, recovery procedures, and authorized configuration.",
+      "source": "specification/enterprise/operations.md",
+      "line": 44,
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": [
+        "D"
+      ],
+      "conformance_vector_ids": [],
+      "network_interoperability_case_ids": [],
+      "mapping_status": "NO_CASE_MAPPED"
+    },
+    {
+      "id": "OSI-ENT-013",
+      "statement": "A change to an approved operational baseline SHALL undergo documented impact analysis, authorization, applicable regression verification, and a tested rollback or safe-recovery procedure before deployment.",
+      "source": "specification/enterprise/operations.md",
+      "line": 48,
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": [
+        "T"
+      ],
+      "conformance_vector_ids": [],
+      "network_interoperability_case_ids": [],
+      "mapping_status": "NO_CASE_MAPPED"
+    },
+    {
+      "id": "OSI-ENT-014",
+      "statement": "An operational plan SHALL define measurable service and recovery objectives, monitoring intervals, alert thresholds, and response owners for each service whose loss can affect an OSI operation; values SHALL be mission- or deployment-specific.",
+      "source": "specification/enterprise/operations.md",
+      "line": 52,
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": [
+        "A",
+        "T"
+      ],
+      "conformance_vector_ids": [],
+      "network_interoperability_case_ids": [],
+      "mapping_status": "NO_CASE_MAPPED"
+    },
+    {
+      "id": "OSI-ENT-015",
+      "statement": "A deployment SHALL define observable degraded modes and controlled responses for loss of a required service, monitor, or dependency, including the conditions for inhibiting affected state-changing operations.",
+      "source": "specification/enterprise/operations.md",
+      "line": 56,
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": [
+        "A",
+        "T"
+      ],
+      "conformance_vector_ids": [],
+      "network_interoperability_case_ids": [],
+      "mapping_status": "NO_CASE_MAPPED"
+    },
+    {
+      "id": "OSI-ENT-016",
+      "statement": "After communication, service, or endpoint recovery, an implementation SHALL reconcile interface state and all unresolved command transactions before affected state-changing operations resume.",
+      "source": "specification/enterprise/operations.md",
+      "line": 59,
+      "primary_verification_method": "T",
+      "supplementary_verification_methods": [
+        "D"
+      ],
+      "conformance_vector_ids": [],
+      "network_interoperability_case_ids": [],
+      "mapping_status": "NO_CASE_MAPPED"
+    },
+    {
+      "id": "OSI-ENT-017",
+      "statement": "A continuity plan SHALL define restoration sources, integrity checks, configuration compatibility checks, and authorized recovery steps for required operational records and configuration.",
+      "source": "specification/enterprise/operations.md",
+      "line": 62,
+      "primary_verification_method": "I",
+      "supplementary_verification_methods": [
+        "T"
+      ],
+      "conformance_vector_ids": [],
+      "network_interoperability_case_ids": [],
+      "mapping_status": "NO_CASE_MAPPED"
+    },
+    {
+      "id": "OSI-ENT-018",
+      "statement": "A continuity plan SHALL define exercise intervals, and an organization SHALL perform applicable continuity and recovery exercises at those intervals and retain the tested configuration, observed results, discrepancies, and corrective-action disposition.",
+      "source": "specification/enterprise/operations.md",
+      "line": 65,
+      "primary_verification_method": "D",
       "supplementary_verification_methods": [
         "T"
       ],

@@ -6211,6 +6211,182 @@
       ]
     },
     {
+      "procedure_id": "OSI-VP-OSI-ENT-011",
+      "requirement_id": "OSI-ENT-011",
+      "source": "specification/enterprise/operations.md",
+      "source_line": 41,
+      "method": "I",
+      "status": "PLANNED",
+      "execution_readiness": "NOT_READY",
+      "statement": "An operational deployment SHALL maintain an approved baseline identifying each OSI-relevant hardware and software component, profile and ICD revision, configuration, trust material reference, and calibration state.",
+      "steps": [
+        "Identify the controlled artifacts and implementation configuration relevant to the requirement.",
+        "Inspect those artifacts against the complete requirement statement and record evidence locations.",
+        "Record findings, discrepancies, and their disposition; do not infer compliance from missing evidence."
+      ],
+      "acceptance_criteria": "Before execution, define approved, requirement-specific pass/fail criteria that demonstrate the complete normative statement and explicitly disposition deviations.",
+      "required_evidence": [
+        "controlled implementation configuration and procedure revision",
+        "method-specific inputs, conditions, instruments, or inspected artifacts",
+        "observations or analysis results and requirement-specific acceptance decision",
+        "anomalies, deviations, reviewer, and retained evidence references"
+      ]
+    },
+    {
+      "procedure_id": "OSI-VP-OSI-ENT-012",
+      "requirement_id": "OSI-ENT-012",
+      "source": "specification/enterprise/operations.md",
+      "source_line": 44,
+      "method": "I",
+      "status": "PLANNED",
+      "execution_readiness": "NOT_READY",
+      "statement": "Before enabling state-changing operations in a production deployment, the responsible authority SHALL approve a readiness record that identifies applicable verification results, open deviations, operational constraints, recovery procedures, and authorized configuration.",
+      "steps": [
+        "Identify the controlled artifacts and implementation configuration relevant to the requirement.",
+        "Inspect those artifacts against the complete requirement statement and record evidence locations.",
+        "Record findings, discrepancies, and their disposition; do not infer compliance from missing evidence."
+      ],
+      "acceptance_criteria": "Before execution, define approved, requirement-specific pass/fail criteria that demonstrate the complete normative statement and explicitly disposition deviations.",
+      "required_evidence": [
+        "controlled implementation configuration and procedure revision",
+        "method-specific inputs, conditions, instruments, or inspected artifacts",
+        "observations or analysis results and requirement-specific acceptance decision",
+        "anomalies, deviations, reviewer, and retained evidence references"
+      ]
+    },
+    {
+      "procedure_id": "OSI-VP-OSI-ENT-013",
+      "requirement_id": "OSI-ENT-013",
+      "source": "specification/enterprise/operations.md",
+      "source_line": 48,
+      "method": "I",
+      "status": "PLANNED",
+      "execution_readiness": "NOT_READY",
+      "statement": "A change to an approved operational baseline SHALL undergo documented impact analysis, authorization, applicable regression verification, and a tested rollback or safe-recovery procedure before deployment.",
+      "steps": [
+        "Identify the controlled artifacts and implementation configuration relevant to the requirement.",
+        "Inspect those artifacts against the complete requirement statement and record evidence locations.",
+        "Record findings, discrepancies, and their disposition; do not infer compliance from missing evidence."
+      ],
+      "acceptance_criteria": "Before execution, define approved, requirement-specific pass/fail criteria that demonstrate the complete normative statement and explicitly disposition deviations.",
+      "required_evidence": [
+        "controlled implementation configuration and procedure revision",
+        "method-specific inputs, conditions, instruments, or inspected artifacts",
+        "observations or analysis results and requirement-specific acceptance decision",
+        "anomalies, deviations, reviewer, and retained evidence references"
+      ]
+    },
+    {
+      "procedure_id": "OSI-VP-OSI-ENT-014",
+      "requirement_id": "OSI-ENT-014",
+      "source": "specification/enterprise/operations.md",
+      "source_line": 52,
+      "method": "I",
+      "status": "PLANNED",
+      "execution_readiness": "NOT_READY",
+      "statement": "An operational plan SHALL define measurable service and recovery objectives, monitoring intervals, alert thresholds, and response owners for each service whose loss can affect an OSI operation; values SHALL be mission- or deployment-specific.",
+      "steps": [
+        "Identify the controlled artifacts and implementation configuration relevant to the requirement.",
+        "Inspect those artifacts against the complete requirement statement and record evidence locations.",
+        "Record findings, discrepancies, and their disposition; do not infer compliance from missing evidence."
+      ],
+      "acceptance_criteria": "Before execution, define approved, requirement-specific pass/fail criteria that demonstrate the complete normative statement and explicitly disposition deviations.",
+      "required_evidence": [
+        "controlled implementation configuration and procedure revision",
+        "method-specific inputs, conditions, instruments, or inspected artifacts",
+        "observations or analysis results and requirement-specific acceptance decision",
+        "anomalies, deviations, reviewer, and retained evidence references"
+      ]
+    },
+    {
+      "procedure_id": "OSI-VP-OSI-ENT-015",
+      "requirement_id": "OSI-ENT-015",
+      "source": "specification/enterprise/operations.md",
+      "source_line": 56,
+      "method": "I",
+      "status": "PLANNED",
+      "execution_readiness": "NOT_READY",
+      "statement": "A deployment SHALL define observable degraded modes and controlled responses for loss of a required service, monitor, or dependency, including the conditions for inhibiting affected state-changing operations.",
+      "steps": [
+        "Identify the controlled artifacts and implementation configuration relevant to the requirement.",
+        "Inspect those artifacts against the complete requirement statement and record evidence locations.",
+        "Record findings, discrepancies, and their disposition; do not infer compliance from missing evidence."
+      ],
+      "acceptance_criteria": "Before execution, define approved, requirement-specific pass/fail criteria that demonstrate the complete normative statement and explicitly disposition deviations.",
+      "required_evidence": [
+        "controlled implementation configuration and procedure revision",
+        "method-specific inputs, conditions, instruments, or inspected artifacts",
+        "observations or analysis results and requirement-specific acceptance decision",
+        "anomalies, deviations, reviewer, and retained evidence references"
+      ]
+    },
+    {
+      "procedure_id": "OSI-VP-OSI-ENT-016",
+      "requirement_id": "OSI-ENT-016",
+      "source": "specification/enterprise/operations.md",
+      "source_line": 59,
+      "method": "T",
+      "status": "PLANNED",
+      "execution_readiness": "NOT_READY",
+      "statement": "After communication, service, or endpoint recovery, an implementation SHALL reconcile interface state and all unresolved command transactions before affected state-changing operations resume.",
+      "steps": [
+        "Record the controlled configuration, initial conditions, stimuli, instrumentation, and approved test limits.",
+        "Execute the requirement-specific test cases, including applicable nominal, boundary, invalid-input, and fault cases.",
+        "Compare measured results with approved, requirement-specific pass/fail criteria and retain anomalies and evidence."
+      ],
+      "acceptance_criteria": "Before execution, define approved, requirement-specific pass/fail criteria that demonstrate the complete normative statement and explicitly disposition deviations.",
+      "required_evidence": [
+        "controlled implementation configuration and procedure revision",
+        "method-specific inputs, conditions, instruments, or inspected artifacts",
+        "observations or analysis results and requirement-specific acceptance decision",
+        "anomalies, deviations, reviewer, and retained evidence references"
+      ]
+    },
+    {
+      "procedure_id": "OSI-VP-OSI-ENT-017",
+      "requirement_id": "OSI-ENT-017",
+      "source": "specification/enterprise/operations.md",
+      "source_line": 62,
+      "method": "I",
+      "status": "PLANNED",
+      "execution_readiness": "NOT_READY",
+      "statement": "A continuity plan SHALL define restoration sources, integrity checks, configuration compatibility checks, and authorized recovery steps for required operational records and configuration.",
+      "steps": [
+        "Identify the controlled artifacts and implementation configuration relevant to the requirement.",
+        "Inspect those artifacts against the complete requirement statement and record evidence locations.",
+        "Record findings, discrepancies, and their disposition; do not infer compliance from missing evidence."
+      ],
+      "acceptance_criteria": "Before execution, define approved, requirement-specific pass/fail criteria that demonstrate the complete normative statement and explicitly disposition deviations.",
+      "required_evidence": [
+        "controlled implementation configuration and procedure revision",
+        "method-specific inputs, conditions, instruments, or inspected artifacts",
+        "observations or analysis results and requirement-specific acceptance decision",
+        "anomalies, deviations, reviewer, and retained evidence references"
+      ]
+    },
+    {
+      "procedure_id": "OSI-VP-OSI-ENT-018",
+      "requirement_id": "OSI-ENT-018",
+      "source": "specification/enterprise/operations.md",
+      "source_line": 65,
+      "method": "D",
+      "status": "PLANNED",
+      "execution_readiness": "NOT_READY",
+      "statement": "A continuity plan SHALL define exercise intervals, and an organization SHALL perform applicable continuity and recovery exercises at those intervals and retain the tested configuration, observed results, discrepancies, and corrective-action disposition.",
+      "steps": [
+        "Record the controlled configuration, approved preconditions, safety controls, and observation method.",
+        "Demonstrate the required behavior in the representative environment and capture the observable results.",
+        "Compare observations with approved, requirement-specific acceptance criteria and retain anomalies and evidence."
+      ],
+      "acceptance_criteria": "Before execution, define approved, requirement-specific pass/fail criteria that demonstrate the complete normative statement and explicitly disposition deviations.",
+      "required_evidence": [
+        "controlled implementation configuration and procedure revision",
+        "method-specific inputs, conditions, instruments, or inspected artifacts",
+        "observations or analysis results and requirement-specific acceptance decision",
+        "anomalies, deviations, reviewer, and retained evidence references"
+      ]
+    },
+    {
       "procedure_id": "OSI-VP-OSI-ENV-001",
       "requirement_id": "OSI-ENV-001",
       "source": "specification/environment/README.md",
