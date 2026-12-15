@@ -534,6 +534,14 @@ does not claim that a requirement has been verified.
 | `OSI-ENT-008` | [Enterprise Operations](enterprise/operations.md) | I, T |
 | `OSI-ENT-009` | [Enterprise Operations](enterprise/operations.md) | I, T |
 | `OSI-ENT-010` | [Enterprise Operations](enterprise/operations.md) | I, T |
+| `OSI-ENT-011` | [Enterprise Operations](enterprise/operations.md) | I |
+| `OSI-ENT-012` | [Enterprise Operations](enterprise/operations.md) | I, D |
+| `OSI-ENT-013` | [Enterprise Operations](enterprise/operations.md) | I, T |
+| `OSI-ENT-014` | [Enterprise Operations](enterprise/operations.md) | I, A, T |
+| `OSI-ENT-015` | [Enterprise Operations](enterprise/operations.md) | I, A, T |
+| `OSI-ENT-016` | [Enterprise Operations](enterprise/operations.md) | T, D |
+| `OSI-ENT-017` | [Enterprise Operations](enterprise/operations.md) | I, T |
+| `OSI-ENT-018` | [Enterprise Operations](enterprise/operations.md) | D, T |
 
 ## Ecosystem Requirements
 

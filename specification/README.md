@@ -160,6 +160,7 @@ The dependency rules in `OSI-GEN-018`–`OSI-GEN-022` define the required profil
 | [Security](security/README.md) | Draft | Trust, authentication, authorization, and audit |
 | [Environment](environment/README.md) | Draft | Environmental envelopes and materials compatibility |
 | [Verification and Validation](verification/README.md) | Draft | Verification evidence and conformance statements |
+| [Enterprise Operations](enterprise/operations.md) | Draft | Production deployment, change control, continuity, and recovery |
 | [Implementer Guide](implementer-guide.md) | Informative | Practical profile selection, implementation sequence, and test guidance |
 
 ## 9. Document Conventions
