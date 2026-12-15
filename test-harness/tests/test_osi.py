@@ -25,7 +25,10 @@ from check_markdown_links import check_links  # noqa: E402
 from command_transactions import CommandLedger  # noqa: E402
 from validate_icd import validate as validate_icd  # noqa: E402
 from run_conformance_vectors import run_vectors  # noqa: E402
-from reference_exchange import run_reference_exchange  # noqa: E402
+from reference_exchange import (  # noqa: E402
+    run_reference_exchange,
+    select_compatible_profiles,
+)
 from demo_simulator import run_scenario as run_demo_scenario  # noqa: E402
 from demo_simulator import validate_scenario  # noqa: E402
 from render_simulation import render  # noqa: E402
@@ -78,6 +81,40 @@ class SchemaTests(unittest.TestCase):
                     list(schema_validator(schema_name).iter_errors(record)), []
                 )
 
+    def test_discovery_requires_versioned_profiles_and_consistent_ack(self):
+        validator = schema_validator("osi-message.schema.json")
+        hello = load_json(ROOT / "examples" / "osi-hello.json")
+        hello["payload"]["profiles"][0].pop("revision")
+        self.assertTrue(list(validator.iter_errors(hello)))
+
+        examples = load_json(ROOT / "examples" / "osi-message-examples.json")
+        accepted = next(
+            message
+            for message in examples["messages"]
+            if message["type"] == "HELLO_ACK"
+        )
+        self.assertEqual(list(validator.iter_errors(accepted)), [])
+
+        missing_base = json.loads(json.dumps(accepted))
+        missing_base["payload"]["selected_profiles"] = [
+            profile
+            for profile in missing_base["payload"]["selected_profiles"]
+            if profile["id"] != "OSI-SW-1"
+        ]
+        self.assertTrue(list(validator.iter_errors(missing_base)))
+
+        rejected = json.loads(json.dumps(accepted))
+        rejected["payload"]["accepted"] = False
+        rejected["payload"]["rejection_reason"] = "No compatible profile set"
+        rejected["payload"]["selected_profiles"] = []
+        rejected["session_id"] = "NONE"
+        self.assertEqual(list(validator.iter_errors(rejected)), [])
+
+        rejected["payload"]["selected_profiles"] = accepted["payload"][
+            "selected_profiles"
+        ]
+        self.assertTrue(list(validator.iter_errors(rejected)))
+
     def test_each_registered_message_type_has_a_valid_example(self):
         examples = load_json(ROOT / "examples" / "osi-message-examples.json")
         validator = schema_validator("osi-message.schema.json")
@@ -111,13 +148,45 @@ class SchemaTests(unittest.TestCase):
             [message["type"] for message in result["messages"]],
             ["HELLO", "HELLO_ACK", "COMMAND", "COMMAND_ACK"],
         )
-        selected = set(result["messages"][1]["payload"]["selected_profiles"])
+        selected = {
+            profile["id"]: profile["revision"]
+            for profile in result["messages"][1]["payload"]["selected_profiles"]
+        }
         self.assertIn("OSI-SW-CMD-1", selected)
+        self.assertEqual(selected["OSI-SW-CMD-1"], "0.10.0")
         self.assertEqual(result["messages"][1]["payload"]["maximum_record_body"], 65536)
         self.assertTrue(
-            {"OSI-SW-1", "OSI-ID-1", "OSI-TIME-1", "OSI-SEC-1", "OSI-VV-1"}
-            <= selected
+            {
+                "OSI-SW-1",
+                "OSI-ID-1",
+                "OSI-TIME-1",
+                "OSI-SEC-1",
+                "OSI-VV-1",
+            }
+            <= set(selected)
         )
+
+    def test_profile_negotiation_requires_exact_revision_pairs(self):
+        local = [
+            {"id": "OSI-SW-1", "revision": "0.10.0"},
+            {"id": "OSI-ID-1", "revision": "0.10.0"},
+        ]
+        remote = [
+            {"id": "OSI-SW-1", "revision": "0.10.0"},
+            {"id": "OSI-ID-1", "revision": "0.9.0"},
+        ]
+        selected = select_compatible_profiles(
+            local,
+            remote,
+            {"OSI-SW-1": {"OSI-ID-1"}},
+        )
+        self.assertEqual(selected, [])
+        with self.assertRaisesRegex(ValueError, "duplicate profile identifier"):
+            select_compatible_profiles(
+                local,
+                [*remote, {"id": "OSI-ID-1", "revision": "0.9.0"}],
+                {},
+            )
 
     def test_demo_scenarios_pass_and_reports_render_as_html(self):
         suite = load_json(ROOT / "test-harness" / "demo-scenarios.json")
@@ -754,6 +823,57 @@ class NetworkInteropTests(unittest.TestCase):
                 except ssl.SSLError:
                     pass
 
+    def _send_hello_with_profile_revision_mismatch(self, directory: Path, port: int):
+        context = ssl.SSLContext(ssl.PROTOCOL_TLS_CLIENT)
+        context.minimum_version = ssl.TLSVersion.TLSv1_3
+        context.maximum_version = ssl.TLSVersion.TLSv1_3
+        context.load_verify_locations(cafile=str(directory / "ca.pem"))
+        context.load_cert_chain(
+            certfile=str(directory / "client.pem"),
+            keyfile=str(directory / "client.key"),
+        )
+        hello = {
+            "osi_version": "0.10.0",
+            "profile": "OSI-SW-1",
+            "message_id": "profile-revision-mismatch",
+            "timestamp": "2026-12-13T10:00:00Z",
+            "source": "example/client-01/service",
+            "destination": "example/target-01/service",
+            "type": "HELLO",
+            "sequence": 1,
+            "session_id": "NONE",
+            "payload": {
+                "authority_id": "example",
+                "vehicle_id": "client-01",
+                "endpoint_id": "service",
+                "profiles": [
+                    {"id": "OSI-SW-1", "revision": "0.10.0"},
+                    {"id": "OSI-ID-1", "revision": "0.9.0"},
+                    {"id": "OSI-DATA-1", "revision": "0.10.0"},
+                    {"id": "OSI-TIME-1", "revision": "0.10.0"},
+                    {"id": "OSI-SEC-1", "revision": "0.10.0"},
+                ],
+            },
+        }
+        self.assertEqual(
+            list(schema_validator("osi-message.schema.json").iter_errors(hello)),
+            [],
+        )
+        with socket.create_connection(("127.0.0.1", port), timeout=5) as raw:
+            with context.wrap_socket(raw, server_hostname="server.demo.test") as connection:
+                connection.sendall(encode_record(hello))
+                decoder = FrameDecoder()
+                while True:
+                    chunk = connection.recv(4096)
+                    if not chunk:
+                        decoder.finish()
+                        raise ConnectionError("server closed without HELLO_ACK rejection")
+                    messages = decoder.feed(chunk)
+                    if messages:
+                        if len(messages) != 1:
+                            raise ValueError("expected one HELLO_ACK rejection")
+                        return messages[0]
+
     def test_python_and_go_peers_interoperate_over_mutual_tls(self):
         with tempfile.TemporaryDirectory() as temporary:
             directory = Path(temporary)
@@ -786,6 +906,29 @@ class NetworkInteropTests(unittest.TestCase):
             )
             _, server_stderr = server.communicate(timeout=15)
             self.assertEqual(server.returncode, 0, server_stderr)
+
+            revision_server, revision_port = self._start_server(directory)
+            revision_ack = self._send_hello_with_profile_revision_mismatch(
+                directory, revision_port
+            )
+            self.assertEqual(revision_ack["type"], "HELLO_ACK")
+            self.assertFalse(revision_ack["payload"]["accepted"])
+            self.assertEqual(revision_ack["payload"]["selected_profiles"], [])
+            self.assertEqual(revision_ack["session_id"], "NONE")
+            self.assertTrue(revision_ack["payload"]["rejection_reason"])
+            self.assertEqual(
+                list(
+                    schema_validator("osi-message.schema.json").iter_errors(
+                        revision_ack
+                    )
+                ),
+                [],
+            )
+            _, revision_stderr = revision_server.communicate(timeout=15)
+            self.assertEqual(revision_server.returncode, 0, revision_stderr)
+            observed["profile-revision-mismatch"] = (
+                "Server returned rejected HELLO_ACK for a required profile revision mismatch."
+            )
 
             self._make_ca(directory, "untrusted")
             rejected_server, rejected_port = self._start_server(directory)

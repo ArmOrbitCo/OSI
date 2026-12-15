@@ -12,6 +12,12 @@
     "authority_id": "armorbitco",
     "vehicle_id": "osi-client-01",
     "endpoint_id": "servicing-port",
-    "profiles": ["OSI-SW-1", "OSI-ID-1", "OSI-DATA-1", "OSI-TIME-1", "OSI-SEC-1"]
+    "profiles": [
+      {"id": "OSI-SW-1", "revision": "0.10.0"},
+      {"id": "OSI-ID-1", "revision": "0.10.0"},
+      {"id": "OSI-DATA-1", "revision": "0.10.0"},
+      {"id": "OSI-TIME-1", "revision": "0.10.0"},
+      {"id": "OSI-SEC-1", "revision": "0.10.0"}
+    ]
   }
 }

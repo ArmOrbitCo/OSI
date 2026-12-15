@@ -116,6 +116,51 @@
     {
       "if": {"properties": {"type": {"const": "GOODBYE"}}, "required": ["type"]},
       "then": {"properties": {"payload": {"$ref": "#/$defs/goodbye"}}}
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {"const": "HELLO_ACK"},
+          "payload": {
+            "properties": {"accepted": {"const": true}},
+            "required": ["accepted"]
+          }
+        },
+        "required": ["type", "payload"]
+      },
+      "then": {
+        "properties": {
+          "session_id": {"not": {"const": "NONE"}},
+          "payload": {
+            "properties": {
+              "selected_profiles": {
+                "contains": {
+                  "properties": {"id": {"const": "OSI-SW-1"}},
+                  "required": ["id"]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {"const": "HELLO_ACK"},
+          "payload": {
+            "properties": {"accepted": {"const": false}},
+            "required": ["accepted"]
+          }
+        },
+        "required": ["type", "payload"]
+      },
+      "then": {
+        "properties": {
+          "session_id": {"const": "NONE"},
+          "payload": {"properties": {"selected_profiles": {"maxItems": 0}}}
+        }
+      }
     }
   ],
   "$defs": {
@@ -124,6 +169,15 @@
       "pattern": "^[a-z0-9][a-z0-9._-]{0,63}/[a-z0-9][a-z0-9._-]{0,63}/[a-z0-9][a-z0-9._-]{0,63}$"
     },
     "identifier": {"type": "string", "minLength": 1, "maxLength": 128},
+    "profileReference": {
+      "type": "object",
+      "required": ["id", "revision"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^OSI-[A-Z0-9-]+-[1-9][0-9]*$"},
+        "revision": {"type": "string", "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"}
+      },
+      "additionalProperties": false
+    },
     "hello": {
       "type": "object",
       "required": ["authority_id", "vehicle_id", "endpoint_id", "profiles"],
@@ -135,7 +189,7 @@
           "type": "array",
           "minItems": 1,
           "uniqueItems": true,
-          "items": {"type": "string", "pattern": "^OSI-[A-Z0-9-]+-[1-9][0-9]*$"}
+          "items": {"$ref": "#/$defs/profileReference"}
         },
         "implementation_id": {"$ref": "#/$defs/identifier"},
         "maximum_record_body": {"type": "integer", "minimum": 1, "maximum": 1048576},
@@ -151,7 +205,7 @@
         "selected_profiles": {
           "type": "array",
           "uniqueItems": true,
-          "items": {"type": "string", "pattern": "^OSI-[A-Z0-9-]+-[1-9][0-9]*$"}
+          "items": {"$ref": "#/$defs/profileReference"}
         },
         "maximum_record_body": {"type": "integer", "minimum": 1, "maximum": 1048576},
         "rejection_reason": {"type": "string", "minLength": 1},
